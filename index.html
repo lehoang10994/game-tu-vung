@@ -21,7 +21,7 @@ main{padding:18px 16px 48px}
 button{font:600 16px Inter,sans-serif;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--g);background:var(--bg);color:var(--ink);cursor:pointer}
 button.p{background:var(--g);color:#fff}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.nav{display:flex;gap:8px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .bar{height:8px;background:var(--mist);border-radius:8px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tile{min-height:56px;padding:8px 10px;text-align:center;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600}
@@ -163,7 +163,7 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 13:58</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 14:05</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Học</h2>
 <div class="modes">
@@ -207,7 +207,7 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <p class="hint cr">Nguồn từ theo bậc (Học từ mới, Lật thẻ, Bắn bóng, Đua xe, Điền vào câu, Ô chữ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm vài trăm từ, nghĩa tiếng Việt và câu ví dụ do Claude viết.</p>
 </section>
 <section id="play" class="hide">
-<div class="top"><button id="back">← Về</button><span class="hint" id="info"></span></div>
+<div class="top"><span class="nav"><button id="back">← Về</button><button id="hm">Home</button></span><span class="hint" id="info"></span></div>
 <div class="bar"><i id="prog" style="width:0"></i></div>
 <div id="stage"></div>
 </section>
@@ -18268,7 +18268,9 @@ if(RACE[m])again?RACE[m].play():RACE[m].set();else if(m==='match')match();else i
 function prog(a,b){$('prog').style.width=(a/b*100)+'%'}
 function end(msg,res,more){sync(res||{mode,score,right,total,wrong:[...new Set(wrong)]});$('stage').innerHTML='<p class="q">'+esc(msg)+'</p>'+(more||'<p class="hint">+'+score+' điểm ván này</p>')+'<p class="hint wq hide" aria-live="polite"></p>'+'<div class="row"><button class="p" id="again">Chơi lại</button>'+(mode==='cards'?'<button id="opt">Đổi bộ từ, số cặp, số người</button>':mode==='shoot'?'<button id="opt">Đổi bộ từ, tốc độ, số bóng</button>':RACE[mode]?'<button id="opt">'+RACE[mode].opt+'</button>':'')+'<button id="home2">Chọn chế độ khác</button></div>';$('again').onclick=()=>start(mode,1);if($('opt'))$('opt').onclick=()=>start(mode);$('home2').onclick=home;prog(1,1);showQ()}
 function home(){sayN++;turn++;walk=null;S&&S.cancel();TTS&&TTS.stop().catch(()=>{});stopShoot();$('play').classList.add('hide');$('home').classList.remove('hide');stats();lnHome()}
-$('back').onclick=home;
+/* Về: đang chơi hoặc xong ván thì về màn cấu hình của trò đó, ở màn cấu hình (có .opts) hoặc trò không có cấu hình thì về màn chọn game */
+$('back').onclick=()=>{const m=mode,s=(RACE[m]||m==='cards'||m==='shoot')&&!$('stage').querySelector('.opts');home();if(s){start(m);scrollTo(0,0)}};
+$('hm').onclick=home;
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
 function match(){const ws=pick(6),t0=Date.now();let sel=null,done=0;
 const tiles=shuf(ws.map(x=>({k:x.w,t:x.w,en:1})).concat(ws.map(x=>({k:x.w,t:x.vi}))));
@@ -18922,10 +18924,10 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-cc046b56832a',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-548b6cacf0ad',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
-sw.addEventListener('controllerchange',look);document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
+sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
 sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;ask()}).catch(()=>{});look()})();
 </script>
 </body></html>
