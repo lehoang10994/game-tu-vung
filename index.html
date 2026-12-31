@@ -209,7 +209,7 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 18:55</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 19:06</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Chơi qua mạng</h2>
 <div class="modes" id="gnet">
@@ -2520,7 +2520,7 @@ function netGame(D){const {num,txt}=ROOM,M0=[[2,3,4,5,6,7,8,9,10],6],el=(id,t,c)
   if(s){if(s.l&&s.l!==p){if(s.l.up)a.room.send(s.l,{t:'dup'});a.room.kick(s.l)}}
   else{s=mk({id:m.id,late:a.ph==='play'});if(a.S.length<a.o.p)a.S.push(s);else{const g=a.S.filter((z,i)=>i&&!on(z)&&i!==a.cur)[0];if(!g){a.room.kick(p);return}if(g.l)a.room.kick(g.l);a.S[a.S.indexOf(g)]=s}if(a.ph==='play')D.late(R,s)}
   s.l=p;s.left=false;if(!s.name||a.ph!=='play')s.name=uniq(nm||'Khách '+a.S.indexOf(s),s);if(a.ph==='play'||a.ph==='end'&&old)catchUp(s);a.ph==='play'?ppl():tell()}
- function catchUp(s){const a=A;s.stale=0;if(a.ph==='wait'||a.ph==='pick')return to(s,cM());to(s,Object.assign({},a.goM,{P:people(a),z:1}));D.sync(R,s)}
+ function catchUp(s){const a=A;s.stale=0;if(a.ph==='wait'||a.ph==='pick')return to(s,cM());to(s,Object.assign({},a.goM,{P:people(a),z:1}));D.sync(R,s);if(a.ph==='end')to(s,Object.assign({t:'e',P:people(a)},a.eM))}
  function fromGuest(p,m){const a=A,s=seat(p);if(m.t==='me')return sit(p,m);if(!s)return;if(m.t==='again'){if(a.ph==='end'&&!s.ag){s.ag=1;tell()}}else if(a.ph==='play')D.guest(R,s,m)}
  const few=a=>a.S.filter(on).length<(D.min||2);function newGame(){const a=A;if(!live()||!a.host||a.ph==='play'||few(a)||lvSt!==1)return;a.S=a.S.filter(on);a.S.forEach(s=>{s.a=s.b=s.c=s.ag=0;s.late=s.left=false});a.k=0;a.first=a.gn++%a.S.length;/* mỗi ván một người khác đi trước */a.ph='play';a.h='go';a.cur=a.first;clearTimeout(a.nx);a.goM={t:'go',g:D.g,o:a.o,id:1+Math.random()*1e8|0};D.start(R);emit(Object.assign({},a.goM,{P:people(a)}));if(D.first)a.S.forEach(s=>D.sync(R,s))}
  /* Đường truyền của chính chủ phòng (hoặc của cả phòng) đang trục trặc, hay vừa mới ổn lại: chưa bắt lỗi ai */
@@ -2534,7 +2534,7 @@ function netGame(D){const {num,txt}=ROOM,M0=[[2,3,4,5,6,7,8,9,10],6],el=(id,t,c)
  /* Dừng ván giữa chừng, cả phòng về phòng chờ */
  function halt(){const a=A;clearTimeout(a.nx);a.ph='wait';a.h='';a.S=a.S.filter(on);a.S.forEach(s=>{s.a=s.b=s.c=s.ag=0});tell()}
  function change(){const a=A;a.ph='pick';a.S=a.S.filter(on);a.S.forEach(s=>{s.ag=0});tell();pickOpt('Xong',()=>{if(A!==a||!live())return;a.o=grab();a.o.p=Math.max(a.o.p,a.S.length);/* không đẩy ai đang ở trong phòng ra */a.ph='wait';tell()})}
- const fin=m=>{const a=A;clearTimeout(a.nx);a.h='end';a.ph='play';emit(Object.assign({t:'e',P:people(a)},m))};
+ /* eM: tin kết thúc, giữ lại cho máy mất mạng đúng lúc hết ván */const fin=m=>{const a=A;clearTimeout(a.nx);a.h='end';a.ph='play';a.eM=m;emit(Object.assign({t:'e',P:people(a)},m))};
 
  /* ---------- Phòng chờ ---------- */
  function lobby(){const a=A;if(!live())return;a.ph='wait';a.x=null;stopT();clearTimeout(a.fn);$('info').textContent=D.title;prog(0,1);const c=a.host?a.room&&a.room.code:a.code,inn=a.host||a.i>=0;
@@ -2568,7 +2568,7 @@ function netGame(D){const {num,txt}=ROOM,M0=[[2,3,4,5,6,7,8,9,10],6],el=(id,t,c)
  const act=m=>{const a=A;if(!live()||a.ph!=='play')return;if(a.host)D.guest(R,a.S[0],m);else if(a.p)a.room.send(a.p,m)};
  /* Điểm của máy này lấy từ bảng của chủ phòng. Máy vừa tải lại trang thì phần đã cộng trước đó không cộng lần nữa */
  const setP=(P,i)=>{const a=A;a.P=P;a.i=i;const[v,r,t]=D.mine(P[i]),d=v-(a.got==null?v:a.got);if(d>0)good('',10*d);a.got=v;score=v*10;right=r;total=t};
- function finish(o){const a=A;a.ph='end';a.x=null;stopT();rcKey=null;if(a.sv!==a.id&&(total||score)){a.sv=a.id;const r=Object.assign({mode:D.mode,score,right,total,wrong:[],net:1,players:a.P.length},o.res);if(!st.guest)sync(r)}
+ function finish(o){const a=A;a.ph='end';a.x=null;stopT();rcKey=null;if(a.sv!==a.id&&(total||score)&&obj(st[D.k]).sv!==a.id/* máy tải lại trang sau khi đã lưu */){a.sv=a.id;keep({sv:a.id});const r=Object.assign({mode:D.mode,score,right,total,wrong:[],net:1,players:a.P.length},o.res);if(!st.guest)sync(r)}
   $('stage').innerHTML='<p class="q">'+esc(o.msg)+'</p>'+ptRank(a.P.map((p,i)=>p[0]+(i===a.i?' (bạn)':'')),o.rows).replace('"rk"','"rk'+xlp(a.P.length)+'"')+'<p class="hint">'+(total||score?'Tổng điểm của bạn được cộng '+score+'.':'Ván này bạn chưa chơi lượt nào nên không lưu.')+'</p>'+o.more+'<p class="fb" id="nst" role="status"></p><p class="hint" id="agt" role="status" style="min-height:21px"></p><p class="hint wq hide" aria-live="polite"></p><div class="row">'+(a.host?'<button class="p" id="again">Chơi lại</button><button id="opt">Đổi lựa chọn</button>':'<button class="p" id="again">Muốn chơi lại</button>')+'<button id="home2">Chọn chế độ khác</button></div>';
   $('stage').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say,.8));$('home2').onclick=home;if($('opt'))$('opt').onclick=change;$('again').onclick=()=>{voice();if(a.host)return newGame();$('again').disabled=true;if(a.p)a.room.send(a.p,{t:'again'})};prog(1,1);showQ();rcTop();agT(0);beat()}
  const agT=n=>el('agt',A.host?n?n+' người muốn chơi lại.':'':n?n+' người muốn chơi lại, chờ chủ phòng bấm.':'Chủ phòng bấm là chơi ván mới.');
@@ -2979,7 +2979,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-8c37d28b0f14',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-2ceef42aa359',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
