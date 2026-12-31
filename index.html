@@ -157,13 +157,26 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 .cwk .kr{display:flex;gap:4px;justify-content:center;margin-top:5px}.cwk .kr button{flex:0 1 52px;padding:0;min-height:45px;border:0;border-radius:7px;background:light-dark(#dfe9e4,#24382e);font-size:19px}.cwk .kr button:active{background:var(--g);color:#fff}.cwk .kr button.w{flex-basis:78px}
 .cwk .hr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:center}.cwk .hr button{padding:0 12px;min-height:44px;font-size:14px;border-color:var(--line)}.cwk .hr p{margin:0;font-size:13px;line-height:1.25;font-weight:600;max-height:34px;overflow:hidden}
 .cwl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px;margin-top:6px}.cwl h3{font:700 17px "Space Grotesk",sans-serif;margin:14px 0 6px}.cwl button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 10px;margin:0 0 5px;border-color:var(--line);font-weight:400;font-size:15px;line-height:1.3}.cwl button.in{border-color:var(--g);background:var(--mist)}.cwl button.done{color:var(--mute)}.cwl button b{color:light-dark(#007a48,#3ddc97)}
+/* ---------- Đoán từ, Nối từ ---------- */
+.pps{margin:10px 0 18px;padding:26px 18px;border-radius:18px;background:var(--mist);border:3px solid var(--pc);text-align:center}.pps .q{margin:0 0 10px;overflow-wrap:anywhere}.pps p{margin:0 0 8px}.pps p:last-child{margin:0}
+.gtm{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;margin:0 0 10px}.gtm .tbar{margin:0}.gtm b{font:700 24px/1 "Space Grotesk",sans-serif;text-align:right;font-variant-numeric:tabular-nums}.gtm.low b{color:var(--bad)}.gtm.low .tbar i{background:var(--bad)}
+.gcd{padding:12px 12px;border-radius:18px;background:var(--mist);border:3px solid var(--g);text-align:center}.gcd p{margin:0}.gcd .gw{font:700 34px/1.1 "Space Grotesk",sans-serif;overflow-wrap:anywhere}.gcd .gv{font-size:18px;font-weight:600;margin-top:4px}
+.gcd h3{font:600 14px/1.3 Inter,sans-serif;margin:11px 0 5px;color:var(--mute)}.gno{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.gno span{padding:5px 12px;border-radius:9px;background:var(--bad);color:#fff;font-weight:700;font-size:17px}.gst span{display:block;font-size:17px;line-height:1.4}
+.gbt{position:sticky;bottom:0;z-index:3;background:var(--bg);padding:10px 0 calc(8px + env(safe-area-inset-bottom));touch-action:manipulation;user-select:none;-webkit-user-select:none}.gbt h3{margin:0 0 6px}.gwh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.gwh.one{grid-template-columns:minmax(0,1fr)}.gwh.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gwh button{min-height:54px;padding:4px 10px;border-color:var(--pc,var(--g));border-left-width:8px;overflow:hidden;overflow-wrap:anywhere;line-height:1.15}.gwh.tri button{padding:2px 5px;font-size:14px}.gwh.one button{border-left-width:2px}.gbt #sk{width:100%;border-color:var(--line)}
+.grv{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px;max-width:560px}.grv li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,130px);gap:10px;align-items:center}.grv button{padding:4px 6px;border-color:var(--line);font-size:14px;line-height:1.2;overflow-wrap:anywhere}.grv button.on{border-color:var(--pc,var(--g));background:var(--mist)}.grv span{overflow-wrap:anywhere}.grv small{display:block;color:var(--mute);font-size:14px}
+.sbs div.out{opacity:.45}.sbs .hp{flex:none;color:var(--bad);font-style:normal;font-size:12px;letter-spacing:-1px}
+#play:has(.ch) .bar,#play:has(.gcd) .bar{display:none}@media(max-height:640px){.gst span:nth-child(3){display:none}}
+.chr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:4px 0 8px}.chw{font:700 30px/1.2 "Space Grotesk",sans-serif;margin:0;overflow-wrap:anywhere}.chw mark{background:#ffd23f;color:#14181b;border-radius:6px;padding:0 5px}.chv{margin:0;font-size:15px}
+.chb{min-height:52px;padding:5px 12px;border-radius:12px;border:2px solid var(--g);font:700 26px/1.4 "Space Grotesk",sans-serif;overflow-wrap:anywhere}.chb b{color:light-dark(#007a48,#3ddc97)}.chb i{display:inline-block;width:2px;height:26px;margin-left:2px;background:var(--ink);vertical-align:-4px;animation:cu 1s steps(2) infinite}.chb.bad{border-color:var(--bad)}@keyframes cu{50%{opacity:0}}
+.ch .fb{min-height:21px;line-height:21px;margin:5px 0 0;font-size:15px}.ch .cwk{margin-top:2px;padding-top:4px}.ch #who{margin-top:4px}.ch .sb1 .sbs div{padding:3px 7px}.ch .cwk #ok{width:100%;margin-top:6px}.chl{font-size:14px;margin:12px 0 0;overflow-wrap:anywhere}.ch .tr{margin:8px 0}.ch .tr .s{font:700 20px/1.3 "Space Grotesk",sans-serif}.ch .tr .row{margin-top:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="w"><h1>Game từ vựng</h1><div class="stats"><div><b id="pts">0</b>điểm</div><div><b id="streak">0</b>ngày liên tiếp</div><div><b id="nw">0</b>từ đã học</div></div></div></header>
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 14:05</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 14:41</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Học</h2>
 <div class="modes">
@@ -176,6 +189,12 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <button class="mode" data-m="duel"><b>Đua hai người</b><span>Chung một máy, ai chọn đúng nghĩa trước thì xe chạy lên</span></button>
 </div>
 <p class="hint wq hide" aria-live="polite" style="margin:0 0 14px"></p>
+<h2 class="grp">Nhiều người chơi</h2>
+<div class="modes">
+<button class="mode" data-m="guess"><b>Đoán từ</b><span>Một người tả bằng tiếng Anh, không được nói từ cấm, cả nhóm đoán. Từ 3 người</span></button>
+<button class="mode" data-m="chain"><b>Nối từ</b><span>Từ sau bắt đầu bằng chữ cuối của từ trước, hết giờ là bị loại. 2 đến 6 người</span></button>
+</div>
+<p class="hint" style="margin:8px 0 0">Chơi chung một máy, chuyền tay nhau. Đua hai người (mục Đua xe) và Lật thẻ (mục Luyện từ) cũng chơi được nhiều người.</p>
 <h2 class="grp">Câu và giao tiếp</h2>
 <div class="modes">
 <button class="mode" data-m="fix"><b>Bắt lỗi</b><span>Chạm vào chỗ sai trong câu rồi chọn cách sửa</span></button>
@@ -204,7 +223,7 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 </div>
 <p class="hint">Mỗi ván khoảng 5 phút. Từ bạn hay sai sẽ quay lại nhiều hơn. Đây là bản chơi không cần mạng, kết quả giữ trên máy này.</p>
 <div class="list"><h2>Kho từ của bạn</h2><div class="wl" id="wl"></div></div>
-<p class="hint cr">Nguồn từ theo bậc (Học từ mới, Lật thẻ, Bắn bóng, Đua xe, Điền vào câu, Ô chữ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm vài trăm từ, nghĩa tiếng Việt và câu ví dụ do Claude viết.</p>
+<p class="hint cr">Nguồn từ theo bậc (Học từ mới, Lật thẻ, Bắn bóng, Đua xe, Điền vào câu, Ô chữ, Nối từ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm vài trăm từ, nghĩa tiếng Việt và câu ví dụ do Claude viết.</p>
 </section>
 <section id="play" class="hide">
 <div class="top"><span class="nav"><button id="back">← Về</button><button id="hm">Home</button></span><span class="hint" id="info"></span></div>
@@ -18202,6 +18221,398 @@ const REPLIES=[
 {"k":"phone","q":"Thanks for calling. Have a nice day!","vi":"Cảm ơn bạn đã gọi. Chúc một ngày tốt lành!","a":"You too. Goodbye!","n":[["Yes, I have.","Đây là lời chúc, không phải câu hỏi."],["It was nice yesterday.","Người ta chúc bạn hôm nay, không hỏi chuyện hôm qua."]]}
 ];
 /*REPLIES-END*/
+/*TABOO-START*/
+/* Thẻ của Đoán từ, theo chủ đề. Mỗi dòng [mức, "từ", "nghĩa", "các từ cấm cách nhau bằng dấu cách"]; mức 1 dễ (3 từ cấm), mức 2 khó hơn (4 từ cấm). Từ cấm là những từ người ta hay buột miệng nói ra nhất. Thêm thẻ mới lúc nào cũng được */
+const TABOO={
+food:[
+[1,"egg","quả trứng","chicken breakfast white"],
+[1,"rice","cơm, gạo","eat white bowl"],
+[1,"bread","bánh mì","sandwich butter breakfast"],
+[1,"milk","sữa","cow white drink"],
+[1,"coffee","cà phê","drink morning black"],
+[1,"tea","trà","drink green cup"],
+[1,"water","nước","drink glass bottle"],
+[1,"apple","quả táo","fruit red tree"],
+[1,"banana","quả chuối","yellow fruit monkey"],
+[1,"orange","quả cam","fruit color juice"],
+[1,"lemon","quả chanh vàng","sour yellow fruit"],
+[1,"mango","quả xoài","fruit yellow sweet"],
+[1,"watermelon","dưa hấu","fruit green red"],
+[1,"potato","khoai tây","fries vegetable chips"],
+[1,"tomato","cà chua","red salad ketchup"],
+[1,"carrot","cà rốt","orange rabbit vegetable"],
+[1,"onion","hành tây","cry cut vegetable"],
+[1,"soup","món súp, canh","hot bowl spoon"],
+[1,"salad","món rau trộn","vegetables green healthy"],
+[1,"pizza","bánh pizza","Italy cheese round"],
+[1,"noodles","mì, bún, phở","soup long chopsticks"],
+[1,"ice cream","kem","cold sweet summer"],
+[1,"cake","bánh ngọt","birthday sweet candle"],
+[1,"chocolate","sô cô la","sweet brown candy"],
+[1,"cheese","phô mai","milk yellow pizza"],
+[1,"sugar","đường ăn","sweet coffee white"],
+[1,"salt","muối","sea white sugar"],
+[1,"chicken","thịt gà, con gà","egg bird fried"],
+[1,"beef","thịt bò","cow meat steak"],
+[1,"breakfast","bữa sáng","morning eat first"],
+[1,"lunch","bữa trưa","noon eat dinner"],
+[1,"dinner","bữa tối","evening eat family"],
+[1,"juice","nước ép","fruit drink orange"],
+[1,"snack","đồ ăn vặt","eat small chips"],
+[2,"honey","mật ong","bee sweet yellow bear"],
+[2,"garlic","tỏi","smell white vampire cook"],
+[2,"mushroom","nấm","forest vegetable umbrella grow"],
+[2,"seafood","hải sản","fish shrimp crab beach"],
+[2,"dessert","món tráng miệng","sweet after cake meal"],
+[2,"vegetarian","người ăn chay","meat vegetables eat animal"],
+[2,"recipe","công thức nấu ăn","cook food book kitchen"],
+[2,"spicy","cay","hot chili pepper mouth"],
+[2,"leftovers","đồ ăn thừa","yesterday fridge eat finish"],
+[2,"buffet","tiệc tự chọn","eat restaurant choose much"],
+[2,"barbecue","tiệc nướng","meat fire grill outside"],
+[2,"popcorn","bắp rang","movie cinema eat butter"],
+[2,"sandwich","bánh mì kẹp","bread lunch ham cheese"],
+[2,"yogurt","sữa chua","milk white sour spoon"]],
+thing:[
+[1,"phone","điện thoại","call text mobile"],
+[1,"computer","máy tính","keyboard screen internet"],
+[1,"television","ti vi","watch screen channel"],
+[1,"clock","đồng hồ treo tường","time wall hour"],
+[1,"watch","đồng hồ đeo tay","time wrist wear"],
+[1,"key","chìa khóa","door open lock"],
+[1,"door","cửa ra vào","open close room"],
+[1,"window","cửa sổ","glass open wall"],
+[1,"chair","cái ghế","sit table legs"],
+[1,"table","cái bàn","chair eat legs"],
+[1,"bed","cái giường","sleep night room"],
+[1,"lamp","cái đèn","light dark desk"],
+[1,"book","quyển sách","read page library"],
+[1,"pen","cái bút","write ink paper"],
+[1,"bag","cái túi","carry hand backpack"],
+[1,"umbrella","cái ô","rain wet open"],
+[1,"glasses","kính mắt","eyes see wear"],
+[1,"shoes","đôi giày","feet wear walk"],
+[1,"hat","cái mũ","head wear sun"],
+[1,"shirt","áo sơ mi","wear button clothes"],
+[1,"jacket","áo khoác","cold wear winter"],
+[1,"money","tiền","buy pay bank"],
+[1,"camera","máy ảnh","photo picture take"],
+[1,"bicycle","xe đạp","ride two wheels"],
+[1,"motorbike","xe máy","ride helmet wheels"],
+[1,"car","ô tô","drive wheels road"],
+[1,"bus","xe buýt","stop public ticket"],
+[1,"plane","máy bay","fly airport sky"],
+[1,"train","tàu hỏa","station track ticket"],
+[1,"boat","con thuyền","water river sea"],
+[1,"cup","cái tách, cái cốc","drink coffee tea"],
+[1,"spoon","cái thìa","eat soup fork"],
+[1,"chopsticks","đôi đũa","eat two noodles"],
+[1,"knife","con dao","cut sharp kitchen"],
+[1,"fridge","tủ lạnh","cold food kitchen"],
+[1,"soap","xà phòng","wash hands clean"],
+[1,"towel","khăn tắm","dry shower bathroom"],
+[1,"mirror","cái gương","look face glass"],
+[1,"toothbrush","bàn chải đánh răng","teeth clean morning"],
+[1,"map","bản đồ","way place lost"],
+[1,"gift","món quà","give birthday present"],
+[1,"racket","cái vợt","badminton hit tennis"],
+[1,"ball","quả bóng","play round kick"],
+[1,"guitar","đàn ghi ta","music play strings"],
+[1,"newspaper","tờ báo","read daily magazine"],
+[1,"calendar","cuốn lịch","day month year"],
+[1,"candle","cây nến","fire light birthday"],
+[2,"passport","hộ chiếu","travel country airport visa"],
+[2,"suitcase","va li","travel clothes pack carry"],
+[2,"wallet","cái ví","money pocket card cash"],
+[2,"helmet","mũ bảo hiểm","head motorbike safe wear"],
+[2,"elevator","thang máy","up down floor stairs"],
+[2,"air conditioner","máy điều hòa","cool hot summer room"],
+[2,"washing machine","máy giặt","clothes clean water dirty"],
+[2,"remote control","cái điều khiển từ xa","TV change channel button"],
+[2,"credit card","thẻ tín dụng","pay bank money plastic"],
+[2,"headphones","tai nghe","music ears listen sound"],
+[2,"charger","cục sạc","phone battery electricity plug"],
+[2,"password","mật khẩu","secret login account computer"],
+[2,"ladder","cái thang","climb up high steps"],
+[2,"scissors","cái kéo","cut paper hair sharp"],
+[2,"pillow","cái gối","head sleep bed soft"],
+[2,"blanket","cái chăn","warm bed cold cover"],
+[2,"necklace","vòng cổ","jewelry wear gold throat"],
+[2,"sunglasses","kính râm","eyes summer wear dark"],
+[2,"battery","cục pin","phone power charge energy"],
+[2,"trash can","thùng rác","throw garbage rubbish away"],
+[2,"printer","máy in","paper computer ink office"]],
+place:[
+[1,"school","trường học","teacher students learn"],
+[1,"hospital","bệnh viện","doctor sick nurse"],
+[1,"restaurant","nhà hàng","eat food menu"],
+[1,"hotel","khách sạn","stay room sleep"],
+[1,"market","cái chợ","buy sell vegetables"],
+[1,"supermarket","siêu thị","buy food shopping"],
+[1,"park","công viên","trees walk children"],
+[1,"beach","bãi biển","sea sand swim"],
+[1,"airport","sân bay","plane fly travel"],
+[1,"bank","ngân hàng","money card account"],
+[1,"library","thư viện","books read quiet"],
+[1,"kitchen","nhà bếp","cook food room"],
+[1,"bathroom","phòng tắm","shower wash toilet"],
+[1,"bedroom","phòng ngủ","sleep night pillow"],
+[1,"office","văn phòng","work desk company"],
+[1,"cinema","rạp chiếu phim","movie watch popcorn"],
+[1,"zoo","vườn thú","animals see cage"],
+[1,"farm","trang trại","animals vegetables cow"],
+[1,"bridge","cây cầu","river cross water"],
+[1,"garden","khu vườn","flowers plants trees"],
+[1,"village","ngôi làng","small city countryside"],
+[1,"city","thành phố","big buildings town"],
+[1,"post office","bưu điện","letter send stamp"],
+[1,"bookstore","hiệu sách","buy read shop"],
+[1,"gym","phòng tập thể hình","exercise run weights"],
+[2,"museum","bảo tàng","old history art visit"],
+[2,"pharmacy","hiệu thuốc","medicine sick buy doctor"],
+[2,"gas station","trạm xăng","car petrol motorbike fill"],
+[2,"bakery","tiệm bánh","bread cake buy sweet"],
+[2,"police station","đồn cảnh sát","officer crime thief help"],
+[2,"stadium","sân vận động","football watch big sport"],
+[2,"island","hòn đảo","sea water boat beach"],
+[2,"countryside","vùng quê","city farm quiet village"],
+[2,"parking lot","bãi đỗ xe","car leave motorbike space"],
+[2,"temple","ngôi đền, ngôi chùa","pray Buddha monk old"],
+[2,"desert","sa mạc","sand hot dry camel"],
+[2,"playground","sân chơi","children park slide fun"],
+[2,"apartment","căn hộ","live building floor house"],
+[2,"coffee shop","quán cà phê","drink friends tea sit"]],
+who:[
+[1,"teacher","giáo viên","school students learn"],
+[1,"doctor","bác sĩ","hospital sick nurse"],
+[1,"nurse","y tá","hospital doctor sick"],
+[1,"farmer","nông dân","rice animals field"],
+[1,"driver","tài xế","car bus road"],
+[1,"chef","đầu bếp","cook food restaurant"],
+[1,"waiter","bồi bàn","restaurant food menu"],
+[1,"singer","ca sĩ","song music voice"],
+[1,"police officer","cảnh sát","traffic thief law"],
+[1,"student","học sinh, sinh viên","school learn teacher"],
+[1,"dentist","nha sĩ","teeth doctor pain"],
+[1,"actor","diễn viên","movie TV famous"],
+[1,"football player","cầu thủ bóng đá","kick team goal"],
+[1,"pilot","phi công","plane fly airport"],
+[1,"mother","mẹ","father woman parents"],
+[1,"baby","em bé","small cry milk"],
+[1,"grandmother","bà","old parents family"],
+[1,"brother","anh trai, em trai","sister boy parents"],
+[1,"friend","người bạn","best play together"],
+[1,"neighbor","hàng xóm","house next live"],
+[1,"king","nhà vua","queen country palace"],
+[2,"hairdresser","thợ làm tóc","cut scissors salon barber"],
+[2,"lawyer","luật sư","court judge police help"],
+[2,"engineer","kỹ sư","build design machine bridge"],
+[2,"firefighter","lính cứu hỏa","water red truck burn"],
+[2,"journalist","nhà báo","news write newspaper TV"],
+[2,"programmer","lập trình viên","computer code software IT"],
+[2,"accountant","kế toán","money numbers company tax"],
+[2,"receptionist","lễ tân","hotel front desk guest"],
+[2,"tour guide","hướng dẫn viên du lịch","travel tourists show visit"],
+[2,"photographer","thợ chụp ảnh","camera pictures take wedding"],
+[2,"security guard","nhân viên bảo vệ","building safe uniform protect"],
+[2,"shop assistant","người bán hàng","sell buy customer store"],
+[2,"boss","sếp","work company manager office"],
+[2,"colleague","đồng nghiệp","work office company together"],
+[2,"babysitter","người trông trẻ","children parents care evening"],
+[2,"scientist","nhà khoa học","lab study research experiment"],
+[2,"vet","bác sĩ thú y","animals doctor sick pet"],
+[2,"twins","cặp sinh đôi","two same born brothers"],
+[2,"stranger","người lạ","know people talk children"]],
+animal:[
+[1,"dog","con chó","pet bark cat"],
+[1,"cat","con mèo","pet mouse dog"],
+[1,"fish","con cá","water swim eat"],
+[1,"bird","con chim","fly wings sky"],
+[1,"cow","con bò","milk farm grass"],
+[1,"pig","con lợn","pink fat farm"],
+[1,"horse","con ngựa","ride run fast"],
+[1,"duck","con vịt","water bird swim"],
+[1,"elephant","con voi","big nose gray"],
+[1,"monkey","con khỉ","banana tree climb"],
+[1,"tiger","con hổ","orange stripes cat"],
+[1,"lion","con sư tử","king Africa cat"],
+[1,"snake","con rắn","long legs dangerous"],
+[1,"rabbit","con thỏ","ears carrot jump"],
+[1,"mouse","con chuột","cat small cheese"],
+[1,"bee","con ong","honey yellow fly"],
+[1,"ant","con kiến","small sugar insect"],
+[1,"spider","con nhện","web legs eight"],
+[1,"frog","con ếch","green jump water"],
+[1,"bear","con gấu","big honey forest"],
+[1,"butterfly","con bướm","colorful wings flower"],
+[1,"mosquito","con muỗi","blood bite night"],
+[2,"shark","cá mập","sea teeth dangerous fish"],
+[2,"dolphin","cá heo","sea smart jump swim"],
+[2,"penguin","chim cánh cụt","cold ice black white"],
+[2,"giraffe","hươu cao cổ","neck tall Africa long"],
+[2,"crocodile","cá sấu","river teeth dangerous green"],
+[2,"turtle","con rùa","slow shell rabbit old"],
+[2,"kangaroo","chuột túi","Australia jump pocket baby"],
+[2,"owl","con cú","night bird eyes wise"],
+[2,"crab","con cua","sea legs walk beach"],
+[2,"octopus","con bạch tuộc","eight legs arms sea"]],
+act:[
+[1,"swim","bơi","water pool sea"],
+[1,"sleep","ngủ","bed night tired"],
+[1,"cook","nấu ăn","kitchen food eat"],
+[1,"run","chạy","fast walk legs"],
+[1,"sing","hát","song music voice"],
+[1,"dance","nhảy, múa","music move party"],
+[1,"read","đọc","book eyes newspaper"],
+[1,"write","viết","pen paper letter"],
+[1,"drive","lái xe","car road wheel"],
+[1,"fly","bay","plane bird sky"],
+[1,"cry","khóc","sad eyes tears"],
+[1,"laugh","cười","funny happy joke"],
+[1,"go shopping","đi mua sắm","buy money store"],
+[1,"take a shower","tắm","water bathroom clean"],
+[1,"brush your teeth","đánh răng","mouth morning toothpaste"],
+[1,"play football","đá bóng","kick team goal"],
+[1,"play badminton","chơi cầu lông","racket sport net"],
+[1,"go fishing","đi câu cá","river catch water"],
+[1,"watch a movie","xem phim","cinema TV popcorn"],
+[1,"listen to music","nghe nhạc","song ears headphones"],
+[1,"clean the house","dọn nhà","dirty floor tidy"],
+[1,"wash the dishes","rửa bát","plates water kitchen"],
+[1,"get up","thức dậy","morning bed alarm"],
+[1,"go home","về nhà","work house after"],
+[1,"wait","chờ đợi","time late bus"],
+[1,"climb","leo trèo","mountain up tree"],
+[1,"take a photo","chụp ảnh","camera picture phone"],
+[1,"travel","đi du lịch","plane country holiday"],
+[1,"study","học bài","school exam learn"],
+[2,"get a haircut","đi cắt tóc","short scissors barber salon"],
+[2,"take a nap","ngủ trưa","sleep afternoon short tired"],
+[2,"get lost","bị lạc","map way find road"],
+[2,"be late","đến muộn","time clock minutes hurry"],
+[2,"miss the bus","lỡ xe buýt","late stop wait catch"],
+[2,"catch a cold","bị cảm","sick nose cough medicine"],
+[2,"have a meeting","họp","office work talk boss"],
+[2,"work overtime","làm thêm giờ","late office extra hours"],
+[2,"make friends","kết bạn","meet people new talk"],
+[2,"fall in love","phải lòng, yêu","heart marry girlfriend boyfriend"],
+[2,"save money","tiết kiệm tiền","bank spend buy future"],
+[2,"move house","chuyển nhà","new live boxes change"],
+[2,"ride a bike","đi xe đạp","wheels two road helmet"],
+[2,"water the plants","tưới cây","flowers garden grow trees"],
+[2,"feed the dog","cho chó ăn","food pet eat animal"],
+[2,"snore","ngáy","sleep night noise loud"],
+[2,"whisper","nói thầm","quiet talk secret ear"],
+[2,"go camping","đi cắm trại","tent sleep forest outside"],
+[2,"do yoga","tập yoga","exercise body stretch relax"],
+[2,"play chess","chơi cờ vua","king board black think"],
+[2,"blow out the candles","thổi nến","birthday cake wish fire"],
+[2,"tell a joke","kể chuyện cười","funny laugh story people"],
+[2,"lend","cho mượn","give borrow money back"],
+[2,"complain","phàn nàn","angry bad say unhappy"],
+[2,"apologize","xin lỗi","sorry mistake say wrong"],
+[2,"celebrate","ăn mừng","party birthday happy together"],
+[2,"exercise","tập thể dục","gym run body healthy"]],
+nature:[
+[1,"sun","mặt trời","hot sky yellow"],
+[1,"moon","mặt trăng","night sky round"],
+[1,"star","ngôi sao","night sky small"],
+[1,"rain","mưa","water umbrella wet"],
+[1,"snow","tuyết","white cold winter"],
+[1,"wind","gió","blow air strong"],
+[1,"cloud","đám mây","sky white rain"],
+[1,"sea","biển","water beach blue"],
+[1,"river","con sông","water long bridge"],
+[1,"mountain","ngọn núi","high climb tall"],
+[1,"tree","cái cây","green leaves tall"],
+[1,"flower","bông hoa","beautiful garden smell"],
+[1,"fire","lửa","hot red burn"],
+[1,"summer","mùa hè","hot season beach"],
+[1,"winter","mùa đông","cold season snow"],
+[1,"forest","khu rừng","trees animals green"],
+[2,"rainbow","cầu vồng","colors seven sky after"],
+[2,"storm","cơn bão","rain wind strong dangerous"],
+[2,"lightning","tia chớp","storm bright sky thunder"],
+[2,"flood","lũ lụt","water rain river house"],
+[2,"waterfall","thác nước","river high down mountain"],
+[2,"earthquake","động đất","ground shake building Japan"],
+[2,"volcano","núi lửa","fire mountain hot lava"],
+[2,"sunset","hoàng hôn","evening sky down orange"],
+[2,"fog","sương mù","see white morning weather"],
+[2,"temperature","nhiệt độ","hot cold weather degrees"],
+[2,"rose","hoa hồng","flower red love Valentine"],
+[2,"shadow","cái bóng","sun dark light follow"]],
+feel:[
+[1,"happy","vui","sad smile laugh"],
+[1,"sad","buồn","happy cry tears"],
+[1,"hungry","đói","eat food stomach"],
+[1,"thirsty","khát nước","drink water dry"],
+[1,"tired","mệt","sleep work rest"],
+[1,"angry","tức giận","shout mad face"],
+[1,"hot","nóng","cold sun summer"],
+[1,"cold","lạnh","hot winter snow"],
+[1,"big","to, lớn","small large elephant"],
+[1,"fast","nhanh","slow run speed"],
+[1,"rich","giàu","money poor house"],
+[1,"expensive","đắt","cheap money price"],
+[1,"cheap","rẻ","expensive money price"],
+[1,"old","già, cũ","young new age"],
+[1,"beautiful","đẹp","ugly pretty look"],
+[1,"sick","ốm","doctor hospital medicine"],
+[1,"easy","dễ","difficult hard simple"],
+[1,"clean","sạch","dirty wash soap"],
+[1,"noisy","ồn ào","loud quiet sound"],
+[1,"busy","bận","work time free"],
+[2,"bored","chán","nothing interesting fun tired"],
+[2,"nervous","hồi hộp, lo lắng","exam worried scared afraid"],
+[2,"surprised","ngạc nhiên","birthday shocked expect wow"],
+[2,"jealous","ghen tị","want girlfriend boyfriend angry"],
+[2,"embarrassed","xấu hổ, ngượng","red face shy mistake"],
+[2,"proud","tự hào","win parents happy good"],
+[2,"lonely","cô đơn","alone friends sad people"],
+[2,"shy","nhút nhát","talk quiet people nervous"],
+[2,"lazy","lười","work bed nothing sleep"],
+[2,"brave","dũng cảm","afraid scared hero strong"],
+[2,"funny","hài hước","laugh joke smile comedy"],
+[2,"dangerous","nguy hiểm","safe careful hurt risk"],
+[2,"delicious","ngon","food eat taste good"],
+[2,"crowded","đông đúc","people many full busy"],
+[2,"famous","nổi tiếng","know people star actor"],
+[2,"healthy","khỏe mạnh","exercise sick vegetables body"],
+[2,"heavy","nặng","light carry kilo lift"],
+[2,"sleepy","buồn ngủ","tired bed night coffee"],
+[2,"patient","kiên nhẫn","wait calm angry time"]],
+life:[
+[1,"birthday","sinh nhật","cake gift born"],
+[1,"wedding","đám cưới","marry love bride"],
+[1,"weekend","cuối tuần","Saturday Sunday work"],
+[1,"holiday","ngày nghỉ, kỳ nghỉ","work travel rest"],
+[1,"morning","buổi sáng","breakfast afternoon early"],
+[1,"Sunday","Chủ nhật","weekend Monday Saturday"],
+[1,"party","bữa tiệc","people music birthday"],
+[1,"homework","bài tập về nhà","school teacher students"],
+[1,"weather","thời tiết","rain hot sunny"],
+[1,"song","bài hát","sing music listen"],
+[1,"dream","giấc mơ","sleep night see"],
+[1,"name","cái tên","call first family"],
+[1,"lesson","bài học","teacher school learn"],
+[1,"photo","tấm ảnh","camera picture take"],
+[2,"Lunar New Year","Tết Nguyên đán","Tet lucky family holiday"],
+[2,"Christmas","Giáng sinh","December tree Santa gift"],
+[2,"salary","tiền lương","money month work job"],
+[2,"job interview","phỏng vấn xin việc","company question work nervous"],
+[2,"traffic jam","tắc đường","cars road slow late"],
+[2,"exam","kỳ thi","test school study pass"],
+[2,"first date","buổi hẹn đầu tiên","love boy girl dinner"],
+[2,"secret","bí mật","tell know nobody people"],
+[2,"deadline","hạn chót","work finish time late"],
+[2,"nickname","biệt danh","call friends short real"],
+[2,"mistake","lỗi, sai lầm","wrong right correct sorry"],
+[2,"headache","đau đầu","pain medicine hurt sick"],
+[2,"discount","giảm giá","cheap price sale percent"],
+[2,"noise","tiếng ồn","loud sound hear quiet"]]
+};
+/*TABOO-END*/
 {
 const $=i=>document.getElementById(i),K='vocabGame1';
 let st={pts:0,days:[],miss:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -18917,6 +19328,116 @@ function fillLv(x){lvSeen(lvState(x.s),[x.w]);$('info').textContent+=', bậc '+
  const bs=$('stage').querySelectorAll('.choices button');bs.forEach(b=>b.onclick=()=>{const ok=b.textContent===x.ans;bs.forEach(c=>{c.disabled=true;if(c.textContent===x.ans)c.classList.add('ok')});if(!ok)b.classList.add('no');$('gs').innerHTML=esc(x.pre)+'<mark style="background:none;color:var(--g)">'+esc(x.ans)+'</mark>'+esc(x.post);say(x.ex);fb(ok,x,{ans:x.ans,more:x.w+': '+x.vi})})}
 RACE.fill={set:fillSet,play:fillPlay,opt:'Đổi bộ từ'};
 /*FILL-END*/
+/*PARTY-START*/
+/* ---------- Đoán từ (guess) và Nối từ (chain): nhiều người chuyền tay một máy, không cần mạng. Người 1 (hay Đội 1) là chủ trang, chỉ điểm của người 1 được cộng.
+   Hai trò này không hỏi từ đã dạy nên wrong luôn rỗng và không tính là buổi ôn. Tên dùng chung st.names với Lật thẻ. Màn chọn dùng trSet ---------- */
+/* Giữ màn hình sáng trong lúc nghĩ hay tả; máy nào không cho thì thôi */
+let ptLock=null;const ptWake=async on=>{try{if(!on){const l=ptLock;ptLock=null;if(l)await l.release()}else if(!ptLock||ptLock.released)ptLock=await navigator.wakeLock.request('screen')}catch(e){ptLock=null}};
+/* Ô nhập tên, đặt trước dòng chú thích; trả về hàm hiện đúng n ô */
+function ptNames(){$('rh').insertAdjacentHTML('beforebegin','<div id="nmw"><h3 class="ol" id="lm">Tên người chơi</h3><div class="nms" role="group" aria-labelledby="lm">'+typed(st.names).map((t,i)=>'<input id="nm'+i+'" style="--pc:'+PCOL[i]+'" maxlength="16" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="'+pn(i)+'" aria-label="Tên '+(i?'người chơi '+(i+1):'của bạn')+'" value="'+esc(t)+'">').join('')+'</div></div>');
+ const a=[...$('nmw').querySelectorAll('input')];a.forEach(e=>e.oninput=()=>{st.names=a.map(z=>z.value);save()});return n=>{$('nmw').classList.toggle('hide',!n);a.forEach((e,i)=>e.classList.toggle('hide',i>=n))}}
+const ptBoard=(nm,v,on,x)=>'<div class="sbs">'+nm.map((n,i)=>'<div style="--pc:'+PCOL[i]+'" class="'+(i===on?'on':'')+(x&&x.out(i)?' out':'')+'"><span>'+esc(n)+'</span>'+(x?'<i class="hp">'+x.hp(i)+'</i>':'')+'<b>'+v[i]+'</b></div>').join('')+'</div>';
+const ptRank=(nm,rows)=>'<div class="rk">'+rows.map(([i,t])=>'<div style="--pc:'+PCOL[i]+'"><span><i class="dot"></i>'+esc(nm[i])+'</span><span></span><b>'+t+'</b></div>').join('')+'</div>';
+const ptJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' và '+a.at(-1);
+/* Đồng hồ: hold giây đầu chưa chạy (để chuyền máy), đứng lại khi tắt màn hình hay sang ứng dụng khác. draw(giây còn lại), end() khi hết giờ */
+function ptClock(sec,hold,live,draw,end){let left=sec,last=Date.now(),on=true;draw(left);const tm=setInterval(()=>{if(!live()){clearInterval(tm);ptWake(false);return}const t=Date.now(),d=Math.min(.5,(t-last)/1000);last=t;if(!on||document.hidden)return;if(hold>0){hold-=d;return}left=Math.max(0,left-d);draw(left);if(!left){clearInterval(tm);end()}},100);
+ return{stop(){clearInterval(tm)},pause(v){on=!v}}}
+
+/* ===== 1. Đoán từ ===== */
+const GTOPIC=[['food','Đồ ăn uống'],['thing','Đồ vật'],['place','Nơi chốn'],['who','Người và nghề'],['animal','Con vật'],['act','Hoạt động'],['nature','Thiên nhiên'],['feel','Tính từ'],['life','Cuộc sống']];
+/* Câu mở đầu cho người tả; câu nào có từ cấm của thẻ thì bỏ */
+const GSTART={food:['You have it when...','It tastes...','It is made from...','You can get it at...','It looks like...','People like it because...'],thing:['You use it to...','You can find it in...','It is made of...','It looks like...','You need it when...','It is bigger than...'],place:["It's a place where...",'You go there to...','You can see many... there','You go there when...','There is a... in it'],who:['This is a person who...','You meet this person when...','Every day, this person...','This person needs...','This person has...'],animal:["It's an animal that...",'It lives in...','It can...','It has...','It is smaller than...','It likes...'],act:['You do this when...','You need... to do this','People do this in...','Before you do this, you...','I do this every...','After you do this, you...'],nature:['You can find it...','It happens when...','It is like a..., but...','It makes you feel...','There is a lot of it in...'],feel:['You are like this when...','A person like this...','For example, a... is like this','You say this when...','It means very...'],life:['It happens when...','You have this when...','Everyone has one...','You think about it when...','It is a kind of...']};
+const TBC=Object.entries(TABOO).flatMap(([k,a])=>a.map(([l,w,vi,no])=>({k,l,w,vi,no:no.split(' ')}))),gWs=s=>s.toLowerCase().split(/[^a-z']+/).filter(Boolean),gStem=w=>w.replace(/(?:ies|es|s|ed|ing)$/,'');
+const gStart=x=>{const no=new Set([...x.no,...x.w.split(' ')].flatMap(z=>gWs(z).map(gStem)));return shuf(GSTART[x.k].filter(s=>!gWs(s).some(z=>z.length>2&&no.has(gStem(z))))).slice(0,3)};
+const guessOpt=()=>rcOpt('guess',{p:[[3,4,5,6,'d2','d3'],3],k:[['all',...GTOPIC.map(z=>z[0])],'all'],v:[[1,2],1],t:[[60,90,120],90],r:[[1,2,3,4],2]}),GK=K+'Guess',gPool=o=>TBC.filter(x=>(o.k==='all'||x.k===o.k)&&x.l<=o.v),gN=o=>typeof o.p==='string'?+o.p[1]:o.p;
+/* Ván dở giữ trên máy ở vocabGame1Guess, ghi lại ở đầu mỗi lượt */
+const gKeep=x=>{try{x?localStorage.setItem(GK,JSON.stringify(x)):localStorage.removeItem(GK)}catch(e){}};
+function gOpen(){try{const x=JSON.parse(localStorage.getItem(GK)),o=x.o,n=gN(o),num=v=>Number.isInteger(v)&&v>=0;return n>1&&n<7&&num(x.i)&&x.i>0&&x.i<n*o.r&&x.sc.length===n&&x.sc.every(num)&&Array.isArray(x.used)&&Array.isArray(x.skip)&&num(x.score)&&num(x.right)&&num(x.total)&&gPool(o).length&&[60,90,120].includes(o.t)?x:null}catch(e){return null}}
+function guessSet(){const old=gOpen();let nms=null;trSet('guess','Đoán từ',guessOpt(),[['p','Người chơi',[...[3,4,5,6].map(n=>[n+' người',n,3]),['2 đội','d2',3],['3 đội','d3',3]]],['k','Chủ đề',[['Trộn tất cả','all',6],...GTOPIC.map(z=>[z[1],z[0]])]],['v','Mức từ',[['Từ dễ',1,3],['Thêm từ khó hơn',2,3]]],['t','Thời gian mỗi lượt',[['60 giây',60],['90 giây',90],['120 giây',120]]],['r','Số lượt tả của mỗi người hoặc mỗi đội',[1,2,3,4].map(n=>[n+' lượt',n,3])]],
+  c=>{const team=typeof c.p==='string',n=gN(c);if(nms)nms(team?0:n);return(team?'Mỗi lượt một người trong đội tả, cả đội đoán, đúng thì đội được 1 điểm. Mỗi đội cần từ 2 người, bạn ở Đội 1. ':'Mỗi lượt một người tả, ai cũng được đoán. Đúng thì người tả và người đoán ra cùng được 1 điểm. Bạn tả trước. ')+'Có '+gPool(c).length+' từ, cả ván khoảng '+Math.round(n*c.r*(c.t+25)/60)+' phút.'});
+ nms=ptNames();nms(typeof guessOpt().p==='string'?0:gN(guessOpt()));
+ if(old){$('stage').querySelector('.q').insertAdjacentHTML('afterend','<button id="cont">Chơi tiếp ván dở: lượt '+(old.i+1)+'/'+gN(old.o)*old.o.r+(typeof old.o.p==='string'?' ('+old.o.p[1]+' đội)':' ('+esc(names(old.tn,gN(old.o)).join(', '))+')')+'</button>');$('cont').onclick=()=>guess(old)}}
+function guess(old){const G=old||{o:guessOpt(),tn:typed(st.names),i:0,sc:[],used:[],skip:[],score:0,right:0,total:0},o=G.o,me=turn,team=typeof o.p==='string',n=gN(o),T=n*o.r,nm=team?Array.from({length:n},(_,i)=>'Đội '+(i+1)):names(G.tn,n),named=typed(G.tn),mm=trMem('guess'),pool=gPool(o);
+ if(!old)G.sc=Array(n).fill(0);({score,right,total}=G);const live=()=>me===turn&&!$('play').classList.contains('hide'),info=()=>{$('info').textContent='Lượt '+(G.i+1)+'/'+T;prog(G.i,T)};
+ /* Thẻ: chưa gặp trên máy này trước, rồi thẻ gặp lâu nhất; trong một ván chỉ lặp lại khi đã hết thẻ */
+ let deck=[],cur=null;const deal=()=>{if(!deck.length){const u=new Set(G.used),seen=new Map(mm.seen.map((w,i)=>[w,i]));let a=pool.filter(x=>!u.has(x.w));if(!a.length){G.used=[];a=pool.filter(x=>x!==cur)}deck=shuf(a).sort((x,y)=>(seen.has(x.w)?seen.get(x.w):-1)-(seen.has(y.w)?seen.get(y.w):-1))}
+  cur=deck.shift();G.used.push(cur.w);mm.seen=mm.seen.filter(w=>w!==cur.w).concat(cur.w).slice(-600);save();return cur};
+ const pass=()=>{if(!live())return;const d=G.i%n,you=!team&&!d&&!named[0];info();if(G.i)gKeep(Object.assign(G,{score,right,total}));
+  $('stage').innerHTML=ptBoard(nm,G.sc,d)+'<div class="pps" style="--pc:'+PCOL[d]+'"><p class="q">'+(team?esc(nm[d])+' cử một người cầm máy':you?'Đến lượt bạn tả':'Đưa máy cho '+esc(nm[d]))+'</p><p>'+(team?'Chỉ người cầm máy được nhìn thẻ. Đội khác có thể đứng sau lưng để bắt từ cấm.':'Những người khác không nhìn màn hình nhé.')+'</p></div><button class="p" id="go">Bắt đầu tả</button><div class="tr"><p><b>Người tả:</b> chỉ nói tiếng Anh, không nói từ cần đoán và các từ cấm, kể cả dạng khác của chúng. Lỡ nói thì bấm Bỏ qua.</p><p><b>Người đoán:</b> nói to đáp án bằng tiếng Anh.</p></div>';
+  $('go').onclick=()=>round(d);rcTop()};
+ const round=d=>{const got=[];let over=false,at=0,x;ptWake(true);
+  $('stage').innerHTML='<div class="gtm" id="gt"><div class="tbar" role="timer" aria-label="Thời gian còn lại"><i></i></div><b></b></div><div class="gcd" id="gc"></div><div class="gbt">'+(team?'<div class="gwh one"><button class="p" data-g="0">Đoán đúng</button></div>':'<h3 class="hint" id="gl">Ai đoán đúng thì bấm tên người đó</h3><div class="gwh'+(n%2?'':' tri')+'" role="group" aria-labelledby="gl">'+nm.map((t,i)=>i===d?'':'<button data-g="'+i+'" style="--pc:'+PCOL[i]+'">'+esc(t)+'</button>').join('')+'</div>')+'<button id="sk">Bỏ qua</button></div>';
+  const bar=$('gt').querySelector('i'),num=$('gt').querySelector('b'),here=()=>live()&&num.isConnected;
+  const card=()=>{x=deal();at=Date.now();const no=x.no.map(t=>'<span>'+esc(t)+'</span>').join('');$('gc').innerHTML='<p class="gw" lang="en">'+esc(x.w)+'</p><p class="gv">'+esc(x.vi)+'</p><h3>Không được nói</h3><div class="gno" lang="en">'+no+'</div><h3>Có thể bắt đầu bằng</h3><p class="gst" lang="en">'+gStart(x).map(s=>'<span>'+esc(s)+'</span>').join('')+'</p>'};
+  /* Bấm liền hai cái thì chỉ tính một, vì thẻ sau vừa hiện ra */
+  const mark=g=>{if(over||!here()||Date.now()-at<400)return;got.push({x,g});card()};
+  $('stage').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>mark(team?d:+b.dataset.g));$('sk').onclick=()=>mark(-1);
+  card();at=0;rcTop();ptClock(o.t,0,here,l=>{num.textContent=Math.ceil(l);bar.style.transform='scaleX('+l/o.t+')';$('gt').classList.toggle('low',l<=10)},()=>{over=true;got.push({x,g:-1,late:1});ptWake(false);say("Time's up!",1);review(d,got)})};
+ /* Xem lại cả lượt: bấm ô bên phải để sửa, mỗi lần bấm chuyển sang người kế tiếp */
+ const review=(d,got)=>{const next=team?[-1,d]:[-1,...nm.map((_,i)=>i).filter(i=>i!==d)],sum=()=>got.filter(z=>z.g>=0).length;$('info').textContent='Hết giờ lượt '+(G.i+1)+'/'+T;
+  $('stage').innerHTML='<p class="q" id="gq" aria-live="polite"></p><p class="hint">Ghi nhầm thì bấm ô bên phải để sửa. Từ cuối cùng đoán kịp lúc hết giờ thì cũng sửa ở đây.</p><ul class="grv">'+got.map((z,j)=>'<li><button data-say="'+esc(z.x.w)+'" aria-label="Nghe: '+esc(z.x.w)+'">▶</button><span><b lang="en">'+esc(z.x.w)+'</b><small>'+esc(z.x.vi)+'</small></span><button data-j="'+j+'"></button></li>').join('')+'</ul><button class="p" id="nx"></button><p class="hint" id="ts"></p>';
+  const draw=()=>{$('gq').textContent='Hết giờ! Đoán được '+sum()+' từ';$('stage').querySelectorAll('[data-j]').forEach(b=>{const g=got[b.dataset.j].g;b.className=g<0?'':'on';if(g>=0)b.style.setProperty('--pc',PCOL[g]);b.textContent=g<0?'Chưa đoán ra':team?'Đoán đúng':nm[g]+' đoán đúng'})};draw();
+  $('nx').textContent=G.i+1<T?'Ghi điểm, sang lượt sau':'Ghi điểm, xem kết quả';$('stage').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say,.8));
+  $('stage').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const z=got[b.dataset.j];z.g=next[(next.indexOf(z.g)+1)%next.length];draw()});
+  $('nx').onclick=()=>{let p=0;for(const z of got){if(z.g>=0){G.sc[d]++;if(!team)G.sc[z.g]++;if(!d||!team&&!z.g)p+=10}if(!d){total++;if(z.g>=0)right++;else if(!z.late)G.skip.push(z.x.w)}}score+=p;good('',p);G.i++;G.i<T?pass():fin()};rcTop()};
+ const fin=()=>{gKeep(null);ptWake(false);const top=Math.max(...G.sc),w=nm.filter((_,i)=>G.sc[i]===top),res=rcRes(o,null,Object.assign(team?{teams:n}:{players:n},{topic:o.k,level:o.v,secs:o.t,turns:o.r,won:G.sc.slice(),skip:[...new Set(G.skip)].slice(0,40)}));
+  rcEnd(!top?'Chưa ai có điểm, chơi lại nhé!':w.length>1?'Hòa! '+ptJoin(w)+' cùng được '+top+' điểm.':(w[0]==='Bạn'?'Bạn thắng':w[0]+' thắng')+' với '+top+' điểm!',res,ptRank(nm,G.sc.map((v,i)=>[i,v+' điểm']).sort((a,b)=>G.sc[b[0]]-G.sc[a[0]]||a[0]-b[0]))+'<p class="hint">Tổng điểm của bạn được cộng '+score+'.</p>'+rcMiss([...new Set(G.skip)].slice(0,12).map(s=>({t:s,vi:(TBC.find(z=>z.w===s)||{}).vi}))).replace('Nghe lại chỗ sai',team?'Từ Đội 1 đã bỏ qua':'Từ bạn đã bỏ qua khi tả'))};
+ pass()}
+
+/* ===== 2. Nối từ =====
+   Bàn phím riêng của trò nên không có gợi ý chữ của điện thoại. Từ có trong kho (từ đang học và cả sáu bậc, kể cả dạng số nhiều, quá khứ, -ing, so sánh, -ly) thì nhận ngay; từ khác thì cả nhóm quyết.
+   Dạng khác của một từ đã dùng (cat, cats) tính là lặp lại. Từ kết thúc bằng x thì dùng chữ đứng trước nó */
+const chainOpt=()=>rcOpt('chain',{p:[[2,3,4,5,6],2],t:[[15,20,30,45],30],l:[[1,2,3],1]});
+const CADJ=new Set('big small fast slow old young new long short tall high low hot cold warm cool cheap rich poor strong weak hard soft easy happy busy early late near clean dirty heavy light dark bright loud quiet kind nice large wide deep thin thick fat sweet smart clever funny pretty ugly lucky hungry angry healthy noisy simple safe strange close great fine brave calm fresh full dry wet sad good friendly lonely narrow sharp smooth rough tight tiny quick wise sunny windy cloudy sleepy thirsty crazy'.split(' ')),CNOS=new Set('big small fast old young new long short tall hot cold cheap rich poor strong weak hard soft easy happy busy early late large wide deep thin thick smart clever sad bad nice great safe strange brave fresh loud bright pretty ugly beautiful'.split(' ')),CNPL=new Set('child man woman person foot tooth mouse wife life leaf knife shelf wolf half sheep fish'.split(' ')),CNOUN=/^(?:con|cái|chiếc|quả|trái|cây|người|nhà|món|đồ|bộ|phòng|ngôi|bệnh|hoa|nước) /;
+/* Các từ gốc có thể có của t, chỉ khi t được viết đúng chính tả từ gốc đó. Chỗ không chắc thì trả về rỗng để cả nhóm quyết */
+function chRoots(t){const o=[],cvc=b=>/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(b),add=(b,k,dbl)=>{if(b.length<2)return;if(k==='s'){if(CNPL.has(b)||CNOS.has(b)||/(?:ful|ous|est|ing)$/.test(b))return}else if(k==='ed'||k==='ing'){if(k==='ed'&&(FIRR.has(b)||[...IRR.values()].includes(b))||!dbl&&cvc(b))return;o.push({b,verb:1});return}else if(k==='er'){if(!CADJ.has(b)||!dbl&&cvc(b))return}else if(!CADJ.has(b)&&!/(?:ful|ous|al|ive|ent|ant)$/.test(b))return;o.push({b,own:k==='ly'})};let m;
+ if(m=/^(.+)ies$/.exec(t))add(m[1]+'y','s');else if((m=/^(.+(?:s|x|z|ch|sh|o))es$/.exec(t)))add(m[1],'s');if((m=/^(.+)s$/.exec(t))&&!/(?:s|x|z|ch|sh|[^aeiou]y)$/.test(m[1]))add(m[1],'s');
+ if(m=/^(.+)ied$/.exec(t))add(m[1]+'y','ed');else if(m=/^(.+)ed$/.exec(t)){add(m[1]+'e','ed',1);if(!/(?:e|[^aeiou]y)$/.test(m[1]))add(m[1],'ed');if(/([^aeiou])\1$/.test(m[1]))add(m[1].slice(0,-1),'ed',1)}
+ if(m=/^(.+)ying$/.exec(t))add(m[1]+'ie','ing',1);if(m=/^(.+)ing$/.exec(t)){if(!/[eoy]$/.test(m[1]))add(m[1]+'e','ing',1);if(m[1]==='be'||!/[^eoy]e$/.test(m[1]))add(m[1],'ing');if(/([^aeiou])\1$/.test(m[1]))add(m[1].slice(0,-1),'ing',1)}
+ if(m=/^(.+)i(?:er|est)$/.exec(t))add(m[1]+'y','er',1);else if(m=/^(.+)e(?:r|st)$/.exec(t)){add(m[1]+'e','er',1);if(!/y$/.test(m[1])||/[aeiou]y$/.test(m[1]))add(m[1],'er');if(/([^aeiou])\1$/.test(m[1]))add(m[1].slice(0,-1),'er',1)}
+ if(m=/^(.+)ily$/.exec(t))add(m[1]+'y','ly');else if(m=/^(.+)ly$/.exec(t))add(/[bcdfgkptz]$/.test(m[1])&&CADJ.has(m[1]+'le')?m[1]+'le':m[1],'ly');
+ return o}
+let chLx=null,chAt=null;/* chữ thường -> mục từ; dựng lại khi vừa tải xong từ theo bậc */
+function chLex(){if(chLx&&chAt===ALL)return chLx;const M=new Map();for(const x of[...ALL.values(),...WORDS])if(/^[a-z]{2,}$/i.test(x.w)&&!M.has(x.w.toLowerCase()))M.set(x.w.toLowerCase(),x);chLx=M;chAt=ALL;return M}
+/* Tra một từ gõ vào: x là mục từ (nếu biết), fam là tên họ từ để bắt lặp lại; ok: nhận ngay hay phải hỏi cả nhóm */
+function chFind(t,extra){const L=chLex(),has1=b=>L.has(b)||extra&&extra.has(b);if(has1(t))return{ok:true,x:L.get(t),fam:t};if(IRR.has(t)&&L.has(IRR.get(t)))return{ok:true,x:L.get(IRR.get(t)),fam:IRR.get(t)};
+ for(const r of chRoots(t))if(has1(r.b)){const x=L.get(r.b);if(r.verb&&x&&CNOUN.test(x.vi))continue;return{ok:true,x,fam:r.own?t:r.b}}return{ok:false,fam:t}}
+const chLast=w=>{const s=w.toLowerCase().replace(/x+$/,'');return s?s.at(-1):w.at(-1).toLowerCase()};
+/* Từ do máy đưa ra: dễ trước, tránh để người sau phải nối từ chữ hiếm */
+function chBot(c,used){const L=[...chLex()].filter(([k,x])=>k.length>2&&k.length<9&&(!c||k[0]===c)&&!used.has(k)&&!used.has(chFind(k).fam)&&!/^[A-Z]/.test(x.w)),easy=L.filter(([k,x])=>/^A/.test(x.l||'')),good1=easy.filter(([k])=>!/[jquvxzioy]$/.test(k));const a=good1.length?good1:easy.length?easy:L;return a.length?a[Math.random()*a.length|0]:null}
+/* Hai từ trong kho gần giống từ vừa gõ nhất, để nhắc chính tả */
+function chNear(t,used){const n=t.length>6?2:1;const o=[];for(const[k,x]of chLex())if(k[0]===t[0]&&Math.abs(k.length-t.length)<=n&&!used.has(k)&&k.length>3){const d=edits(t,k);if(d<=n)o.push([d,x])}return o.sort((a,b)=>a[0]-b[0]).slice(0,2).map(z=>z[1])}
+function chainSet(){const c0=chainOpt();let nms=null;trSet('chain','Nối từ',c0,[['p','Người chơi',[2,3,4,5,6].map(n=>[n+' người',n])],['t','Thời gian mỗi lượt',[15,20,30,45].map(n=>[n+' giây',n,3])],['l','Số mạng mỗi người',[1,2,3].map(n=>[n+' mạng',n])]],c=>{if(nms)nms(c.p);return'Gõ một từ bắt đầu bằng chữ cuối của từ trước, từ 3 chữ trở lên, không lặp lại. Hết giờ thì mất 1 mạng, hết mạng là bị loại. Cứ 12 từ thì đồng hồ ngắn đi một chút.'});
+ nms=ptNames();nms(c0.p);$('go').insertAdjacentHTML('beforebegin','<p class="hint hide" id="sh" aria-live="polite"></p><button id="rl" class="hide" style="margin:0 0 12px">Tải lại</button>');
+ const draw=()=>{const w=lvSt!==1;$('go').disabled=w;$('sh').classList.toggle('hide',!w);$('sh').textContent=!w?'':lvSt?'Chưa tải được kho từ, bạn xem lại mạng rồi bấm Tải lại.':'Đang tải kho từ…';$('rl').classList.toggle('hide',lvSt!==2);$('rl').onclick=loadLv},g=$('go');draw();lvCb=()=>{if(g.isConnected)draw()}}
+function chain(){if(lvSt!==1)return chainSet();const o=chainOpt(),me=turn,n=o.p,tn=typed(st.names).slice(0,n),nm=names(tn,n),hp=Array(n).fill(o.l),won=Array(n).fill(0),used=new Set(),extra=new Set(),voted=[],log=[],lost=[];let cur=0,buf='',c='',clk=null,open=false,first=true;
+ $('stage').innerHTML='<div class="ch"><div id="sb" class="sb1"></div><p id="who" aria-live="polite"></p><div class="chr"><p class="chw" id="cw" lang="en"></p><p class="hint chv" id="cv"></p></div><div class="gtm" id="gt"><div class="tbar" role="timer" aria-label="Thời gian còn lại"><i></i></div><b></b></div><div id="kb"><div class="chb" id="bf" lang="en" aria-live="polite"></div><p class="fb" id="fb" aria-live="polite"></p><div class="cwk" id="ck">'+['qwertyuiop','asdfghjkl','zxcvbnm<'].map(r=>'<div class="kr">'+[...r].map(k=>k==='<'?'<button class="w" data-c="<" aria-label="Xóa một chữ">⌫</button>':'<button data-c="'+k+'">'+k+'</button>').join('')+'</div>').join('')+'<button class="p" id="ok">Xong</button></div></div><div id="vt" class="tr hide"></div><p class="hint chl" id="lg" lang="en"></p></div>';
+ const root=$('stage').firstChild,live=()=>me===turn&&root.isConnected,bar=$('gt').querySelector('i'),num=$('gt').querySelector('b'),lim=()=>Math.round(Math.max(o.t*.4,o.t*(1-.1*Math.floor(log.length/12)))),alive=()=>hp.filter(v=>v>0).length;
+ const show=(w,vi)=>{const s=w.toLowerCase(),k=s.lastIndexOf(c);$('cw').innerHTML=esc(w.slice(0,k))+'<mark>'+esc(w[k])+'</mark>'+esc(w.slice(k+1));$('cv').textContent=(vi||'')+(k<s.length-1?(vi?'. ':'')+'Ít từ bắt đầu bằng x nên nối từ chữ '+c+'.':'')};
+ const draw=()=>{$('bf').innerHTML='<b>'+esc(buf[0]||'')+'</b>'+esc(buf.slice(1))+'<i></i>'},tell=(t,k)=>{$('fb').className='fb '+(k||'');$('fb').textContent=t;$('bf').classList.toggle('bad',k==='no')};
+ const board=()=>{$('sb').innerHTML=ptBoard(nm,won,cur,{out:i=>hp[i]<1,hp:i=>'♥'.repeat(hp[i])});$('who').innerHTML='<span>Đến lượt </span><i>'+(cur||tn[0]?esc(nm[cur]):'bạn')+'</i>';$('info').textContent=log.length+' từ';$('lg').textContent=log.length>1?log.slice(-9,-1).reverse().map(z=>z.w).join(', '):'';prog(n*o.l-hp.reduce((a,v)=>a+v,0),n*o.l-1)};
+ /* Nhận một từ vào chuỗi: của người chơi (i từ 0) hay của máy (i = -1) */
+ const put=(w,vi,fam,i)=>{used.add(w.toLowerCase());used.add(fam);log.push({w,vi,i});c=chLast(w);show(w,vi)};
+ const ask=()=>{if(!live())return;open=true;buf=c;$('vt').classList.add('hide');$('kb').classList.remove('hide');board();draw();if(first)tell('Gõ một từ bắt đầu bằng chữ '+c+'.');const L=lim();ptWake(true);if(clk)clk.stop();clk=ptClock(L,first?4:1.5,live,l=>{num.textContent=Math.ceil(l);bar.style.transform='scaleX('+l/L+')';$('gt').classList.toggle('low',l<=5)},timeUp);first=false};
+ const step=()=>{do cur=(cur+1)%n;while(hp[cur]<1)};
+ const panel=(h,bs)=>{open=false;$('kb').classList.add('hide');$('vt').innerHTML=h+'<div class="row">'+bs.map((b,j)=>'<button data-b="'+j+'"'+(j?'':' class="p"')+'>'+b[0]+'</button>').join('')+'</div>';$('vt').classList.remove('hide');$('vt').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(live())bs[b.dataset.b][1]()})};
+ const take=(w,vi,fam)=>{clk.stop();won[cur]++;if(!cur){right++;total++;score+=10;good('',10)}put(w,vi,fam,cur);tell('✓ '+w+(vi?': '+vi:''),'ok');say(w,.85);step();ask()};
+ const enter=()=>{if(!open||!live())return;const t=buf;if(t.length<3)return tell(t.length<2?'Gõ tiếp từ của bạn đã nhé.':'Từ cần có 3 chữ trở lên.','no');const f=chFind(t,extra);
+  if(used.has(t)||used.has(f.fam)||!f.ok&&chRoots(t).some(r=>used.has(r.b)))return tell(used.has(t)?'"'+t+'" đã dùng rồi, nghĩ từ khác nhé.':'"'+t+'" cùng một từ với "'+(used.has(f.fam)?f.fam:chRoots(t).find(r=>used.has(r.b)).b)+'" đã dùng rồi.','no');
+  if(f.ok){const own=f.x&&f.x.w.toLowerCase()===t;return take(own?f.x.w:t,f.x?own?f.x.vi:f.x.vi+' ('+f.fam+')':'',f.fam)}
+  clk.pause(true);const near=chNear(t,used);panel('<p class="s" lang="en">'+esc(t)+'</p><p>Từ này chưa có trong kho của game. Cả nhóm có nhận không?</p>'+(near.length?'<p class="hint">Có thể bạn định viết '+near.map(z=>'<b lang="en">'+esc(z.w)+'</b> ('+esc(z.vi)+')').join(' hoặc ')+'.</p>':'')+'<p class="hint">Đồng hồ đang dừng.</p>',[['Nhận từ này',()=>{extra.add(t);voted.push(t);take(t,'',t)}],['Không nhận, gõ lại',()=>{$('vt').classList.add('hide');$('kb').classList.remove('hide');open=true;tell('Cả nhóm không nhận "'+t+'", nghĩ từ khác nhé.','no');clk.pause(false)}]])};
+ /* Hết giờ: máy nối giúp một từ để cả nhóm học thêm và chuỗi chạy tiếp */
+ const timeUp=()=>{if(!live())return;hp[cur]--;if(!cur)total++;const out=hp[cur]<1,who=cur||tn[0]?nm[cur]:'Bạn',old=c;if(out)lost.push(cur);let b=chBot(old,used);const same=!!b;if(!b)b=chBot('',used);if(b)put(b[1].w,b[1].vi,b[0],-1);const end1=alive()<2;ptWake(false);
+  board();$('who').innerHTML='<span>Hết giờ!</span>';panel('<p class="s">'+esc(who)+(out?' bị loại':' mất 1 mạng, còn '+hp[cur])+'</p>'+(b?'<p>'+(same?'Máy nối giúp: ':'Hết từ bắt đầu bằng '+old+', đổi sang từ mới: ')+'<b lang="en">'+esc(b[1].w)+'</b>, '+esc(b[1].vi)+'</p>':''),[[end1?'Xem kết quả':'Tiếp tục',()=>{if(end1)return fin();step();tell('');ask()}]]);say(b?b[1].w:"Time's up!",.85)};
+ const fin=()=>{const w=hp.findIndex(v=>v>0),order=[w,...lost.slice().reverse()],mine=log.filter(z=>z.i>=0),best=mine.reduce((a,z)=>z.w.length>(a?a.w.length:0)?z:a,null);ptWake(false);
+  const res=rcRes(o,null,{players:n,secs:o.t,lives:o.l,words:mine.length,won:won.slice(),place:order.indexOf(0)+1,voted:voted.slice(0,20)});
+  rcEnd(nm[w]+(w||tn[0]?' thắng!':' thắng rồi!'),res,ptRank(nm,order.map(i=>[i,won[i]+' từ']))+'<p class="hint">Cả nhóm nối được '+mine.length+' từ'+(best?', từ dài nhất là <b lang="en">'+esc(best.w)+'</b>':'')+'. Tổng điểm của bạn'+(tn[0]?' ('+esc(nm[0])+')':'')+' được cộng '+score+'.</p><h3 class="ol">Các từ trong ván</h3><div class="wl" style="margin:0 0 14px">'+log.slice(-80).map(z=>'<div><span lang="en">'+esc(z.w)+'</span><small>'+esc(z.vi||'từ cả nhóm nhận')+'</small></div>').join('')+'</div>')};
+ const key1=k=>{if(!open||!live())return;if(k==='<'){if(buf.length>1)buf=buf.slice(0,-1)}else if(buf.length<20)buf+=k;tell('');draw()};
+ $('ck').querySelectorAll('[data-c]').forEach(b=>{b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button===0)key1(b.dataset.c)});b.onclick=e=>{if(!e.detail)key1(b.dataset.c)}});$('ok').onclick=enter;
+ rcKey=e=>{if(!live()){rcKey=null;return}if(!open||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[a-z]$/i.test(e.key)){e.preventDefault();key1(e.key.toLowerCase())}else if(e.key==='Backspace'){e.preventDefault();key1('<')}else if(e.key==='Enter'&&(e.target===document.body||!e.target.closest||!e.target.closest('button'))){e.preventDefault();enter()}};
+ const s=chBot('',used);put(s[1].w,s[1].vi,s[0],-1);rcTop();ask();say(s[1].w,.85)}
+Object.assign(RACE,{guess:{set:guessSet,play:()=>guess(),opt:'Đổi số người, chủ đề, thời gian'},chain:{set:chainSet,play:()=>chain(),opt:'Đổi số người, thời gian, số mạng'}});
+/*PARTY-END*/
 /* Trang được cập nhật giữa ván: chơi tiếp đúng câu đang làm */
 const HOT=window.claude&&window.claude.hot,NEWM=['dictation','survive','route'],QM=['listen','fill','order','gap','dialog'].concat(NEWM);
 const resume=d=>{try{if(!d||!QM.includes(d.mode)||!Array.isArray(d.q))return;const src=d.mode==='dialog'?DIALOGS:WORDS,q=NEWM.includes(d.mode)||d.q[0]&&d.q[0].s&&d.mode==='fill'?d.q:d.q.map(k=>src.find(x=>(x.id||x.w)===k));if(!q.length||q.includes(undefined)||!(d.idx<q.length))return;mode=d.mode;queue=q;idx=d.idx;({score,right,total,wrong}=d.base);$('home').classList.add('hide');$('play').classList.remove('hide');next();if(d.v&&$('in'))$('in').value=d.v}catch(e){home()}};
@@ -18924,7 +19445,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-548b6cacf0ad',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-09b5f9fcdd64',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
