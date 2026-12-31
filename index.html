@@ -123,7 +123,7 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 .trk .flag{position:absolute;right:0;top:0;bottom:0;width:12px;background:repeating-conic-gradient(#fff 0 25%,#14181b 0 50%) 0 0/12px 12px}
 .trk .boost .fire{opacity:1}.trk .fire{opacity:0;transition:opacity .2s}
 .tmask{font:700 21px/1.45 "Space Grotesk",sans-serif;margin:6px 0 0;overflow-wrap:anywhere;min-height:31px}.tmask span{color:var(--mute);letter-spacing:2px}.tmask b{color:light-dark(#007a48,#3ddc97)}.tmask.w{font-size:27px;letter-spacing:3px}
-.tvi{font:700 21px/1.25 "Space Grotesk",sans-serif;margin:10px 0 0}#stage .tin{margin:8px 0}#stage .tin.bad{border-color:var(--bad)}
+.tvi mark{background:#ffd23f;color:#14181b;border-radius:5px;padding:0 5px}.tvi{font:700 21px/1.25 "Space Grotesk",sans-serif;margin:10px 0 0}#stage .tin{margin:8px 0}#stage .tin.bad{border-color:var(--bad)}
 .last{min-height:24px;margin:6px 0 0;font-size:14px;font-weight:600}
 .duel{display:grid;gap:8px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.duel .half{display:grid;gap:8px;align-content:start;padding:10px;border-radius:16px;border:3px solid var(--pc)}
 .duel .half h3{margin:0;font:700 24px/1.15 "Space Grotesk",sans-serif;text-align:center;overflow-wrap:anywhere}.duel .half .st{margin:0;min-height:20px;text-align:center;font-size:14px;line-height:20px;font-weight:600;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -17866,6 +17866,12 @@ const WORDS=[
 {"w":"fix","ipa":"/fɪks/","vi":"sửa","ex":"Can you fix my computer today?","d":"2026-12-30"},
 {"w":"urgent","ipa":"/ˈɜːdʒənt/","vi":"gấp, khẩn cấp","ex":"This message is urgent, so please read it now.","d":"2026-12-30"},
 {"w":"call back","ipa":"/ˌkɔːl ˈbæk/","vi":"gọi lại","ex":"Can you call back in ten minutes?","d":"2026-12-30"}
+,
+{"w":"celebrate","ipa":"/ˈselɪbreɪt/","vi":"ăn mừng, đón (dịp vui)","ex":"We celebrate New Year with our neighbors.","d":"2026-12-31"},
+{"w":"fireworks","ipa":"/ˈfaɪəwɜːks/","vi":"pháo hoa","ex":"We watched the fireworks from the roof.","d":"2026-12-31"},
+{"w":"stay up","ipa":"/ˌsteɪ ˈʌp/","vi":"thức khuya","ex":"I often stay up late on Saturdays.","d":"2026-12-31"},
+{"w":"hope","ipa":"/həʊp/","vi":"hy vọng, mong","ex":"I hope the rain stops soon.","d":"2026-12-31"},
+{"w":"goal","ipa":"/ɡəʊl/","vi":"mục tiêu","ex":"My goal is to read one book a month.","d":"2026-12-31"}
 ];
 /*WORDS-END*/
 /*DIALOGS-START*/
@@ -17918,6 +17924,11 @@ const DIALOGS=[
 {"id":"wrong-order","d":"2026-12-30","lines":[["Zoe","Excuse me, I didn't order this. I ordered chicken noodles."],["Waiter","I'm so sorry. This is for table nine."],["Zoe","That's OK. How long will it take?"],["Waiter","Ten minutes. And the drinks are free tonight."]],"qs":[{"q":"What did Zoe order?","o":["Chicken noodles","Beef noodles","Fried rice"],"w":"order"},{"q":"What is free tonight?","o":["The drinks","The noodles","Table nine"],"w":"free"}]},
 {"id":"lost-bag","d":"2026-12-30","lines":[["Officer","Hello. What happened?"],["Carla","I left my bag on the bus an hour ago."],["Officer","What was in it?"],["Carla","My phone and my keys. I was so worried!"],["Officer","Good news. The bus driver brought it here."]],"qs":[{"q":"Where did Carla leave her bag?","o":["On the bus","In a taxi","At the office"],"w":"ago"},{"q":"Who brought the bag back?","o":["The bus driver","The officer","Carla's friend"],"w":"worried"}]},
 {"id":"weekend-fishing","d":"2026-12-30","lines":[["Sam","How was your weekend?"],["Grandpa","It was great. I went fishing with your uncle."],["Sam","Did you catch any fish?"],["Grandpa","I caught three, but your uncle couldn't catch any!"],["Sam","Can I join you next time?"]],"qs":[{"q":"How many fish did Grandpa catch?","o":["Three","One","None"],"w":"weekend"},{"q":"What does Sam want to do?","o":["Go fishing with Grandpa next time","Cook the fish","Visit his uncle"],"w":"join"}]}
+,
+{"id":"new-year-lake","d":"2026-12-31","lines":[["Ruby","Where are you celebrating New Year?"],["Owen","At the lake. The fireworks start at midnight."],["Ruby","I couldn't go last year because I was sick."],["Owen","Then come with us tonight!"],["Ruby","Great! I'll bring some hot tea."]],"qs":[{"q":"Where is Owen celebrating New Year?","o":["At the lake","At home","At a restaurant"],"w":"celebrate"},{"q":"What happens at midnight?","o":["The fireworks start","Ruby makes hot tea","Owen goes home"],"w":"fireworks"}]},
+{"id":"tired-morning","d":"2026-12-31","lines":[["Dean","You look tired this morning."],["Tara","I stayed up until two last night."],["Dean","Were you working on your report?"],["Tara","No, I watched a movie with my sister. After that, I couldn't sleep."]],"qs":[{"q":"Why did Tara stay up?","o":["She watched a movie","She worked on a report","She talked to Dean"],"w":"stay up"},{"q":"Who was with Tara last night?","o":["Her sister","Dean","Her manager"],"w":"stay up"}]},
+{"id":"running-goal","d":"2026-12-31","lines":[["Coach","What is your goal this year, Kim?"],["Kim","I want to run ten kilometers."],["Coach","How often do you run now?"],["Kim","Twice a week, before I go to work."],["Coach","Good. Let's run together on Sunday at six."]],"qs":[{"q":"What is Kim's goal?","o":["To run ten kilometers","To run every day","To find a new job"],"w":"goal"},{"q":"When are they running together?","o":["On Sunday at six","On Sunday at ten","On Monday at six"],"w":"early"}]},
+{"id":"driving-test","d":"2026-12-31","lines":[["Nora","My driving test is tomorrow morning at nine."],["Felix","Are you worried?"],["Nora","A little. I was very nervous last time."],["Felix","I hope you pass. Call me after the test!"],["Nora","I will. Then we can celebrate at the new café."]],"qs":[{"q":"When is Nora's test?","o":["Tomorrow at nine","Today at nine","Tomorrow afternoon"],"w":"worried"},{"q":"Where does Nora want to celebrate?","o":["At the new café","At Felix's house","At the driving school"],"w":"celebrate"}]}
 ];
 /*DIALOGS-END*/
 /*CALLS-START*/
@@ -18353,36 +18364,34 @@ function race(){const o=rcRace(),me=turn,lv=o.s?lvState(o.s):null,one=o.k==='wor
  rcTop();ask();requestAnimationFrame(loop)}
 let rcKey=null;document.addEventListener('keydown',e=>rcKey&&rcKey(e));
 
-/* ===== 2. Gõ tăng tốc ===== */
+/* ===== 2. Gõ tăng tốc =====
+   'Cả câu': đọc cả câu, chỉ gõ một từ, là từ mà câu đó được viết cho, đúng dạng trong câu (walk thành walked). Phần còn lại của câu hiện sẵn. */
 const TPACE=[[6,.9],[4,1.5],[2.5,2.4]],RIV=['Xe xanh','Xe vàng','Xe tím'],tnorm=s=>norm(s).replace(/[.]/g,'').replace(/[-–—]/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 const track=(a,h)=>'<div class="trk" style="--h:'+h+'px">'+a.map((x,i)=>'<div class="ln"><small>'+esc(x.n)+'</small><div class="go"><div class="mvr" id="cr'+i+'">'+CARSIDE(x.c)+'</div></div></div>').join('')+'<div class="flag"></div></div>',ride=(i,p)=>{$('cr'+i).style.transform='translateX('+Math.min(100,p*100)+'%)'};
 const rcType=()=>rcOpt('typerace',{k:[['word','sent'],'word'],v:[[0,1,2],0],n:[[6,10,15],10]});
-const typeSents=n=>pick(WORDS.length,x=>{const k=toks(x).length;return k>2&&k<9}).filter((x,i,a)=>a.findIndex(z=>z.ex===x.ex)===i).slice(0,n);
-/* Từ có gạch nối: gõ có gạch, cách ra hay viết liền đều được */
-const sameSent=(v,s)=>[' ',''].some(h=>compare(v,s.replace(/[-–—]/g,h)).ok);
-/* Từ thứ mấy trong câu đã gõ đúng */
-function okWords(v,T){const k=v.trim()?v.trim().split(/\s+/).map(tnorm):[];let j=0;return T.map(w=>{const a=tnorm(w),n=a.split(' ').length;if(k[j]===a||k[j]===a.replace(/ /g,'')){j++;return true}if(n>1&&k.slice(j,j+n).join(' ')===a){j+=n;return true}j++;return false})}
-function typeSet(){rcSet('typerace','Gõ tăng tốc',rcType(),[['k','Gõ gì',[['Từng từ','word'],['Cả câu','sent']]],['v','Tốc độ các xe khác',[['Chậm',0],['Vừa',1],['Nhanh',2]]],['n','Quãng đường',[['Ngắn, 6 lượt',6],['Vừa, 10 lượt',10],['Dài, 15 lượt',15]]]],{hint:c=>c.k==='sent'?'Nghe rồi gõ cả câu, có sẵn chữ đầu của mỗi từ. Không cần viết hoa hay chấm câu. Gõ đúng hết thì xe tự vọt lên.':'Nghe, xem nghĩa rồi gõ từ, có sẵn chữ đầu. Gõ đúng thì xe tự vọt lên, không cần bấm gì.'})}
-function typerace(){const o=rcType(),me=turn,lv=o.s?lvState(o.s):null,sent=o.k==='sent',Q=(lv?sent?snPick(o.s,o.n,12).slice(0,o.n):lvPick(o.s,o.n):sent?typeSents(o.n):pick(o.n)),N=Q.length,txt=x=>sent?x.ex:x.w,P=TPACE[o.v],missed=[];if(lv)Q.sort(()=>Math.random()-.5);
+/* Câu có từ cần gõ xuất hiện một lần, tách sẵn: pre, ans (phải gõ), post */
+const typeCut=(a,n)=>{const o=[],used=new Set();for(const x of a){if(o.length>=n)break;const q=hit1(x);if(!q||used.has(x.ex)||hit1({w:x.w,ex:q.post+' x .'}))continue;used.add(x.ex);o.push({w:x.w,vi:x.vi,ex:x.ex,pre:q.pre,ans:q.ans,post:q.post})}return o};
+function typeSet(){rcSet('typerace','Gõ tăng tốc',rcType(),[['k','Nghe gì',[['Từng từ','word'],['Cả câu','sent']]],['v','Tốc độ các xe khác',[['Chậm',0],['Vừa',1],['Nhanh',2]]],['n','Quãng đường',[['Ngắn, 6 lượt',6],['Vừa, 10 lượt',10],['Dài, 15 lượt',15]]]],{hint:c=>c.k==='sent'?'Nghe cả câu nhưng chỉ gõ một từ còn thiếu, có sẵn nghĩa và chữ đầu. Gõ đúng thì xe tự vọt lên, không cần bấm gì.':'Nghe, xem nghĩa rồi gõ từ, có sẵn chữ đầu. Gõ đúng thì xe tự vọt lên, không cần bấm gì.'})}
+function typerace(){const o=rcType(),me=turn,lv=o.s?lvState(o.s):null,sent=o.k==='sent',Q=(lv?sent?typeCut(snPick(o.s,o.n,14),o.n):lvPick(o.s,o.n):sent?typeCut(pick(WORDS.length,x=>toks(x).length<14),o.n):pick(o.n)),N=Q.length,txt=x=>sent?x.ex:x.w,key=x=>sent?x.ans:x.w,P=TPACE[o.v],missed=[];if(lv)Q.sort(()=>Math.random()-.5);
  /* Thời gian về đích của xe nhanh nhất, tính theo số chữ phải gõ */
- const full=Q.reduce((a,x)=>a+P[0]+txt(x).length/P[1]+txt(x).split(' ').length*.4,0),R=RIV.map((n,i)=>({n,p:0,T:full*[1,1.18,1.4][i],f:Math.random()*6}));let i=0,seen=0,state='type',last=0,shown=-1,t0=0,open=false;
- $('stage').innerHTML=track([{n:'Bạn',c:RCOL[0]},...R.map((r,k)=>({n:r.n,c:RCOL[k+1]}))],27)+'<p class="last" id="ls2" aria-live="polite"></p><p class="tvi" id="vi"></p><p class="tmask'+(sent?'':' w')+'" id="mk" lang="en"></p><input class="tin" id="in" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="'+(sent?'Gõ câu bạn nghe':'Gõ từ')+'"><div class="row"><button id="sp">Nghe lại</button><button id="ht">Gợi ý</button></div><p class="hint" id="ts"></p>';
- const box=$('in'),live=()=>me===turn&&box.isConnected,x=()=>Q[i],tg=()=>txt(x()).split(/\s+/),rank=()=>1+R.filter(r=>r.p>=1||r.p>i/N).length;
+ const full=Q.reduce((a,x)=>a+P[0]+key(x).length/P[1]+txt(x).split(' ').length*.4,0),R=RIV.map((n,i)=>({n,p:0,T:full*[1,1.18,1.4][i],f:Math.random()*6}));let i=0,seen=0,state='type',last=0,shown=-1,t0=0,open=false;
+ $('stage').innerHTML=track([{n:'Bạn',c:RCOL[0]},...R.map((r,k)=>({n:r.n,c:RCOL[k+1]}))],27)+'<p class="last" id="ls2" aria-live="polite"></p><p class="tvi" id="vi"></p>'+(sent?'<p class="hint" id="mn" style="margin:2px 0 0"></p>':'')+'<p class="tmask w" id="mk" lang="en"></p><input class="tin" id="in" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="'+(sent?'Gõ từ còn thiếu':'Gõ từ')+'"><div class="row"><button id="sp">Nghe lại</button><button id="ht">Gợi ý</button></div><p class="hint" id="ts"></p>';
+ const box=$('in'),live=()=>me===turn&&box.isConnected,x=()=>Q[i],rank=()=>1+R.filter(r=>r.p>=1||r.p>i/N).length;
  const info=()=>{$('info').textContent=(i<N?'Lượt '+(i+1)+'/'+N:'Về đích')+' · đang thứ '+rank()+(lv?' · bậc '+o.s:'')};
- /* Chữ đầu luôn hiện; phần gõ đúng hiện xanh; seen là số chữ (từ) hoặc số từ (câu) đã mở bằng Gợi ý */
- const mask=()=>{const v=box.value,done=sent?okWords(v,tg()):[];let n=0;
-  $('mk').innerHTML=state==='fix'?'<b>'+esc(txt(x()))+'</b>':tg().map((w,k)=>{if(sent)return done[k]?'<b>'+esc(w)+'</b>':k<seen?esc(w):[...w].map((c,j)=>j&&/[\p{L}\p{N}]/u.test(c)?'<span>_</span>':esc(c)).join('');
-   const typed=v.replace(/^\s+/,'').toLowerCase();return[...w].map((c,j)=>{const at=n++;const good=typed.slice(0,at+1)===x().w.toLowerCase().slice(0,at+1);return good?'<b>'+esc(c)+'</b>':at===0||at<=seen&&seen||!/[\p{L}\p{N}]/u.test(c)?esc(c):'<span>_</span>'}).join('')+(n++,'')}).join(sent?' ':'&nbsp; ')};
- const ask=()=>{seen=0;state='type';box.value='';box.classList.remove('bad');$('ht').disabled=false;$('vi').textContent=sent?'Nghe rồi gõ cả câu':x().vi;prog(i,N);info();mask();if(lv)lvSeen(lv,[x().w]);say(txt(x()),[.8,.85,.9][o.v])};
+ /* Chữ đầu luôn hiện; phần gõ đúng hiện xanh; seen là số chữ đã mở bằng Gợi ý */
+ const mask=()=>{const typed=box.value.replace(/^\s+/,'').toLowerCase(),w=key(x()),low=w.toLowerCase();$('mk').innerHTML=state==='fix'?'<b>'+esc(w)+'</b>':[...w].map((c,j)=>c===' '?'&nbsp; ':typed.slice(0,j+1)===low.slice(0,j+1)?'<b>'+esc(c)+'</b>':j===0||j<=seen||!/[\p{L}\p{N}]/u.test(c)?esc(c):'<span>_</span>').join('')};
+ const line=full=>{const z=x();$('vi').innerHTML=sent?esc(z.pre)+(full?'<mark>'+esc(z.ans)+'</mark>':'_____')+esc(z.post):esc(z.vi);if(sent)$('mn').textContent='Nghĩa: '+z.vi};
+ const ask=()=>{seen=0;state='type';box.value='';box.classList.remove('bad');$('ht').disabled=false;line();prog(i,N);info();mask();if(lv)lvSeen(lv,[x().w]);say(txt(x()),[.8,.85,.9][o.v])};
  const jump=()=>{const z=x();if(state==='type'){total++;right++;const p=seen?5:10;score+=p;if(lv&&!wrong.includes(z.w)&&!seen)lvOk(lv,z.w);good(lv||seen?'':z.w,p)}
   $('ls2').textContent='✓ '+(sent?z.ex:z.w+': '+z.vi);$('ls2').style.color='var(--g)';i++;ride(0,i/N);const c=$('cr0');c.classList.add('boost');setTimeout(()=>c.classList.remove('boost'),700);if(i>=N)return done();ask()};
- const same=()=>sent?sameSent(box.value,x().ex):tnorm(box.value)===tnorm(x().w);
+ /* Từ có gạch nối: gõ có gạch, cách ra hay viết liền đều được */
+ const same=()=>[key(x()),key(x()).replace(/[-–—]/g,'')].some(t=>tnorm(box.value)===tnorm(t));
  const check=()=>{if(i>=N||!norm(box.value))return;if(same())return jump();if(state==='fix'){box.classList.add('bad');return}
-  state='fix';rcBad(lv,x().w);missed.push({t:txt(x()),vi:sent?x().w+': '+x().vi:x().vi});$('ht').disabled=true;$('ls2').textContent='Chưa đúng. Gõ lại theo đáp án để xe chạy tiếp.';$('ls2').style.color='var(--bad)';if(sent)$('vi').textContent='Bạn gõ: '+box.value.trim();box.value='';mask();say(txt(x()),.75)};
+  state='fix';rcBad(lv,x().w);missed.push({t:txt(x()),vi:sent?x().w+': '+x().vi:x().vi});$('ht').disabled=true;$('ls2').textContent='Chưa đúng: '+box.value.trim().slice(0,24)+'. Gõ lại theo đáp án để chạy tiếp.';$('ls2').style.color='var(--bad)';if(sent)line(1);box.value='';mask();say(txt(x()),.75)};
  box.oninput=()=>{if(i>=N)return;open=true;box.classList.remove('bad');if(norm(box.value)&&same())return jump();mask()};
  box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check()}};
  $('sp').onclick=()=>{if(i<N)say(txt(x()),.75);box.focus({preventScroll:true})};
- $('ht').onclick=()=>{if(i>=N||state!=='type')return;const L=sent?tg().length:x().w.length-1;if(sent){const d=okWords(box.value,tg());let k=0;while(k<L&&(k<seen||d[k]))k++;seen=Math.min(L,k+1)}else seen=Math.min(L,seen+1);mask();box.focus({preventScroll:true})};
+ $('ht').onclick=()=>{if(i>=N||state!=='type')return;seen=Math.min(key(x()).length-1,seen+1);mask();box.focus({preventScroll:true})};
  const done=()=>{const place=1+R.filter(r=>r.p>=1).length,res=rcRes(o,lv,{kind:sent?'sentence':'word',items:N,pace:o.v,place});box.blur();box.disabled=true;prog(1,1);info();
   setTimeout(()=>live()?rcEnd(place===1?'Bạn về nhất!':'Bạn về thứ '+place+' trên 4 xe.',res,'<p class="hint">Đúng ngay '+right+'/'+total+' lượt. +'+score+' điểm ván này.</p>'+rcMiss(missed)):sync(res),900)};
  const loop=t=>{if(!live())return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(i<N){let c=0;R.forEach((r,k)=>{if(r.p<1){t0+=dt/3;r.p=Math.min(1,r.p+dt/r.T*(1+.35*Math.sin(t0/2.5+r.f)))}ride(k+1,r.p)});c=rank();if(c!==shown){shown=c;info()}}requestAnimationFrame(loop)};
@@ -18409,7 +18418,7 @@ function duel(){const o=rcDuel(),me=turn,lv=o.s?lvState(o.s):null,W=setWords(o.s
  /* Tính lúc ngón tay chạm xuống để công bằng khi hai người bấm gần như cùng lúc; click chỉ dùng cho bàn phím */
  each(i=>bt(i).forEach((b,j)=>{b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button===0)tap(i,j)});b.onclick=e=>{if(!e.detail)tap(i,j)}}));
  each(i=>{lock(i,true);$('w'+i).textContent='3';st1(i,nm[i]+', sẵn sàng nhé')});ride(0,0);ride(1,0);prog(0,1);/* đọc ngay trong lần bấm Bắt đầu, vì iPhone chỉ cho phát tiếng sau một lần bấm */say('Ready? Three, two, one, go!',1);rcTop();[2,1].forEach((v,k)=>setTimeout(()=>live()&&each(i=>$('w'+i).textContent=v),(k+1)*800));setTimeout(ask,2400)}
-const RACE={race:{set:raceSet,play:race,opt:'Đổi bộ từ, nghe từ hay câu, tốc độ'},typerace:{set:typeSet,play:typerace,opt:'Đổi bộ từ, kiểu gõ, tốc độ'},duel:{set:duelSet,play:duel,opt:'Đổi bộ từ, số câu, chỗ ngồi'}};
+const RACE={race:{set:raceSet,play:race,opt:'Đổi bộ từ, nghe từ hay câu, tốc độ'},typerace:{set:typeSet,play:typerace,opt:'Đổi bộ từ, nghe từ hay câu, tốc độ'},duel:{set:duelSet,play:duel,opt:'Đổi bộ từ, số câu, chỗ ngồi'}};
 /*RACE-END*/
 /* Trang được cập nhật giữa ván: chơi tiếp đúng câu đang làm */
 const HOT=window.claude&&window.claude.hot,NEWM=['dictation','survive','route'],QM=['listen','fill','order','gap','dialog'].concat(NEWM);
