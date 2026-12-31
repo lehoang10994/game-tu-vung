@@ -139,6 +139,21 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 .lnr{margin:14px 0 0;padding:14px;border-radius:14px;background:var(--mist);border:2px solid var(--line)}.lnr p{margin:0 0 8px}.lnr .s{font:700 21px/1.3 "Space Grotesk",sans-serif}
 .lnt{min-height:48px;margin:0;font-size:15px;font-weight:600}.mode .due{color:light-dark(#007a48,#3ddc97);font-weight:600;display:block}.mode .due.hide{display:none}
 .lives{color:var(--bad);font-weight:700}
+/* ---------- Bắt lỗi, Trả lời nhanh, Ô chữ ---------- */
+.fxs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fxs button{padding:0 13px;font-size:19px;border-color:var(--line)}.fxs button:disabled{opacity:1;cursor:default}
+.fxs button.no{color:var(--mute);background:var(--mist)}.fxs button.hit{border-color:#ffc53d;background:#ffd23f;color:#14181b}
+.tbar{height:12px;border-radius:12px;background:var(--mist);border:1px solid var(--line);overflow:hidden;margin:4px 0 14px}.tbar i{display:block;height:100%;background:var(--g);transform-origin:0 50%}.tbar.low i{background:var(--bad)}
+.say2{display:grid;gap:6px;margin:14px 0}.say2 p{margin:0}
+.cwq{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin:0 0 4px;padding:0 0 6px;min-height:62px;position:sticky;top:0;z-index:3;background:var(--bg)}.cwq button{padding:0;min-height:52px}.cwq p{margin:0;text-align:center;line-height:1.3}.cwq b{font:700 19px/1.2 "Space Grotesk",sans-serif;overflow-wrap:anywhere}.cwq small{display:block;color:var(--mute);font-size:13px}
+.cw{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:2px;margin:0 auto;width:min(100%,calc(var(--c)*46px),max(calc(var(--c)*27px),calc((100dvh - 380px)*var(--c)/var(--r))));user-select:none;-webkit-user-select:none}
+.cw button{position:relative;aspect-ratio:1;min-height:0;padding:6px 0 0 4px;border:1.5px solid light-dark(#8fa79a,#4b6b5b);border-radius:5px;font:700 17px/1 "Space Grotesk",sans-serif;text-transform:uppercase;background:var(--bg);touch-action:manipulation}
+.cw button small{position:absolute;left:2px;top:1px;font:600 9px/1 Inter,sans-serif;color:var(--mute)}.cw button.in{background:light-dark(#d2f3e2,#174a32);border-color:var(--g)}.cw button.at{background:#ffd23f;color:#14181b;border-color:#14181b}.cw button.at small{color:#14181b}
+.cw button.giv{color:var(--mute)}.cw button.at.giv{color:#14181b}.cw button.done{background:var(--g);border-color:var(--g);color:#fff}.cw button.done small{color:#fff}.cw button.done.in{box-shadow:inset 0 0 0 2px #fff}.cw button.bad{color:var(--bad);border-color:var(--bad);background:light-dark(#fdecee,#401820)}
+@media(min-width:680px){.cw button{font-size:22px}.cw button small{font-size:11px}}
+.cwk{position:sticky;bottom:0;z-index:3;background:var(--bg);padding:8px 0 calc(6px + env(safe-area-inset-bottom));margin:8px auto 0;max-width:560px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cwk .kr{display:flex;gap:4px;justify-content:center;margin-top:5px}.cwk .kr button{flex:0 1 52px;padding:0;min-height:45px;border:0;border-radius:7px;background:light-dark(#dfe9e4,#24382e);font-size:19px}.cwk .kr button:active{background:var(--g);color:#fff}.cwk .kr button.w{flex-basis:78px}
+.cwk .hr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:center}.cwk .hr button{padding:0 12px;min-height:44px;font-size:14px;border-color:var(--line)}.cwk .hr p{margin:0;font-size:13px;line-height:1.25;font-weight:600;max-height:34px;overflow:hidden}
+.cwl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px;margin-top:6px}.cwl h3{font:700 17px "Space Grotesk",sans-serif;margin:14px 0 6px}.cwl button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 10px;margin:0 0 5px;border-color:var(--line);font-weight:400;font-size:15px;line-height:1.3}.cwl button.in{border-color:var(--g);background:var(--mist)}.cwl button.done{color:var(--mute)}.cwl button b{color:light-dark(#007a48,#3ddc97)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="w"><h1>Game từ vựng</h1><div class="stats"><div><b id="pts">0</b>điểm</div><div><b id="streak">0</b>ngày liên tiếp</div><div><b id="nw">0</b>từ đã học</div></div></div></header>
@@ -156,6 +171,11 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <button class="mode" data-m="duel"><b>Đua hai người</b><span>Chung một máy, ai chọn đúng nghĩa trước thì xe chạy lên</span></button>
 </div>
 <p class="hint wq hide" aria-live="polite" style="margin:0 0 14px"></p>
+<h2 class="grp">Câu và giao tiếp</h2>
+<div class="modes">
+<button class="mode" data-m="fix"><b>Bắt lỗi</b><span>Chạm vào chỗ sai trong câu rồi chọn cách sửa</span></button>
+<button class="mode" data-m="reply"><b>Trả lời nhanh</b><span>Nghe một câu, chọn câu đáp hợp nhất trước khi hết giờ</span></button>
+</div>
 <h2 class="grp">Thử thách</h2>
 <div class="modes">
 <button class="mode" data-m="dictation"><b>Chép hội thoại</b><span>Nghe từng câu, gõ lại cả câu</span></button>
@@ -175,10 +195,11 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <button class="mode" data-m="cards"><b>Lật thẻ</b><span>Tìm cặp từ và nghĩa, chọn từ đang học hoặc bậc A1 đến C2, 1 đến 6 người chơi</span></button>
 <button class="mode" data-m="shoot"><b>Bắn bóng</b><span>Bắn quả có từ đúng nghĩa, tự chọn bộ từ, tốc độ và số bóng</span></button>
 <button class="mode" data-m="fill"><b>Điền vào câu</b><span>Chọn từ đúng cho câu</span></button>
+<button class="mode" data-m="cross"><b>Ô chữ</b><span>Điền từ theo nghĩa tiếng Việt, chọn từ đang học hoặc bậc A1 đến C2</span></button>
 </div>
 <p class="hint">Mỗi ván khoảng 5 phút. Từ bạn hay sai sẽ quay lại nhiều hơn. Đây là bản chơi không cần mạng, kết quả giữ trên máy này.</p>
 <div class="list"><h2>Kho từ của bạn</h2><div class="wl" id="wl"></div></div>
-<p class="hint cr">Nguồn từ theo bậc (Học từ mới, Lật thẻ, Bắn bóng, Đua xe): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm vài trăm từ, nghĩa tiếng Việt và câu ví dụ do Claude viết.</p>
+<p class="hint cr">Nguồn từ theo bậc (Học từ mới, Lật thẻ, Bắn bóng, Đua xe, Ô chữ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm vài trăm từ, nghĩa tiếng Việt và câu ví dụ do Claude viết.</p>
 </section>
 <section id="play" class="hide">
 <div class="top"><button id="back">← Về</button><span class="hint" id="info"></span></div>
@@ -17961,6 +17982,221 @@ const CALLS=[
 {"w":"team","t":"Hello! Our team is having lunch here. We have a seat for you."}
 ];
 /*CALLS-END*/
+/*FIXES-START*/
+/* Trò Bắt lỗi, mỗi dòng một câu: k (loại lỗi, xem FKIND), s (câu sai, đúng MỘT lỗi, chỗ sai nằm trong ngoặc vuông), o [cách sửa ĐÚNG đứng đầu, hai cách sửa sai], vi (nghĩa của câu đúng), y (vì sao). Trang này công khai nên câu không có chi tiết riêng của ai */
+const FIXES=[
+{"k":"be","s":"I [sleepy] last night.","o":["was sleepy","am sleepy","were sleepy"],"vi":"Tối qua tôi buồn ngủ.","y":"sleepy là tính từ nên cần be đứng trước. Chuyện tối qua, đi với I thì dùng was."},
+{"k":"be","s":"The market [crowded] last Sunday.","o":["was crowded","is crowded","were crowded"],"vi":"Chủ nhật tuần trước chợ rất đông.","y":"crowded là tính từ nên cần be. Chuyện đã qua, một cái chợ thì dùng was."},
+{"k":"be","s":"We [busy] yesterday afternoon.","o":["were busy","was busy","did busy"],"vi":"Chiều qua chúng tôi bận.","y":"busy là tính từ nên cần be. Đi với we trong quá khứ thì dùng were."},
+{"k":"be","s":"She [nervous] about the test tomorrow.","o":["is nervous","are nervous","has nervous"],"vi":"Cô ấy lo về bài kiểm tra ngày mai.","y":"nervous là tính từ nên cần be. Đi với she thì dùng is."},
+{"k":"be","s":"The party [will fun].","o":["will be fun","will is fun","will was fun"],"vi":"Bữa tiệc sẽ vui.","y":"Sau will phải có be rồi mới đến tính từ: will be fun."},
+{"k":"be","s":"It [will cold] tonight.","o":["will be cold","will is cold","is be cold"],"vi":"Tối nay trời sẽ lạnh.","y":"Sau will phải có be rồi mới đến tính từ: will be cold."},
+{"k":"be","s":"I [hungry], so I made some noodles.","o":["was hungry","were hungry","had hungry"],"vi":"Tôi đói nên đã nấu ít mì.","y":"hungry là tính từ nên cần be. Chuyện đã qua (made) nên dùng was."},
+{"k":"be","s":"He [in charge] of the new project.","o":["is in charge","are in charge","has in charge"],"vi":"Anh ấy phụ trách dự án mới.","y":"Nói ai phụ trách việc gì thì cần be: He is in charge of..."},
+{"k":"be","s":"They [late] for the meeting this morning.","o":["were late","was late","did late"],"vi":"Sáng nay họ đến họp muộn.","y":"late là tính từ nên cần be. Đi với they trong quá khứ thì dùng were."},
+{"k":"be","s":"My phone [not] expensive.","o":["is not","does not","do not"],"vi":"Điện thoại của tôi không đắt.","y":"expensive là tính từ nên câu phủ định dùng is not, không dùng does not."},
+{"k":"be","s":"I [ready]. Let's go!","o":["am ready","is ready","have ready"],"vi":"Tôi sẵn sàng rồi. Đi thôi!","y":"ready là tính từ nên cần be. Đi với I ở hiện tại thì dùng am."},
+{"k":"be","s":"The kids [excited] about the trip yesterday.","o":["were excited","was excited","did excited"],"vi":"Hôm qua bọn trẻ háo hức về chuyến đi.","y":"excited là tính từ nên cần be. The kids là số nhiều, chuyện đã qua nên dùng were."},
+{"k":"be","s":"Sorry, I [busied] this morning.","o":["was busy","were busy","did busy"],"vi":"Xin lỗi, lúc sáng tôi bận.","y":"Ở đây busy là tính từ nên không thêm -ed. Chuyện đã qua, đi với I thì dùng was busy."},
+{"k":"past","s":"I [go] to the beach last weekend.","o":["went","goes","gone"],"vi":"Cuối tuần trước tôi đi biển.","y":"last weekend là chuyện đã qua nên go đổi thành went."},
+{"k":"past","s":"She cooked dinner and [watch] a movie last night.","o":["watched","watches","watching"],"vi":"Tối qua cô ấy nấu bữa tối và xem phim.","y":"Hai việc đều đã qua nên động từ sau and cũng ở quá khứ: cooked and watched."},
+{"k":"past","s":"We took a taxi and [arrive] at six yesterday.","o":["arrived","arrives","arriving"],"vi":"Hôm qua chúng tôi đi taxi và đến nơi lúc sáu giờ.","y":"Hai việc đều đã qua: took and arrived."},
+{"k":"past","s":"He [buy] a new laptop two days ago.","o":["bought","buys","buyed"],"vi":"Hai ngày trước anh ấy mua một cái máy tính mới.","y":"ago là chuyện đã qua. Quá khứ của buy là bought, không thêm -ed."},
+{"k":"past","s":"They stayed at home and [play] games yesterday.","o":["played","plays","playing"],"vi":"Hôm qua họ ở nhà chơi game.","y":"Hai việc đều đã qua: stayed and played."},
+{"k":"past","s":"I [forget] my umbrella yesterday.","o":["forgot","forgets","forgetted"],"vi":"Hôm qua tôi quên mang ô.","y":"Chuyện hôm qua nên dùng quá khứ. Quá khứ của forget là forgot."},
+{"k":"past","s":"She got up and [close] the window.","o":["closed","closes","closing"],"vi":"Cô ấy đứng dậy và đóng cửa sổ.","y":"got là quá khứ nên động từ sau and cũng ở quá khứ: closed."},
+{"k":"past","s":"We [meet] at a coffee shop last Friday.","o":["met","meets","meeted"],"vi":"Thứ Sáu tuần trước chúng tôi gặp nhau ở quán cà phê.","y":"last Friday là chuyện đã qua. Quá khứ của meet là met."},
+{"k":"past","s":"What [happen] at the station last night?","o":["happened","happens","happening"],"vi":"Tối qua ở nhà ga đã xảy ra chuyện gì?","y":"last night là chuyện đã qua nên happen thêm -ed."},
+{"k":"past","s":"My brother [call] me an hour ago.","o":["called","calls","calling"],"vi":"Anh tôi gọi cho tôi một tiếng trước.","y":"an hour ago là chuyện đã qua nên call thêm -ed."},
+{"k":"past","s":"I was tired, so I [go] home early.","o":["went","goes","gone"],"vi":"Tôi mệt nên đã về nhà sớm.","y":"was là quá khứ, việc sau so cũng đã qua nên dùng went."},
+{"k":"past","s":"The bus was full, so we [wait] for the next one.","o":["waited","waits","waiting"],"vi":"Xe buýt đầy nên chúng tôi đã đợi chuyến sau.","y":"was là quá khứ, việc sau so cũng đã qua nên dùng waited."},
+{"k":"past","s":"He finished the report and [send] it yesterday.","o":["sent","sends","sended"],"vi":"Hôm qua anh ấy viết xong báo cáo và gửi đi.","y":"Hai việc đều đã qua. Quá khứ của send là sent."},
+{"k":"s","s":"She [work] at a hospital.","o":["works","working","is work"],"vi":"Cô ấy làm việc ở bệnh viện.","y":"Đi với she ở hiện tại thì động từ thêm -s."},
+{"k":"s","s":"He gets up at six and [go] to the gym.","o":["goes","gos","going"],"vi":"Anh ấy dậy lúc sáu giờ rồi đi tập.","y":"Cả hai động từ đều của he nên đều có -s: gets and goes."},
+{"k":"s","s":"My sister drinks coffee and [read] the news every morning.","o":["reads","reading","are read"],"vi":"Sáng nào chị tôi cũng uống cà phê và đọc tin tức.","y":"Cả hai động từ đều của my sister nên đều có -s: drinks and reads."},
+{"k":"s","s":"The shop [open] at nine every day.","o":["opens","opening","are open"],"vi":"Ngày nào cửa hàng cũng mở lúc chín giờ.","y":"The shop là số ít như it nên động từ thêm -s."},
+{"k":"s","s":"He [don't] eat meat.","o":["doesn't","isn't","not"],"vi":"Anh ấy không ăn thịt.","y":"Đi với he thì câu phủ định dùng doesn't."},
+{"k":"s","s":"Does your brother [plays] football?","o":["play","playing","played"],"vi":"Anh trai bạn có chơi bóng đá không?","y":"does đã mang -s rồi nên động từ phía sau để nguyên."},
+{"k":"s","s":"My father [watch] TV after dinner.","o":["watches","watchs","watching"],"vi":"Bố tôi xem tivi sau bữa tối.","y":"Từ kết thúc bằng -ch thì thêm -es: watches."},
+{"k":"s","s":"She checks her email and [call] customers every morning.","o":["calls","calling","is call"],"vi":"Sáng nào cô ấy cũng kiểm tra email và gọi cho khách.","y":"Cả hai động từ đều của she nên đều có -s: checks and calls."},
+{"k":"s","s":"Tom usually [take] the bus to work.","o":["takes","taking","is take"],"vi":"Tom thường đi làm bằng xe buýt.","y":"Tom là một người, như he, nên động từ thêm -s."},
+{"k":"s","s":"My manager [have] a meeting every Monday.","o":["has","haves","having"],"vi":"Thứ Hai nào quản lý của tôi cũng có cuộc họp.","y":"Đi với he, she, it thì have đổi thành has."},
+{"k":"s","s":"He cooks well, but he never [wash] the dishes.","o":["washes","washs","washing"],"vi":"Anh ấy nấu ăn ngon nhưng không bao giờ rửa bát.","y":"Có never thì động từ của he vẫn thêm -es: washes."},
+{"k":"s","s":"The train leaves at eight and [arrive] at ten.","o":["arrives","arriving","is arrive"],"vi":"Tàu chạy lúc tám giờ và đến lúc mười giờ.","y":"Cả hai động từ đều của the train nên đều có -s: leaves and arrives."},
+{"k":"s","s":"She [study] French on Sundays.","o":["studies","studys","studying"],"vi":"Cô ấy học tiếng Pháp vào Chủ nhật.","y":"Từ kết thúc bằng phụ âm và y thì đổi y thành ies: studies."},
+{"k":"base","s":"I couldn't [found] my keys this morning.","o":["find","finds","finding"],"vi":"Sáng nay tôi không tìm thấy chìa khóa.","y":"couldn't đã ở quá khứ rồi nên động từ phía sau để nguyên: find."},
+{"k":"base","s":"She didn't [went] to work yesterday.","o":["go","goes","going"],"vi":"Hôm qua cô ấy không đi làm.","y":"didn't đã ở quá khứ rồi nên động từ phía sau để nguyên: go."},
+{"k":"base","s":"We will [meeting] at the station tonight.","o":["meet","met","to meet"],"vi":"Tối nay chúng tôi sẽ gặp nhau ở nhà ga.","y":"Sau will là động từ để nguyên: will meet."},
+{"k":"base","s":"He can [drives] a truck.","o":["drive","driving","drove"],"vi":"Anh ấy lái được xe tải.","y":"Sau can là động từ để nguyên, kể cả khi đi với he."},
+{"k":"base","s":"I [didn't can] sleep last night.","o":["couldn't","can't","didn't could"],"vi":"Tối qua tôi không ngủ được.","y":"Không làm được một việc trong quá khứ thì dùng couldn't."},
+{"k":"base","s":"I'd like [order] a coffee, please.","o":["to order","ordering","ordered"],"vi":"Cho tôi gọi một cà phê.","y":"Sau I'd like mà là động từ thì phải có to: I'd like to order."},
+{"k":"base","s":"She had to [works] late last night.","o":["work","worked","working"],"vi":"Tối qua cô ấy phải làm việc muộn.","y":"Sau had to là động từ để nguyên: had to work."},
+{"k":"base","s":"I forgot [lock] the door this morning.","o":["to lock","locked","locks"],"vi":"Sáng nay tôi quên khóa cửa.","y":"Quên làm một việc thì nói forget to + động từ để nguyên."},
+{"k":"base","s":"We decided [stay] at home.","o":["to stay","staying","stayed"],"vi":"Chúng tôi quyết định ở nhà.","y":"Sau decide mà là động từ thì phải có to: decided to stay."},
+{"k":"base","s":"Did you [saw] the new manager?","o":["see","seen","sees"],"vi":"Bạn có nhìn thấy quản lý mới không?","y":"Did đã ở quá khứ rồi nên động từ phía sau để nguyên: see."},
+{"k":"base","s":"They couldn't [came] to the party.","o":["come","comes","coming"],"vi":"Họ không đến dự tiệc được.","y":"Sau couldn't là động từ để nguyên: couldn't come."},
+{"k":"base","s":"Can you [to help] me with this box?","o":["help","helping","helps"],"vi":"Bạn giúp tôi khiêng cái hộp này được không?","y":"Sau can không có to: Can you help..."},
+{"k":"base","s":"I want [buy] a new jacket.","o":["to buy","buying","bought"],"vi":"Tôi muốn mua một cái áo khoác mới.","y":"Sau want mà là động từ thì phải có to: want to buy."},
+{"k":"base","s":"He didn't [called] me back.","o":["call","calls","calling"],"vi":"Anh ấy không gọi lại cho tôi.","y":"Sau didn't là động từ để nguyên: didn't call."},
+{"k":"art","s":"I have [meeting] at three.","o":["a meeting","an meeting","one meetings"],"vi":"Tôi có một cuộc họp lúc ba giờ.","y":"Một cuộc họp, nhắc đến lần đầu thì cần a: a meeting."},
+{"k":"art","s":"She is [engineer].","o":["an engineer","a engineer","an engineers"],"vi":"Cô ấy là kỹ sư.","y":"Nói nghề của một người thì cần a hoặc an. engineer bắt đầu bằng nguyên âm nên dùng an."},
+{"k":"art","s":"Can you open [door], please?","o":["the door","an door","a doors"],"vi":"Bạn mở cửa giúp tôi được không?","y":"Cả hai đều biết là cánh cửa nào nên dùng the."},
+{"k":"art","s":"He bought [umbrella] yesterday.","o":["an umbrella","a umbrella","an umbrellas"],"vi":"Hôm qua anh ấy mua một cái ô.","y":"Một cái ô thì cần an, vì umbrella bắt đầu bằng nguyên âm."},
+{"k":"art","s":"The bank is next to [post office].","o":["the post office","an post office","a post offices"],"vi":"Ngân hàng ở cạnh bưu điện.","y":"Một nơi cụ thể mà hai người đều biết thì dùng the."},
+{"k":"art","s":"Turn left at [first corner].","o":["the first corner","an first corner","a first corners"],"vi":"Rẽ trái ở góc đường đầu tiên.","y":"Góc đường đầu tiên chỉ có một nên dùng the: the first corner."},
+{"k":"art","s":"We went to [cinema] last night.","o":["the cinema","an cinema","a cinemas"],"vi":"Tối qua chúng tôi đi xem phim.","y":"Đi xem phim ở rạp thì nói go to the cinema."},
+{"k":"art","s":"There is [new restaurant] near my house.","o":["a new restaurant","an new restaurant","new restaurants"],"vi":"Gần nhà tôi có một nhà hàng mới.","y":"Một nhà hàng, nhắc đến lần đầu thì cần a."},
+{"k":"art","s":"That's [good idea]!","o":["a good idea","an good idea","good ideas"],"vi":"Ý hay đấy!","y":"Một ý hay thì cần a: a good idea."},
+{"k":"art","s":"She works in [sales department].","o":["the sales department","an sales department","a sales departments"],"vi":"Cô ấy làm ở phòng kinh doanh.","y":"Phòng ban cụ thể của công ty thì dùng the."},
+{"k":"art","s":"I'll be back in [hour].","o":["an hour","a hour","an hours"],"vi":"Một tiếng nữa tôi quay lại.","y":"hour có chữ h không đọc nên dùng an: an hour."},
+{"k":"art","s":"[Weather] is nice today.","o":["The weather","A weather","An weather"],"vi":"Hôm nay thời tiết đẹp.","y":"Nói thời tiết hôm nay thì dùng the: The weather."},
+{"k":"art","s":"I usually take [bus] to work.","o":["the bus","an bus","a buses"],"vi":"Tôi thường đi làm bằng xe buýt.","y":"Đi xe buýt thì nói take the bus."},
+{"k":"ing","s":"We went [swim] last weekend.","o":["swimming","to swimming","swam"],"vi":"Cuối tuần trước chúng tôi đi bơi.","y":"Đi bơi thì nói go + -ing: went swimming."},
+{"k":"ing","s":"We went [to fishing] on Sunday.","o":["fishing","fish","to fished"],"vi":"Chủ nhật chúng tôi đi câu cá.","y":"go + -ing không có to ở giữa: went fishing."},
+{"k":"ing","s":"I enjoy [cook] for my friends.","o":["cooking","to cook","cooked"],"vi":"Tôi thích nấu ăn cho bạn bè.","y":"Sau enjoy, động từ thêm -ing."},
+{"k":"ing","s":"She is good at [draw].","o":["drawing","drew","to draw"],"vi":"Cô ấy vẽ giỏi.","y":"Sau at, in, for, động từ thêm -ing: good at drawing."},
+{"k":"ing","s":"They are [wait] for the bus.","o":["waiting","waited","waits"],"vi":"Họ đang đợi xe buýt.","y":"Việc đang làm là be + -ing: are waiting."},
+{"k":"ing","s":"I'm looking forward to [see] you.","o":["seeing","saw","seen"],"vi":"Tôi rất mong được gặp bạn.","y":"Sau look forward to, động từ thêm -ing."},
+{"k":"ing","s":"He goes [run] every morning.","o":["running","to running","ran"],"vi":"Sáng nào anh ấy cũng đi chạy.","y":"go + -ing: goes running."},
+{"k":"ing","s":"Thank you for [help] me.","o":["helping","helped","to help"],"vi":"Cảm ơn bạn đã giúp tôi.","y":"Sau for, động từ thêm -ing: for helping."},
+{"k":"ing","s":"I went [shop] with my sister yesterday.","o":["shopping","to shopping","shopped"],"vi":"Hôm qua tôi đi mua sắm với chị.","y":"go + -ing: went shopping."},
+{"k":"ing","s":"We finished [eat] at nine.","o":["eating","to eat","ate"],"vi":"Chúng tôi ăn xong lúc chín giờ.","y":"Sau finish, động từ thêm -ing."},
+{"k":"ing","s":"What are you [do] this weekend?","o":["doing","does","did"],"vi":"Cuối tuần này bạn định làm gì?","y":"Kế hoạch đã định thì dùng be + -ing: What are you doing?"},
+{"k":"ing","s":"He often goes [camp] with his friends.","o":["camping","to camping","camped"],"vi":"Anh ấy hay đi cắm trại với bạn bè.","y":"go + -ing: goes camping."},
+{"k":"ing","s":"How about [have] lunch together?","o":["having","had","to have"],"vi":"Mình ăn trưa cùng nhau nhé?","y":"Sau How about, động từ thêm -ing."},
+{"k":"adj","s":"I was [surprise] to see her there.","o":["surprised","surprising","surprises"],"vi":"Tôi ngạc nhiên khi thấy cô ấy ở đó.","y":"Người thấy ngạc nhiên thì dùng surprised."},
+{"k":"adj","s":"The street was very [crowd] last night.","o":["crowded","crowding","crowds"],"vi":"Tối qua phố rất đông.","y":"crowd là đám đông. Muốn nói đông đúc thì dùng crowded."},
+{"k":"adj","s":"I'm really [exciting] about the trip.","o":["excited","excite","excites"],"vi":"Tôi rất háo hức về chuyến đi.","y":"Người thấy háo hức thì dùng excited. exciting là chuyện gây háo hức."},
+{"k":"adj","s":"The movie was very [bored], so we left early.","o":["boring","bore","bores"],"vi":"Phim rất chán nên chúng tôi về sớm.","y":"Phim làm người ta chán thì dùng boring. bored là người thấy chán."},
+{"k":"adj","s":"She was very [worry] about her cat.","o":["worried","worries","worryed"],"vi":"Cô ấy rất lo cho con mèo.","y":"Sau be cần tính từ: worried, đổi y thành i rồi thêm -ed."},
+{"k":"adj","s":"After the long walk, I was very [tire].","o":["tired","tiring","tires"],"vi":"Sau khi đi bộ một quãng dài, tôi rất mệt.","y":"Người thấy mệt thì dùng tired. tiring là việc làm người ta mệt."},
+{"k":"adj","s":"This book is really [interested].","o":["interesting","interest","interests"],"vi":"Quyển sách này rất hay.","y":"Sách làm người ta thấy hứng thú thì dùng interesting. interested là người thấy hứng thú."},
+{"k":"adj","s":"He looks [happily] today.","o":["happy","happiness","happyly"],"vi":"Hôm nay trông anh ấy vui.","y":"Sau look nghĩa là trông có vẻ thì dùng tính từ: looks happy."},
+{"k":"adj","s":"She sings very [good].","o":["well","better","goodly"],"vi":"Cô ấy hát rất hay.","y":"Nói làm việc gì đó giỏi thì dùng well: sings very well."},
+{"k":"adj","s":"The news was very [surprised].","o":["surprising","surprise","surprises"],"vi":"Tin đó rất bất ngờ.","y":"Tin làm người ta bất ngờ thì dùng surprising."},
+{"k":"adj","s":"The soup is very [spice].","o":["spicy","spices","spicily"],"vi":"Món canh rất cay.","y":"spice là gia vị. Muốn nói cay thì dùng tính từ spicy."},
+{"k":"adj","s":"My bag is [more heavy] than yours.","o":["heavier","heavyer","heavy"],"vi":"Túi của tôi nặng hơn túi của bạn.","y":"Từ hai âm tiết kết thúc bằng y thì đổi y thành ier: heavier."},
+{"k":"adj","s":"She opened the box [careful].","o":["carefully","carefuls","care"],"vi":"Cô ấy mở cái hộp một cách cẩn thận.","y":"Nói làm một việc như thế nào thì thêm -ly: opened it carefully."},
+{"k":"prep","s":"I met him [on last Friday].","o":["last Friday","in last Friday","at last Friday"],"vi":"Tôi gặp anh ấy thứ Sáu tuần trước.","y":"Trước last, next, this, every không dùng on, in, at."},
+{"k":"prep","s":"The meeting is [at Monday].","o":["on Monday","in Monday","to Monday"],"vi":"Cuộc họp vào thứ Hai.","y":"Trước thứ trong tuần thì dùng on."},
+{"k":"prep","s":"I'll pick you up [in] seven o'clock.","o":["at","on","to"],"vi":"Bảy giờ tôi đón bạn.","y":"Trước giờ thì dùng at: at seven o'clock."},
+{"k":"prep","s":"My birthday is [at] May.","o":["in","on","to"],"vi":"Sinh nhật tôi vào tháng Năm.","y":"Trước tháng thì dùng in: in May."},
+{"k":"prep","s":"The train arrived [at time].","o":["on time","of time","to time"],"vi":"Tàu đến đúng giờ.","y":"Đúng giờ là on time."},
+{"k":"prep","s":"I'm waiting [you] at the gate.","o":["for you","to you","at you"],"vi":"Tôi đang đợi bạn ở cổng.","y":"Đợi ai thì nói wait for."},
+{"k":"prep","s":"We discussed [about the plan] yesterday.","o":["the plan","on the plan","with the plan"],"vi":"Hôm qua chúng tôi bàn về kế hoạch.","y":"discuss đã có nghĩa là bàn về nên không cần about."},
+{"k":"prep","s":"We play tennis twice [one week].","o":["a week","on week","of week"],"vi":"Chúng tôi chơi tennis hai lần một tuần.","y":"Hai lần một tuần là twice a week."},
+{"k":"prep","s":"She is afraid [from] dogs.","o":["of","with","at"],"vi":"Cô ấy sợ chó.","y":"Sợ cái gì thì nói afraid of."},
+{"k":"prep","s":"The café is next [the bank].","o":["to the bank","of the bank","at the bank"],"vi":"Quán cà phê ở cạnh ngân hàng.","y":"Ở cạnh là next to, luôn có to."},
+{"k":"prep","s":"I listen [music] on the bus.","o":["to music","at music","of music"],"vi":"Tôi nghe nhạc trên xe buýt.","y":"Nghe cái gì thì nói listen to."},
+{"k":"prep","s":"We arrived [to] the airport at noon.","o":["at","on","for"],"vi":"Chúng tôi đến sân bay lúc 12 giờ trưa.","y":"arrive không đi với to. Đến một địa điểm thì nói arrive at."},
+{"k":"prep","s":"We had dinner. [After we] went for a walk.","o":["After that, we","After of, we","That after, we"],"vi":"Chúng tôi ăn tối. Sau đó chúng tôi đi dạo.","y":"Sau đó là After that. Chỉ có After thì câu chưa trọn ý."},
+{"k":"prep","s":"I'm worried [with] the exam.","o":["about","on","to"],"vi":"Tôi lo về kỳ thi.","y":"Lo về cái gì thì nói worried about."},
+{"k":"prep","s":"He lives [at] London.","o":["in","on","to"],"vi":"Anh ấy sống ở London.","y":"Trước tên thành phố thì dùng in."},
+{"k":"num","s":"I have two [brother].","o":["brothers","brotheres","a brother"],"vi":"Tôi có hai anh trai.","y":"Từ hai trở lên thì danh từ thêm -s."},
+{"k":"num","s":"[This] shoes are too small.","o":["These","That","It"],"vi":"Đôi giày này nhỏ quá.","y":"shoes là số nhiều nên dùng these."},
+{"k":"num","s":"She doesn't have many [friend] here.","o":["friends","a friend","friendes"],"vi":"Ở đây cô ấy không có nhiều bạn.","y":"Sau many, danh từ phải ở số nhiều: many friends."},
+{"k":"num","s":"How [much] people are there?","o":["many","more","lot"],"vi":"Có bao nhiêu người?","y":"people đếm được nên dùng how many. how much dùng cho thứ không đếm được."},
+{"k":"num","s":"She drinks a lot of [waters].","o":["water","a water","wateres"],"vi":"Cô ấy uống nhiều nước.","y":"water không đếm được nên không thêm -s."},
+{"k":"num","s":"There [is] three meetings today.","o":["are","be","has"],"vi":"Hôm nay có ba cuộc họp.","y":"three meetings là số nhiều nên dùng there are."},
+{"k":"num","s":"I need some [informations].","o":["information","an information","informationes"],"vi":"Tôi cần một ít thông tin.","y":"information không đếm được nên không thêm -s."},
+{"k":"num","s":"There are a lot of [car] on this road.","o":["cars","a car","cares"],"vi":"Đường này có nhiều ô tô.","y":"Nhiều ô tô thì car thêm -s."},
+{"k":"num","s":"He gave me some good [advices].","o":["advice","an advice","advise"],"vi":"Anh ấy cho tôi vài lời khuyên hay.","y":"advice không đếm được nên không thêm -s."},
+{"k":"num","s":"These [book] are mine.","o":["books","a book","bookes"],"vi":"Những quyển sách này là của tôi.","y":"Sau these là số nhiều nên book thêm -s."},
+{"k":"num","s":"I ate too much [chickens].","o":["chicken","a chicken","chickenes"],"vi":"Tôi ăn nhiều thịt gà quá.","y":"Thịt gà không đếm được nên không thêm -s."},
+{"k":"num","s":"My [childs] are at school.","o":["children","childrens","child"],"vi":"Các con tôi đang ở trường.","y":"Số nhiều của child là children, không thêm -s."},
+{"k":"num","s":"There isn't [many] milk left.","o":["much","few","a"],"vi":"Không còn nhiều sữa.","y":"milk không đếm được nên dùng much."},
+{"k":"num","s":"These jeans [is] too long.","o":["are","am","has"],"vi":"Cái quần bò này dài quá.","y":"jeans luôn là số nhiều nên dùng are."}
+];
+/*FIXES-END*/
+/*REPLIES-START*/
+/* Trò Trả lời nhanh, mỗi dòng một tình huống: k (chủ đề, xem RTOPIC), q (câu nghe được), vi (nghĩa của q), a (câu đáp hợp nhất), n (hai câu đáp sai, mỗi câu kèm lý do) */
+const REPLIES=[
+{"k":"food","q":"Are you ready to order?","vi":"Bạn gọi món được chưa?","a":"Yes, I'd like the noodles, please.","n":[["Yes, I called a taxi.","Người ta hỏi gọi món, không hỏi gọi xe."],["It was delicious.","Câu này khen món ăn, để nói sau khi ăn xong."]]},
+{"k":"food","q":"How many people are in your group?","vi":"Nhóm bạn có mấy người?","a":"There are four of us.","n":[["It's at seven o'clock.","Đây là giờ, còn câu hỏi là mấy người."],["They are very nice.","How many hỏi mấy người, không hỏi họ là người thế nào."]]},
+{"k":"food","q":"Would you like something to drink?","vi":"Bạn uống gì không?","a":"Just water, please.","n":[["The chicken, please.","Thịt gà là đồ ăn, còn câu hỏi là đồ uống."],["Yes, I drank it yesterday.","Người ta mời uống bây giờ, không hỏi chuyện hôm qua."]]},
+{"k":"food","q":"How would you like to pay?","vi":"Bạn muốn trả tiền bằng cách nào?","a":"By card, please.","n":[["It's very expensive.","How ở đây hỏi trả bằng gì, không hỏi đắt hay rẻ."],["Yes, I'd like that.","How hỏi trả bằng cách nào thì không đáp Yes."]]},
+{"k":"food","q":"Is everything okay with your food?","vi":"Món ăn của bạn ổn chứ?","a":"Yes, it's delicious, thank you.","n":[["I'll order at eight.","Món đã ra rồi, không phải lúc hẹn giờ gọi món."],["Yes, I'm a good cook.","Câu hỏi về món ăn trên bàn, không hỏi bạn nấu có giỏi không."]]},
+{"k":"food","q":"Is the soup very spicy?","vi":"Món canh có cay lắm không?","a":"Just a little.","n":[["It's ten dollars.","Đây là giá tiền, còn câu hỏi là có cay không."],["It's next to the rice.","Đây là chỗ để món canh, còn câu hỏi là có cay không."]]},
+{"k":"food","q":"What do you recommend?","vi":"Bạn gợi ý món nào?","a":"The grilled fish is very good here.","n":[["Yes, please.","Câu hỏi bắt đầu bằng What thì không đáp Yes."],["I'm sitting by the window.","Đây là chỗ ngồi, còn người ta hỏi nên ăn món nào."]]},
+{"k":"food","q":"Do you have a table for two?","vi":"Còn bàn cho hai người không?","a":"Yes, this way, please.","n":[["At half past two.","Two ở đây là hai người, không phải hai giờ."],["Yes, I have two brothers.","Khách hỏi bàn trống, không hỏi gia đình bạn."]]},
+{"k":"food","q":"Can I have the bill, please?","vi":"Cho tôi xin hóa đơn.","a":"Of course. Here you are.","n":[["You're welcome.","Câu này đáp lời cảm ơn, còn khách đang xin hóa đơn."],["Yes, I can cook.","Khách xin hóa đơn, không hỏi bạn có biết nấu ăn không."]]},
+{"k":"food","q":"Is this seat free?","vi":"Ghế này có ai ngồi chưa?","a":"Sorry, my friend is sitting here.","n":[["No, it's five dollars.","Free ở đây là ghế trống, không phải miễn phí."],["Yes, I'm free tonight.","Câu hỏi về cái ghế, không hỏi bạn có rảnh không."]]},
+{"k":"food","q":"Would you like some dessert?","vi":"Bạn dùng món tráng miệng không?","a":"No, thanks. I'm full.","n":[["It's very hot in the desert.","Dessert là món tráng miệng, desert mới là sa mạc."],["Yes, I ate it last night.","Người ta mời ăn bây giờ, không hỏi chuyện tối qua."]]},
+{"k":"food","q":"How was your lunch?","vi":"Bữa trưa của bạn thế nào?","a":"It was great. I had noodles.","n":[["At twelve thirty.","Đây là giờ ăn. How was hỏi bữa trưa ngon hay dở."],["I have lunch every day.","Đây là thói quen, còn câu hỏi về bữa trưa vừa xong."]]},
+{"k":"food","q":"Is that for here or to go?","vi":"Bạn ăn ở đây hay mang về?","a":"To go, please.","n":[["Go straight, please.","To go là mang về, không phải chỉ đường."],["I go there every day.","Người ta hỏi ăn tại quán hay mang về, không hỏi bạn hay đến không."]]},
+{"k":"food","q":"Is there anything you can't eat?","vi":"Có món nào bạn không ăn được không?","a":"Yes, I can't eat peanuts.","n":[["No, I can't cook.","Eat là ăn, còn câu này nói về nấu ăn."],["I eat at seven.","Đây là giờ ăn, còn câu hỏi là món không ăn được."]]},
+{"k":"work","q":"Could you give me a hand with this printer?","vi":"Bạn giúp tôi một tay với cái máy in này được không?","a":"Sure. What's the problem?","n":[["My hand is fine, thanks.","Give me a hand là giúp một tay, không nói về bàn tay."],["I printed it on Monday.","Người ta đang nhờ giúp, không hỏi in hôm nào."]]},
+{"k":"work","q":"When is the deadline for this report?","vi":"Hạn nộp báo cáo này là khi nào?","a":"It's Friday afternoon.","n":[["It's on my desk.","Đây là chỗ để báo cáo. When hỏi khi nào."],["It's ten pages long.","Đây là độ dài báo cáo. When hỏi khi nào."]]},
+{"k":"work","q":"Are you free for a quick meeting at three?","vi":"Ba giờ bạn rảnh họp nhanh không?","a":"Sorry, can we meet at four?","n":[["Yes, it was very quick.","Cuộc họp chưa diễn ra nên không dùng was."],["It's three dollars.","Three ở đây là ba giờ, không phải ba đô la."]]},
+{"k":"work","q":"Who is in charge of this project?","vi":"Ai phụ trách dự án này?","a":"Mr. Baker is.","n":[["It's a big project.","Who hỏi là ai, không hỏi dự án thế nào."],["Since last month.","Đây là thời gian. Who hỏi là ai."]]},
+{"k":"work","q":"Did you finish the report yesterday?","vi":"Hôm qua bạn viết xong báo cáo chưa?","a":"Yes, I sent it last night.","n":[["Yes, I'll finish it next week.","Đáp Yes là xong rồi, mà next week lại là chưa xong."],["It's about our customers.","Đây là nội dung báo cáo, còn câu hỏi là xong chưa."]]},
+{"k":"work","q":"Why are you still at the office?","vi":"Sao bạn vẫn còn ở văn phòng?","a":"I have to finish this email.","n":[["On the second floor.","Đây là chỗ. Why hỏi lý do."],["It's a very big office.","Why hỏi lý do, không hỏi văn phòng to hay nhỏ."]]},
+{"k":"work","q":"I'm sorry I'm late.","vi":"Xin lỗi, tôi đến muộn.","a":"That's okay. We just started.","n":[["You're welcome.","Câu này đáp lời cảm ơn, không đáp lời xin lỗi."],["Yes, I am.","Người ta đang xin lỗi, không hỏi gì về bạn."]]},
+{"k":"work","q":"How long will the meeting take?","vi":"Cuộc họp kéo dài bao lâu?","a":"About an hour.","n":[["At two o'clock.","Đây là giờ bắt đầu. How long hỏi kéo dài bao lâu."],["In the big room.","Đây là chỗ họp. How long hỏi kéo dài bao lâu."]]},
+{"k":"work","q":"Can you send me the file, please?","vi":"Bạn gửi tôi tệp đó được không?","a":"Sure, I'll send it now.","n":[["Thank you for the file.","Người ta xin tệp của bạn, chưa gửi gì cho bạn."],["Yes, I feel fine today.","File là tệp, fine mới là khỏe."]]},
+{"k":"work","q":"Have you met our new colleague?","vi":"Bạn đã gặp đồng nghiệp mới chưa?","a":"Not yet. What's her name?","n":[["Yes, the meeting is at ten.","Met là gặp người, không phải cuộc họp."],["I'm fine, thank you.","Câu này đáp How are you?"]]},
+{"k":"work","q":"My computer isn't working. What should I do?","vi":"Máy tính của tôi hỏng rồi. Tôi nên làm gì?","a":"Try turning it off and on again.","n":[["I'm working too.","Isn't working ở đây là máy bị hỏng, không nói về làm việc."],["You did it yesterday.","Người ta hỏi nên làm gì bây giờ, không hỏi chuyện hôm qua."]]},
+{"k":"work","q":"Could you speak more slowly, please?","vi":"Bạn nói chậm lại được không?","a":"Of course. I'll say it again.","n":[["I speak three languages.","Người ta nhờ nói chậm, không hỏi bạn biết mấy thứ tiếng."],["Yes, the bus is very slow.","Người ta nhờ bạn nói chậm, không nói về xe buýt."]]},
+{"k":"work","q":"What do you do?","vi":"Bạn làm nghề gì?","a":"I'm a nurse.","n":[["I'm having lunch.","Câu này đáp What are you doing? Còn What do you do? hỏi nghề."],["I'm doing fine.","Câu này đáp How are you doing? Còn What do you do? hỏi nghề."]]},
+{"k":"work","q":"How was the meeting this morning?","vi":"Cuộc họp sáng nay thế nào?","a":"It was long, but useful.","n":[["It will start at nine.","Cuộc họp đã xong nên không dùng will."],["It's in room five.","Đây là chỗ họp. How was hỏi cuộc họp thế nào."]]},
+{"k":"shop","q":"Hello. Can I help you?","vi":"Xin chào. Tôi giúp gì được cho bạn?","a":"Yes, I'm looking for a jacket.","n":[["Yes, I can help you.","Người bán muốn giúp bạn, không nhờ bạn giúp."],["You're welcome.","Câu này đáp lời cảm ơn."]]},
+{"k":"shop","q":"What size do you wear?","vi":"Bạn mặc cỡ nào?","a":"I wear a medium.","n":[["I'd like black, please.","Đây là màu, còn size là cỡ."],["I wear it every day.","What size hỏi cỡ, không hỏi bao lâu mặc một lần."]]},
+{"k":"shop","q":"Can I try this on?","vi":"Tôi mặc thử cái này được không?","a":"Sure. The fitting room is over there.","n":[["Yes, please try again.","Try on là mặc thử, try again mới là thử lại."],["It's on the table.","Try this on là mặc thử, không hỏi đồ ở đâu."]]},
+{"k":"shop","q":"How much is this shirt?","vi":"Áo này bao nhiêu tiền?","a":"It's twenty dollars.","n":[["There are three shirts.","How much hỏi giá. Hỏi mấy cái thì là How many."],["It's very soft.","How much hỏi giá, không hỏi vải thế nào."]]},
+{"k":"shop","q":"Is there a discount on this bag?","vi":"Túi này có giảm giá không?","a":"Yes, it's ten percent off today.","n":[["No, it isn't heavy.","Discount là giảm giá, không hỏi nặng hay nhẹ."],["Yes, there's a bank over there.","Discount là giảm giá, không hỏi ngân hàng."]]},
+{"k":"shop","q":"Would you like a bag?","vi":"Bạn có cần túi không?","a":"No, thanks. I have one.","n":[["Yes, I like shopping.","Would you like là hỏi có cần không, không hỏi sở thích."],["My phone is in my bag.","Người bán hỏi có cần túi không, không hỏi điện thoại ở đâu."]]},
+{"k":"shop","q":"Do these shoes fit?","vi":"Đôi giày này có vừa không?","a":"No, they're too small.","n":[["Yes, I go to the gym.","Fit ở đây là vừa chân, không phải khỏe người."],["They're from Italy.","Đây là nơi làm ra giày, còn câu hỏi là có vừa không."]]},
+{"k":"shop","q":"Do you have this in blue?","vi":"Cái này có màu xanh dương không?","a":"Let me check for you.","n":[["Yes, the sky is blue today.","Khách hỏi màu của món đồ, không hỏi trời."],["I have a blue car.","Khách hỏi hàng trong cửa hàng, không hỏi xe của bạn."]]},
+{"k":"shop","q":"Would you like to pay in cash or by card?","vi":"Bạn trả tiền mặt hay trả thẻ?","a":"In cash, please.","n":[["Yes, I would.","Câu hỏi chọn một trong hai thì không đáp Yes."],["It's a birthday card.","Card ở đây là thẻ ngân hàng, không phải thiệp."]]},
+{"k":"shop","q":"Can I return this if it doesn't fit?","vi":"Nếu không vừa thì tôi trả lại được không?","a":"Yes, within seven days.","n":[["I'll return home at six.","Return ở đây là trả lại hàng, không phải về nhà."],["Yes, it fits in my car.","Fit ở đây là vừa người, không phải vừa trong xe."]]},
+{"k":"shop","q":"Which one do you like better?","vi":"Bạn thích cái nào hơn?","a":"I like the red one.","n":[["Yes, I like it.","Which hỏi cái nào thì không đáp Yes."],["I'm feeling better.","Better ở đây là thích hơn, không phải khỏe hơn."]]},
+{"k":"shop","q":"What time do you close?","vi":"Mấy giờ cửa hàng đóng cửa?","a":"At nine in the evening.","n":[["It's close to the bank.","Close ở đây là đóng cửa, không phải gần."],["We're on Main Street.","Đây là địa chỉ, còn What time hỏi mấy giờ."]]},
+{"k":"shop","q":"Is this jacket on sale?","vi":"Áo khoác này có đang giảm giá không?","a":"Yes, it's half price this week.","n":[["No, it's on the shelf.","On sale là đang giảm giá, không hỏi áo để ở đâu."],["Yes, it's very cold today.","Khách hỏi giá, không hỏi thời tiết."]]},
+{"k":"shop","q":"Do you need anything else?","vi":"Bạn cần gì nữa không?","a":"No, that's all, thanks.","n":[["Yes, that's mine.","Câu này nói đồ là của mình, còn người ta hỏi có cần gì nữa không."],["Someone else did it.","Anything else là còn cần gì nữa, không hỏi ai làm."]]},
+{"k":"friend","q":"What are you doing this weekend?","vi":"Cuối tuần này bạn định làm gì?","a":"I'm visiting my parents.","n":[["I visited my parents.","Câu hỏi về kế hoạch sắp tới, còn visited là chuyện đã qua."],["I'm a teacher.","Đây là nghề, còn câu hỏi là kế hoạch cuối tuần."]]},
+{"k":"friend","q":"Do you want to hang out tonight?","vi":"Tối nay đi chơi không?","a":"Sounds great! Where should we meet?","n":[["I hung it on the wall.","Hang out là đi chơi, không phải treo đồ."],["I slept well last night.","Người ta rủ đi chơi tối nay, không hỏi tối qua bạn ngủ thế nào."]]},
+{"k":"friend","q":"How was your trip?","vi":"Chuyến đi của bạn thế nào?","a":"It was amazing. I loved the beach.","n":[["By plane.","Đây là cách đi. How was hỏi chuyến đi thế nào."],["For three days.","Đây là đi mấy ngày. How was hỏi chuyến đi thế nào."]]},
+{"k":"friend","q":"How often do you exercise?","vi":"Bạn bao lâu tập thể dục một lần?","a":"Twice a week.","n":[["For an hour.","Đây là mỗi lần tập bao lâu. How often hỏi mấy lần."],["At the gym.","Đây là chỗ tập. How often hỏi mấy lần."]]},
+{"k":"friend","q":"Happy birthday! This is for you.","vi":"Chúc mừng sinh nhật! Cái này tặng bạn.","a":"Thank you! That's so kind of you.","n":[["Happy birthday to you too.","Hôm nay là sinh nhật bạn, không phải của người kia."],["You're welcome.","Người được tặng thì nói cảm ơn, You're welcome là để đáp lời cảm ơn."]]},
+{"k":"friend","q":"I didn't pass my driving test.","vi":"Tôi thi lái xe trượt rồi.","a":"I'm sorry to hear that.","n":[["Congratulations!","Đây là chuyện buồn nên không chúc mừng."],["Yes, I can drive.","Người ta kể chuyện buồn, không hỏi bạn biết lái xe không."]]},
+{"k":"friend","q":"Guess what! I got a new job.","vi":"Đoán xem! Tôi có việc mới rồi.","a":"Congratulations! When do you start?","n":[["I'm sorry to hear that.","Đây là chuyện vui, câu này để đáp chuyện buồn."],["No, thank you.","Người ta báo tin vui, không mời bạn gì cả."]]},
+{"k":"friend","q":"Do you mind if I open the window?","vi":"Tôi mở cửa sổ, bạn có phiền không?","a":"Not at all. Go ahead.","n":[["I opened it yesterday.","Người ta xin mở cửa bây giờ, không hỏi chuyện hôm qua."],["It's a big window.","Người ta xin phép, không hỏi cửa sổ thế nào."]]},
+{"k":"friend","q":"I love this song!","vi":"Tôi thích bài này quá!","a":"Me too! Turn it up.","n":[["Me neither.","Me neither là tôi cũng không, chỉ đáp câu phủ định."],["Yes, please.","Câu này để nhận lời mời, còn người ta đang khen bài hát."]]},
+{"k":"friend","q":"I've never tried Korean food.","vi":"Tôi chưa ăn món Hàn bao giờ.","a":"You should! It's delicious.","n":[["I tried it on.","Try on là mặc thử, không phải ăn thử."],["No, I'm not Korean.","Người ta nói về món ăn, không hỏi bạn là người nước nào."]]},
+{"k":"friend","q":"How long have you known Lily?","vi":"Bạn quen Lily bao lâu rồi?","a":"For about five years.","n":[["She's very tall.","How long ở đây hỏi quen bao lâu, không hỏi chiều cao."],["At a party.","Đây là quen ở đâu. How long hỏi bao lâu."]]},
+{"k":"friend","q":"What's your brother like?","vi":"Anh trai bạn là người thế nào?","a":"He's friendly and funny.","n":[["He likes football.","Câu này đáp What does he like? Còn What's he like? hỏi tính cách."],["He's at home.","Đây là chỗ. What's he like? hỏi tính cách."]]},
+{"k":"friend","q":"Can you pick me up at seven?","vi":"Bảy giờ bạn đón tôi được không?","a":"Sure. I'll be there.","n":[["I picked the blue one.","Pick me up là đón tôi, còn pick là chọn."],["It's seven dollars.","Seven ở đây là bảy giờ, không phải bảy đô la."]]},
+{"k":"friend","q":"Would you like to come to my party?","vi":"Bạn đến dự tiệc của tôi nhé?","a":"I'd love to. What time?","n":[["It was a great party.","Bữa tiệc chưa diễn ra nên không dùng was."],["I came home late.","Người ta mời dự tiệc, không hỏi bạn về nhà lúc nào."]]},
+{"k":"way","q":"Excuse me, how do I get to the station?","vi":"Xin lỗi, đến nhà ga đi thế nào?","a":"Go straight and turn left.","n":[["I get up at six.","Get to là đến nơi, get up mới là thức dậy."],["The station is very old.","Người ta hỏi đường, không hỏi nhà ga cũ hay mới."]]},
+{"k":"way","q":"How far is it from here?","vi":"Từ đây đến đó bao xa?","a":"About two kilometers.","n":[["By motorbike.","Đây là cách đi. How far hỏi bao xa."],["At nine o'clock.","Đây là giờ. How far hỏi bao xa."]]},
+{"k":"way","q":"Is there a bank near here?","vi":"Gần đây có ngân hàng không?","a":"Yes, there's one on the corner.","n":[["Yes, I work in a bank.","Người ta tìm ngân hàng, không hỏi nghề của bạn."],["Yes, I have some money.","Người ta tìm ngân hàng, không hỏi bạn có tiền không."]]},
+{"k":"way","q":"Which bus goes to the airport?","vi":"Xe buýt nào đi sân bay?","a":"Number eighty-six.","n":[["Yes, it does.","Which hỏi xe nào thì không đáp Yes."],["Ten minutes ago.","Đây là thời gian. Which hỏi xe nào."]]},
+{"k":"way","q":"How long does it take to get there?","vi":"Đi đến đó mất bao lâu?","a":"About twenty minutes.","n":[["Take an umbrella.","Take ở đây là mất thời gian, không phải mang theo."],["On the left.","Đây là chỗ. How long hỏi mất bao lâu."]]},
+{"k":"way","q":"What time does the next train leave?","vi":"Mấy giờ chuyến tàu tiếp theo chạy?","a":"At ten fifteen.","n":[["From platform two.","Đây là chỗ tàu chạy. What time hỏi mấy giờ."],["I left my bag at home.","Leave ở đây là khởi hành, không phải để quên."]]},
+{"k":"way","q":"Could you tell me where the restroom is?","vi":"Cho tôi hỏi nhà vệ sinh ở đâu?","a":"It's on the second floor.","n":[["I'm resting now.","Restroom là nhà vệ sinh, không phải nghỉ ngơi."],["It's very clean.","Người ta hỏi ở đâu, không hỏi có sạch không."]]},
+{"k":"way","q":"I think I'm lost. Can you help me?","vi":"Hình như tôi lạc đường. Bạn giúp tôi được không?","a":"Of course. Where do you want to go?","n":[["We lost the game.","Lost ở đây là lạc đường, không phải thua."],["I lost my keys.","Người ta lạc đường cần giúp, không hỏi bạn mất gì."]]},
+{"k":"way","q":"Where would you like to go?","vi":"Bạn muốn đi đâu?","a":"To the city center, please.","n":[["I went to the beach.","Người ta hỏi bây giờ muốn đi đâu, còn went là đã đi rồi."],["I'm from Canada.","Đây là quê quán, còn câu hỏi là muốn đi đâu."]]},
+{"k":"way","q":"Should I turn left or right here?","vi":"Ở đây tôi rẽ trái hay phải?","a":"Turn left at the lights.","n":[["Yes, you should.","Câu hỏi chọn trái hay phải thì không đáp Yes."],["I left at five.","Left ở đây là bên trái, không phải rời đi."]]},
+{"k":"way","q":"Is this the right bus for the museum?","vi":"Xe này có đúng là xe đi bảo tàng không?","a":"No, you need the number five.","n":[["Yes, turn right.","Right ở đây là đúng, không phải rẽ phải."],["The museum is very big.","Người ta hỏi có đúng xe không, không hỏi bảo tàng to hay nhỏ."]]},
+{"k":"way","q":"How did you get here?","vi":"Bạn đến đây bằng gì?","a":"I took a taxi.","n":[["I'm getting a coffee.","Get here là đến đây, còn get a coffee là mua cà phê."],["At half past eight.","Đây là giờ đến. How hỏi đến bằng cách nào."]]},
+{"k":"way","q":"Can I see your ticket, please?","vi":"Cho tôi xem vé.","a":"Sure, here it is.","n":[["Yes, I see a bird.","Người ta muốn xem vé, không hỏi bạn thấy gì."],["Tickets are expensive.","Người ta muốn xem vé, không hỏi giá vé."]]},
+{"k":"way","q":"Can I walk there from here?","vi":"Từ đây tôi đi bộ đến đó được không?","a":"Yes, it's only five minutes away.","n":[["No, I don't work there.","Walk là đi bộ, work mới là làm việc."],["Yes, I like walking.","Người ta hỏi có đi bộ đến được không, không hỏi sở thích."]]},
+{"k":"phone","q":"Hello, can I speak to Anna, please?","vi":"Xin chào, cho tôi gặp Anna được không?","a":"Sorry, she's not here right now.","n":[["Yes, I speak English.","Speak to Anna là nói chuyện với Anna, không hỏi bạn biết tiếng gì."],["Anna is a nice name.","Người ta muốn gặp Anna, không hỏi tên hay hay không."]]},
+{"k":"phone","q":"Who's calling, please?","vi":"Ai đang gọi đấy ạ?","a":"This is Peter.","n":[["I'm calling a taxi.","Người ta hỏi bạn là ai, không hỏi bạn đang gọi xe."],["She calls me every day.","Người ta hỏi tên bạn, không hỏi ai hay gọi cho bạn."]]},
+{"k":"phone","q":"She's out. Can I take a message?","vi":"Cô ấy ra ngoài rồi. Bạn có nhắn gì không?","a":"Yes, please tell her I called.","n":[["Take the bus, please.","Take a message là ghi lời nhắn, không phải đi xe."],["She takes a shower every morning.","Người ta hỏi bạn có nhắn gì không, không hỏi thói quen của cô ấy."]]},
+{"k":"phone","q":"I'm in a meeting. Can I call you back?","vi":"Tôi đang họp. Tôi gọi lại sau được không?","a":"Sure, no problem.","n":[["Yes, my back hurts.","Call back là gọi lại, còn back ở đây không phải cái lưng."],["The meeting was yesterday.","Người ta đang họp bây giờ, không phải hôm qua."]]},
+{"k":"phone","q":"Sorry, I can't hear you.","vi":"Xin lỗi, tôi không nghe thấy bạn.","a":"I'll call you again in a minute.","n":[["Here you are.","Hear là nghe. Còn Here you are là câu nói khi đưa đồ cho ai."],["I like this music.","Người ta không nghe thấy bạn, không hỏi về nhạc."]]},
+{"k":"phone","q":"What's your phone number?","vi":"Số điện thoại của bạn là bao nhiêu?","a":"It's five five five, zero one four two.","n":[["It's a new phone.","Người ta hỏi số, không hỏi điện thoại mới hay cũ."],["I have two phones.","Phone number là số điện thoại, không hỏi có mấy cái."]]},
+{"k":"phone","q":"Can we change our meeting to Thursday?","vi":"Mình đổi cuộc họp sang thứ Năm được không?","a":"Thursday works for me.","n":[["It was last Thursday.","Người ta xin đổi lịch sắp tới, không hỏi chuyện đã qua."],["I changed my shirt.","Người ta xin đổi lịch họp, không hỏi bạn thay đồ."]]},
+{"k":"phone","q":"When can I see the doctor?","vi":"Khi nào tôi gặp được bác sĩ?","a":"How about tomorrow at ten?","n":[["He's a good doctor.","When hỏi khi nào, không hỏi bác sĩ có giỏi không."],["In room four.","Đây là chỗ. When hỏi khi nào."]]},
+{"k":"phone","q":"Are we still meeting tomorrow?","vi":"Mai mình vẫn gặp nhau chứ?","a":"Yes, see you at nine.","n":[["Yes, I met him yesterday.","Người ta hỏi cuộc hẹn ngày mai, không hỏi hôm qua."],["I'm still hungry.","Still ở đây là vẫn gặp, không hỏi bạn còn đói không."]]},
+{"k":"phone","q":"I'll be ten minutes late.","vi":"Tôi sẽ đến muộn mười phút.","a":"Don't worry. I'll wait for you.","n":[["I was late yesterday.","Người ta báo hôm nay đến muộn, không hỏi chuyện hôm qua."],["Yes, I'm ten years old.","Ten ở đây là mười phút, không phải mười tuổi."]]},
+{"k":"phone","q":"What time is good for you?","vi":"Mấy giờ thì tiện cho bạn?","a":"Any time after lunch.","n":[["I'm good, thanks.","Good for you ở đây là tiện cho bạn, không hỏi bạn khỏe không."],["It takes two hours.","Đây là kéo dài bao lâu, còn câu hỏi là mấy giờ."]]},
+{"k":"phone","q":"Would you like to book a room?","vi":"Bạn muốn đặt phòng không?","a":"Yes, for two nights, please.","n":[["I'm reading a book.","Book ở đây là đặt trước, không phải quyển sách."],["Yes, the room was clean.","Bạn chưa đặt phòng nên không khen phòng đã ở."]]},
+{"k":"phone","q":"Could you spell your name, please?","vi":"Bạn đánh vần tên giúp tôi được không?","a":"Sure. It's L, E, E.","n":[["It means sunshine.","Đây là nghĩa của tên. Spell là đọc từng chữ cái."],["My name is very short.","Spell là đọc từng chữ cái, không hỏi tên dài hay ngắn."]]},
+{"k":"phone","q":"Thanks for calling. Have a nice day!","vi":"Cảm ơn bạn đã gọi. Chúc một ngày tốt lành!","a":"You too. Goodbye!","n":[["Yes, I have.","Đây là lời chúc, không phải câu hỏi."],["It was nice yesterday.","Người ta chúc bạn hôm nay, không hỏi chuyện hôm qua."]]}
+];
+/*REPLIES-END*/
 {
 const $=i=>document.getElementById(i),K='vocabGame1';
 let st={pts:0,days:[],miss:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -18518,6 +18754,124 @@ function learn(){const s=lnOpt().s,me=turn,old=lvSt===1?lnDue().slice(0,lnOnly?L
  rcTop();old.length?typ(old,true,()=>ws.length?card(0):fin()):card(0)}
 RACE.learn={set:learnSet,play:learn,opt:'Đổi bậc'};lnHome();
 /*LEARN-END*/
+/*TRIO-START*/
+/* ---------- Bắt lỗi (fix), Trả lời nhanh (reply), Ô chữ (cross). Đăng ký vào RACE nên dùng chung cách mở màn chọn, màn cuối ván và hàng chờ gửi kết quả.
+   fix lấy câu ở FIXES, reply lấy ở REPLIES; hai trò này không hỏi từ đã dạy nên wrong luôn rỗng. cross dùng bộ từ như Lật thẻ ---------- */
+const FKIND=[['be','Thiếu be'],['past','Quá khứ'],['s','Đuôi -s'],['base','Động từ gốc'],['ing','Đuôi -ing'],['adj','Tính từ'],['art','a, an, the'],['prep','Giới từ'],['num','Số nhiều']],RTOPIC=[['food','Quán ăn'],['work','Công ty'],['shop','Mua sắm'],['friend','Bạn bè'],['way','Đi lại'],['phone','Điện thoại']];
+/* Màn chọn không có bộ từ; g: [khóa, tên, [[chữ, giá trị, số cột trên 6]...]] */
+function trSet(m,title,c,g,hint){$('info').textContent=title;prog(0,1);
+ $('stage').innerHTML='<p class="q">Ván này chơi thế nào?</p>'+g.map(([k,t,a])=>'<h3 class="ol" id="l'+k+'">'+t+'</h3><div class="opts" role="group" aria-labelledby="l'+k+'">'+a.map(v=>'<button data-k="'+k+'" data-v="'+v[1]+'" style="grid-column:span '+(v[2]||2)+';font-size:15px">'+v[0]+'</button>').join('')+'</div>').join('')+'<p class="hint" id="rh" aria-live="polite" style="margin:16px 0;min-height:42px"></p><button class="p" id="go">Bắt đầu</button>';
+ const bs=$('stage').querySelectorAll('.opts button'),draw=()=>{bs.forEach(b=>b.setAttribute('aria-pressed',String(c[b.dataset.k])===b.dataset.v));$('rh').textContent=hint(c)};
+ bs.forEach(b=>b.onclick=()=>{const v=b.dataset.v;c[b.dataset.k]=isNaN(v)?v:+v;draw()});draw();lvCb=null;$('go').onclick=()=>{st[m]=c;save();RACE[m].play()}}
+/* Câu đã gặp và câu sai chỉ giữ trên máy này ở st[m+'L']: seen (mới nhất ở cuối), miss, kind (số lần sai của từng loại) */
+function trMem(m){let o=st[m+'L'];if(!o||typeof o!=='object'||Array.isArray(o))o=st[m+'L']={};for(const k of['seen','miss'])if(!Array.isArray(o[k]))o[k]=[];o.kind=obj(o.kind);return o}
+/* n câu: tối đa một phần ba là câu vừa sai, rồi câu chưa gặp, rồi câu gặp lâu nhất; các loại chia đều, loại hay sai được chọn trước */
+function trPick(L,m,key,k,n){const o=trMem(m),seen=new Map(o.seen.map((s,i)=>[s,i])),miss=new Set(o.miss),pool=shuf(L.filter(x=>k==='all'||x.k===k)),A=pool.filter(x=>miss.has(x[key])).slice(0,Math.ceil(n/3)),in1=new Set(A),rank=x=>seen.has(x[key])?seen.get(x[key]):-1,G=new Map();
+ for(const x of pool.filter(x=>!in1.has(x)).sort((a,b)=>rank(a)-rank(b))){if(!G.has(x.k))G.set(x.k,[]);G.get(x.k).push(x)}
+ const order=[...G.keys()].map(z=>[z,(o.kind[z]||0)+Math.random()]).sort((a,b)=>b[1]-a[1]).map(z=>z[0]),out=A.slice();while(out.length<n&&order.some(z=>G.get(z).length))for(const z of order)if(out.length<n&&G.get(z).length)out.push(G.get(z).shift());
+ /* xáo lại, cố không để hai câu cùng loại đứng liền nhau */
+ let best=shuf(out),bs=1e9;for(let t=0;t<20&&bs;t++){const c=shuf(out),s=c.filter((x,i)=>i&&x.k===c[i-1].k).length;if(s<bs){bs=s;best=c}}return best}
+/* Chạy một ván: hỏi N câu, câu sai được hỏi lại một lần ở cuối, lần hỏi lại không tính điểm. ask(x,re,done): done(đúng?, điểm) khi trả lời xong, trả về hàm sang câu sau */
+function trRun(m,L,key,names,o,ask,extra,msg){const me=turn,Q=trPick(L,m,key,o.k,o.n),N=Q.length,mm=trMem(m),kinds={},missed=[];let i=-1;const live=()=>me===turn&&!$('play').classList.contains('hide');
+ if(!N){$('stage').innerHTML='<p class="hint">Chưa có câu nào cho trò này.</p>';return}
+ const go=()=>{if(!live())return;i++;if(i===N)Q.push(...missed.map(z=>z.x));if(i>=Q.length)return fin();const x=Q[i],re=i>=N;let over=false;$('info').textContent=re?'Làm lại câu sai '+(i-N+1)+'/'+(Q.length-N):'Câu '+(i+1)+'/'+N;prog(Math.min(i,N),N);const at=i;
+  ask(x,re,(ok,p)=>{if(over)return;over=true;if(!re){total++;const z=kinds[x.k]=kinds[x.k]||[0,0];z[1]++;if(ok){right++;z[0]++}else missed.push({x});score+=p;good('',p);
+    mm.seen=mm.seen.filter(s=>s!==x[key]).concat(x[key]).slice(-600);mm.miss=mm.miss.filter(s=>s!==x[key]);if(!ok)mm.miss=mm.miss.concat(x[key]).slice(-200);mm.kind[x.k]=Math.max(0,Math.min(9,(mm.kind[x.k]||0)+(ok?-.5:1)));save()}
+   return()=>{if(live()&&i===at)go()}})};
+ const fin=()=>{const res=Object.assign({mode:m,score,right,total,wrong:[],topic:o.k,kinds},extra?extra():{}),weak=Object.entries(kinds).filter(([,v])=>v[0]<v[1]).sort((a,b)=>(b[1][1]-b[1][0])-(a[1][1]-a[1][0])).slice(0,3).map(([k,v])=>(names.find(z=>z[0]===k)||[k,k])[1]+' ('+(v[1]-v[0])+')');
+  rcEnd(right>=total*.8?'Giỏi lắm!':'Cố lên, chơi lại để nhớ chắc hơn.',res,'<p class="hint">Đúng '+right+'/'+total+' câu. +'+score+' điểm ván này.'+(weak.length?'<br>Sai nhiều nhất: '+esc(weak.join(', '))+'.':'')+'</p>'+rcMiss(missed.map(z=>msg(z.x))))};
+ rcTop();go()}
+
+/* ===== 1. Bắt lỗi ===== */
+const fixCut=s=>{const m=/^([^\[]*)\[([^\]]+)\](.*)$/.exec(s);return{pre:m[1],bad:m[2],post:m[3]}},fixOk=x=>{const c=fixCut(x.s);return c.pre+x.o[0]+c.post};
+/* Tách câu sai thành từng chữ; hit là các chữ được tính là chạm đúng chỗ. Lỗi thiếu chữ thì chạm chữ nào ở hai bên chỗ thiếu cũng được */
+function fixToks(x){const{pre,bad,post}=fixCut(x.s),a=pre.length,b=a+bad.length,T=[],re=/\S+/g;let z;const all=pre+bad+post;while(z=re.exec(all))T.push({t:z[0],on:z.index<b&&z.index+z[0].length>a});
+ const lo=s=>s.toLowerCase().split(' '),B=lo(bad),F=lo(x.o[0]),i0=T.findIndex(t=>t.on);let p=0,q=0;while(p<B.length&&p<F.length&&B[p]===F[p])p++;while(q<B.length-p&&q<F.length-p&&B[B.length-1-q]===F[F.length-1-q])q++;
+ const n=B.length-p-q;for(let k=n>0?0:-1;k<(n>0?n:1);k++)if(T[i0+p+k])T[i0+p+k].hit=true;return T}
+const fixOpt=()=>rcOpt('fix',{k:[['all',...FKIND.map(z=>z[0])],'all'],n:[[8,12,20],8]});
+function fixSet(){trSet('fix','Bắt lỗi',fixOpt(),[['k','Loại lỗi',[['Trộn tất cả','all',6],...FKIND.map(z=>[z[1],z[0]])]],['n','Số câu',[['8 câu',8],['12 câu',12],['20 câu',20]]]],c=>{const n=FIXES.filter(x=>c.k==='all'||x.k===c.k).length;return'Mỗi câu có đúng một chỗ sai. Chạm vào chỗ sai, rồi chọn cách sửa.'+(n<c.n?' Loại này mới có '+n+' câu nên ván này có '+n+' câu.':'')})}
+function fixPlay(){const o=fixOpt();trRun('fix',FIXES,'s',FKIND,o,(x,re,done)=>{const T=fixToks(x),c=fixCut(x.s),full=fixOk(x);let tries=0,open=true;
+ $('stage').innerHTML='<p class="prompt" id="rq">Chạm vào chỗ sai trong câu</p><p class="hint" style="margin:0">Ý muốn nói: '+esc(x.vi)+'</p><div class="fxs" id="fx" lang="en" role="group" aria-label="Câu có một chỗ sai">'+T.map((t,i)=>'<button data-i="'+i+'">'+esc(t.t)+'</button>').join('')+'</div><p class="fb" id="fb" aria-live="polite"></p><div class="choices" id="op" lang="en"></div><div id="aft"></div>';
+ const bs=[...$('fx').children],f=$('fb'),say1=(t,k)=>{f.className='fb '+(k||'');f.textContent=t};
+ const found=()=>{open=false;bs.forEach((b,i)=>{b.disabled=true;if(T[i].on||T[i].hit)b.classList.add('hit')});$('rq').textContent='Sửa chỗ màu vàng thế nào cho đúng?';
+  $('op').innerHTML=shuf(x.o).map(t=>'<button data-t="'+esc(t)+'">'+esc(t)+'</button>').join('');const O=[...$('op').children];O.forEach(b=>b.onclick=()=>{const good1=b.dataset.t===x.o[0],ok=good1&&!tries,p=(tries?0:5)+(good1?5:0),next=done(ok,p);if(!next)return;
+   O.forEach(z=>{z.disabled=true;if(z.dataset.t===x.o[0])z.classList.add('ok')});if(!good1)b.classList.add('no');$('rq').textContent='Câu đúng';say1(ok?'Đúng!'+(re?'':' +10'):good1?'Sửa đúng rồi!'+(re?'':' +5'):'Chưa đúng, cách sửa là ô màu xanh.'+(p&&!re?' Tìm đúng chỗ: +5':''),good1?'ok':'no');
+   $('fx').outerHTML='<p class="fix" id="fx" lang="en">'+esc(c.pre)+'<del>'+esc(c.bad)+'</del> <b>'+esc(x.o[0])+'</b>'+esc(c.post)+'</p>';
+   $('aft').innerHTML='<div class="tr"><p>'+esc(x.y)+'</p></div><div class="row"><button class="p" id="nx">Tiếp</button><button id="sp">Nghe lại</button></div><p class="hint" id="ts"></p>';$('nx').onclick=next;$('sp').onclick=()=>say(full,.8);$('nx').focus({preventScroll:true});say(full,.85)})};
+ bs.forEach((b,i)=>b.onclick=()=>{if(!open)return;if(T[i].hit){say1(tries?'Đúng chỗ này rồi.':'Đúng chỗ rồi!','ok');return found()}tries++;b.disabled=true;b.classList.add('no');if(tries<2)return say1('Chỗ này không sai. Bạn còn một lần nữa.','no');say1('Chỗ sai là chỗ màu vàng.','no');found()})},null,x=>({t:fixOk(x),vi:x.y}))}
+
+/* ===== 2. Trả lời nhanh: đồng hồ chỉ chạy khi đã đọc xong câu, nghe lại thì đồng hồ dừng ===== */
+const RSEC=[15,10,6],replyOpt=()=>rcOpt('reply',{k:[['all',...RTOPIC.map(z=>z[0])],'all'],v:[[0,1,2],0],n:[[8,12,20],8]});
+function replySet(){trSet('reply','Trả lời nhanh',replyOpt(),[['k','Chủ đề',[['Trộn tất cả','all',6],...RTOPIC.map(z=>[z[1],z[0]])]],['v','Thời gian trả lời',RSEC.map((s,i)=>[s+' giây',i])],['n','Số câu',[['8 câu',8],['12 câu',12],['20 câu',20]]]],c=>{const n=REPLIES.filter(x=>c.k==='all'||x.k===c.k).length;return'Nghe xong đồng hồ mới chạy. Khó nghe thì bấm Hiện chữ, câu đó còn 5 điểm.'+(n<c.n?' Chủ đề này mới có '+n+' câu nên ván này có '+n+' câu.':'')})}
+function replyPlay(){const o=replyOpt(),me=turn,secs=[];trRun('reply',REPLIES,'q',RTOPIC,o,(x,re,done)=>{let left=RSEC[o.v],run=false,over=false,shown=false,tk=0,last=0;const op=shuf([{t:x.a,ok:1},...x.n.map(z=>({t:z[0],y:z[1]}))]);
+ $('stage').innerHTML='<p class="prompt" id="rq" aria-live="polite">Nghe rồi chọn câu đáp</p><div class="tbar" id="tb" role="timer" aria-label="Thời gian còn lại"><i></i></div><div class="row"><button id="sp">Nghe lại</button><button id="sh">Hiện chữ</button></div><p class="hint" id="ts"></p><div class="choices" id="op" lang="en">'+op.map((z,i)=>'<button data-i="'+i+'">'+esc(z.t)+'</button>').join('')+'</div><p class="fb" id="fb" aria-live="polite"></p><div id="aft"></div>';
+ const box=$('op'),bar=$('tb').firstChild,live=()=>me===turn&&box.isConnected&&!over,O=[...box.children];
+ const read=async r=>{const k=++tk;run=false;await hear(x.q,r);if(live()&&k===tk){run=true;last=0}};
+ const loop=t=>{if(!live())return;if(run){left-=Math.min(.1,(t-(last||t))/1000);last=t;bar.style.transform='scaleX('+Math.max(0,left/RSEC[o.v])+')';$('tb').classList.toggle('low',left<RSEC[o.v]*.3);if(left<=0)return end1(null)}requestAnimationFrame(loop)};
+ const end1=b=>{if(over)return;const z=b?op[b.dataset.i]:null,ok=!!(z&&z.ok),p=ok?shown?5:10:0,next=done(ok,p);if(!next)return;over=true;tk++;if(z&&!re)secs.push(RSEC[o.v]-Math.max(0,left));O.forEach((e,i)=>{e.disabled=true;if(op[i].ok)e.classList.add('ok')});if(b&&!ok)b.classList.add('no');
+  $('rq').textContent=x.q;$('sp').parentNode.remove();$('tb').remove();$('fb').className='fb '+(ok?'ok':'no');$('fb').textContent=ok?'Hợp rồi!'+(re?'':' +'+p):z?'Chưa hợp. Câu đáp đúng là ô màu xanh.':'Hết giờ! Câu đáp đúng là ô màu xanh.';
+  $('aft').innerHTML='<div class="tr"><p>'+esc(x.vi)+'</p>'+(z&&!ok?'<p><b>'+esc(z.t)+'</b> '+esc(z.y)+'</p>':'')+'</div><div class="row"><button class="p" id="nx">Tiếp</button>'+(ok?'':'<button id="s2">Nghe lại cả hai câu</button>')+'</div>';
+  const both=[{text:x.q,voice:'buttery',n:0},{text:x.a,voice:'glassy',n:1}];$('nx').onclick=next;$('nx').focus({preventScroll:true});if(ok)hear(x.a,.95).then(()=>tmo(1300)).then(next);else{$('s2').onclick=()=>say(both,.85);say(both,.85)}};
+ O.forEach(b=>b.onclick=()=>end1(b));$('sp').onclick=()=>read(.75);$('sh').onclick=()=>{shown=true;$('rq').textContent=x.q;$('sh').disabled=true};read(.9);requestAnimationFrame(loop)},()=>({pace:o.v,secs:secs.length?Math.round(secs.reduce((a,b)=>a+b,0)/secs.length*10)/10:null}),x=>({t:x.q+' '+x.a,vi:x.vi}))}
+
+/* ===== 3. Ô chữ =====
+   Từ có dấu cách hay gạch nối thì viết liền trong ô (hang out thành HANGOUT), gợi ý ghi rõ mấy chữ mỗi phần. Ván dở giữ trên máy ở vocabGame1Cross */
+const CK=K+'Cross',cwL=w=>w.toLowerCase().replace(/[ -]/g,''),crossOpt=()=>rcOpt('cross',{n:[[5,8,12],8],f:[[1,0],1]}),CWS={5:[8,8],8:[9,9],12:[10,10]};
+const cwCan=(x,mx)=>/^[a-z]+(?:[ -][a-z]+)*$/i.test(x.w)&&cwL(x.w).length>2&&cwL(x.w).length<=mx;
+/* Hai từ cùng nghĩa, cùng số chữ (mum và mom) thì điền từ nào cũng hợp lý nên không đưa vào ô chữ; cho sẵn chữ đầu thì chỉ tính các từ cùng chữ đầu */
+function cwClear(list,all,f){const M=new Map(),id=x=>cwL(x.w),K1=x=>keysOf(x).map(k=>k+'|'+id(x).length+(f?id(x)[0]:''));for(const x of all)if(cwCan(x,11))for(const k of K1(x)){if(!M.has(k))M.set(k,new Set());M.get(k).add(id(x))}return list.filter(x=>K1(x).every(k=>[...M.get(k)||[]].every(w=>w===id(x))))}
+/* Xếp ô chữ trong khung C cột, H hàng: đặt từ đầu rồi gắn dần từ cắt được với từ đã có; thử nhiều lần, lấy lần xếp được nhiều từ nhất và cắt nhau nhiều nhất */
+function crossMake(list,n,C,H){let best=null;const t0=Date.now();for(let k=0;k<2000;k++){if(best&&best.W.length===n&&(k>24||Date.now()-t0>250))break;if(Date.now()-t0>800)break;
+  const pool=list.slice(0,n+2+k%90).map((x,i)=>({x,L:cwL(x.w),r:i/6+Math.random()*(4+k%90/3)+Math.max(0,cwL(x.w).length-6)*(k%90)/4})).sort((a,b)=>a.r-b.r),g=new Map(),W=[],used=new Set();let r0=0,r1=0,c0=0,c1=0,cross=0;const at=(r,c)=>g.get(r*99+c);
+  const put=(p,r,c,d)=>{[...p.L].forEach((ch,i)=>{const rr=r+(d?i:0),cc=c+(d?0:i),e=at(rr,cc)||{ch,d:[0,0]};e.d[d]=1;g.set(rr*99+cc,e)});used.add(p.L);W.push({w:p.x.w,vi:p.x.vi,L:p.L,r,c,d});r0=Math.min(r0,r);c0=Math.min(c0,c);r1=Math.max(r1,r+(d?p.L.length-1:0));c1=Math.max(c1,c+(d?0:p.L.length-1))};
+  const fits=(L,r,c,d)=>{const er=r+(d?L.length-1:0),ec=c+(d?0:L.length-1);if(Math.max(r1,er)-Math.min(r0,r)>=H||Math.max(c1,ec)-Math.min(c0,c)>=C||at(d?r-1:r,d?c:c-1)||at(d?er+1:er,d?ec:ec+1))return 0;let x=0;for(let i=0;i<L.length;i++){const rr=r+(d?i:0),cc=c+(d?0:i),e=at(rr,cc);if(e){if(e.ch!==L[i]||e.d[d])return 0;x++}else if(d?at(rr,cc-1)||at(rr,cc+1):at(rr-1,cc)||at(rr+1,cc))return 0}return x};
+  const f=pool.findIndex(p=>p.L.length>4&&p.L.length<=Math.min(C,H));put(pool.splice(Math.max(0,f),1)[0],0,0,k%2);
+  for(let pass=0;pass<3&&W.length<n;pass++)for(const p of pool){if(W.length>=n)break;if(used.has(p.L))continue;const S=[];for(const[key,e]of[...g]){if(e.d[0]&&e.d[1])continue;const d=e.d[0]?1:0,r=Math.round(key/99),c=key-r*99;for(let i=0;i<p.L.length;i++)if(p.L[i]===e.ch){const rr=d?r-i:r,cc=d?c:c-i,z=fits(p.L,rr,cc,d);if(z)S.push([z+Math.random()*.5,rr,cc,d,z])}}
+   if(S.length){S.sort((a,b)=>b[0]-a[0]);const s=S[0];cross+=s[4];put(p,s[1],s[2],s[3])}}
+  if(!best||W.length>best.W.length||W.length===best.W.length&&cross>best.cross){W.forEach(w=>{w.r-=r0;w.c-=c0});best={W,cross,rows:r1-r0+1,cols:c1-c0+1}}}
+ return best}
+const cwKeep=x=>{try{x?localStorage.setItem(CK,JSON.stringify(x)):localStorage.removeItem(CK)}catch(e){}};
+function cwOpen(){try{const x=JSON.parse(localStorage.getItem(CK)),n=x.W.length,s=v=>typeof v==='string';return n&&x.v.length===x.rows*x.cols&&x.giv.length===x.v.length&&x.rows<20&&x.cols<20&&x.W.every(w=>s(w.w)&&s(w.vi)&&s(w.L)&&w.r>=0&&w.c>=0&&w.r+(w.d?w.L.length:1)<=x.rows&&w.c+(w.d?1:w.L.length)<=x.cols)&&x.W.some(w=>!w.ok)&&(!x.s||LVS.includes(x.s))&&Array.isArray(x.wrong)&&x.score>=0?x:null}catch(e){return null}}
+function crossSet(){const old=cwOpen();rcSet('cross','Ô chữ',crossOpt(),[['n','Số từ',[['5 từ',5],['8 từ',8],['12 từ',12]]],['f','Chữ đầu của mỗi từ',[['Cho sẵn',1],['Tự nghĩ',0]]]],{hint:()=>'Xem nghĩa tiếng Việt rồi điền từ. Từ nào phải bấm Nghe từ hay Mở 1 chữ thì còn 5 điểm.'});
+ if(old){$('stage').querySelector('.q').insertAdjacentHTML('afterend','<button id="cont">Chơi tiếp ô chữ dở: '+old.W.filter(w=>w.ok).length+'/'+old.W.length+' từ'+(old.s?' bậc '+old.s:'')+'</button>');$('cont').onclick=()=>cross(old)}}
+function cross(old){const o=old?{s:old.s}:crossOpt(),me=turn,lv=o.s?lvState(o.s):null;let X=old;
+ if(!X){const[C,H]=CWS[o.n],src=cwClear(lv?lvPick(o.s,Math.min(400,o.n*14)):cardWords(),lv?[...ALL.values()]:WORDS,o.f).filter(x=>cwCan(x,Math.min(C,H,9))),b=src.length>3?crossMake(src,o.n,C,H):null;if(!b||b.W.length<2){$('stage').innerHTML='<p class="hint">Chưa xếp được ô chữ từ bộ từ này. Bạn thử bộ từ khác nhé.</p>';return}
+  X={s:o.s,f:o.f,rows:b.rows,cols:b.cols,W:b.W.sort((a,b)=>a.r-b.r||a.c-b.c||a.d-b.d),v:Array(b.rows*b.cols).fill(''),giv:Array(b.rows*b.cols).fill(0),hints:0,score:0,right:0,total:0,wrong:[]};
+  if(o.f)X.W.forEach(w=>{const i=w.r*X.cols+w.c;X.v[i]=w.L[0];X.giv[i]=1});if(lv)lvSeen(lv,X.W.map(w=>w.w))}
+ else({score,right,total}=X),wrong=X.wrong;
+ const W=X.W,at=(w,i)=>(w.r+(w.d?i:0))*X.cols+w.c+(w.d?0:i),cells=new Map(),nums=new Map();W.forEach((w,k)=>{for(let i=0;i<w.L.length;i++){const p=at(w,i);if(!cells.has(p))cells.set(p,{ch:w.L[i],w:[]});cells.get(p).w.push([k,i])}const h=at(w,0);if(!nums.has(h))nums.set(h,nums.size+1);w.no=nums.get(h)});
+ const S=[...cells.keys()].sort((a,b)=>a-b),name=w=>w.no+(w.d?' dọc':' ngang'),size=w=>{const a=w.w.split(/[ -]/).map(z=>z.length);return a.length>1?a.length+' từ viết liền: '+a.join(' + ')+' chữ':w.L.length+' chữ'},lock=p=>X.giv[p]||cells.get(p).w.some(([k])=>W[k].ok);
+ $('info').textContent='Ô chữ '+W.length+' từ'+(lv?', bậc '+X.s:'');
+ $('stage').innerHTML='<div class="cwq"><button id="lf" aria-label="Từ trước">◀</button><p id="cq" aria-live="polite"></p><button id="rt" aria-label="Từ sau">▶</button></div><div class="cw" id="cw" lang="en" style="--c:'+X.cols+';--r:'+X.rows+'">'+S.map(p=>'<button data-p="'+p+'" style="grid-area:'+((p/X.cols|0)+1)+'/'+(p%X.cols+1)+'"></button>').join('')+'</div><div class="cwk" id="ck"><div class="hr"><button id="sp">Nghe từ</button><button id="ht">Mở 1 chữ</button><p id="cm" aria-live="polite"></p></div>'+['qwertyuiop','asdfghjkl','zxcvbnm<'].map(r=>'<div class="kr">'+[...r].map(c=>c==='<'?'<button class="w" data-c="<" aria-label="Xóa">⌫</button>':'<button data-c="'+c+'">'+c.toUpperCase()+'</button>').join('')+'</div>').join('')+'</div><p class="hint" id="ts"></p><div class="cwl">'+[0,1].map(d=>'<div><h3>'+(d?'Dọc':'Ngang')+'</h3>'+W.map((w,k)=>w.d===d?'<button data-w="'+k+'"></button>':'').join('')+'</div>').join('')+'</div>';
+ const root=$('cw'),live=()=>me===turn&&root.isConnected,B=new Map([...root.children].map(b=>[+b.dataset.p,b])),LB=[...$('stage').querySelectorAll('.cwl button')];let k=0,i=0,over=false;
+ const full=w=>[...w.L].every((_,j)=>X.v[at(w,j)]),same=w=>[...w.L].every((c,j)=>X.v[at(w,j)]===c),note1=(t,c)=>{$('cm').textContent=t;$('cm').style.color=c?'var(--'+c+')':''};
+ const keep=()=>cwKeep(over?null:Object.assign(X,{score,right,total,wrong}));
+ const draw=()=>{const w=W[k],mine=new Set([...w.L].map((_,j)=>at(w,j))),red=!w.ok&&full(w);for(const[p,b]of B){const e=cells.get(p),n=nums.get(p),dn=e.w.some(([q])=>W[q].ok);b.className=[dn?'done':'',X.giv[p]&&!dn?'giv':'',mine.has(p)?'in':'',p===at(w,i)&&!w.ok?'at':'',red&&mine.has(p)&&X.v[p]!==e.ch?'bad':''].filter(Boolean).join(' ');const h=(n?'<small>'+n+'</small>':'')+esc(X.v[p]);if(b.innerHTML!==h)b.innerHTML=h;b.setAttribute('aria-label',(n?'Số '+n+', ':'')+'hàng '+((p/X.cols|0)+1)+' cột '+(p%X.cols+1)+(X.v[p]?', chữ '+X.v[p]:', trống'))}
+  $('cq').innerHTML='<b>'+esc(w.vi)+'</b><small>'+name(w)+', '+size(w)+(w.ok?': <span lang="en">'+esc(w.w)+'</span>':'')+'</small>';LB.forEach(b=>{const z=W[b.dataset.w];b.className=(+b.dataset.w===k?'in ':'')+(z.ok?'done':'');b.innerHTML=z.no+'. '+esc(z.vi)+(z.ok?' <b lang="en">'+esc(z.w)+'</b>':' ('+size(z)+')')});$('ht').disabled=!!w.ok;prog(W.filter(z=>z.ok).length,W.length)};
+ /* máy màn thấp: ô đang chọn bị bàn phím hay dòng nghĩa che thì cuộn cho thấy */
+ const see=()=>{const e=B.get(at(W[k],i)).getBoundingClientRect(),lo=$('ck').getBoundingClientRect().top,hi=$('cq').parentNode.getBoundingClientRect().bottom;if(!e.height)return;if(e.bottom>lo-4)scrollBy(0,e.bottom-lo+12);else if(e.top<hi+4)scrollBy(0,e.top-hi-12)};
+ const pickW=(q,j)=>{k=q;const w=W[k];if(j==null){const L=[...w.L].map((_,z)=>z);j=L.find(z=>!X.v[at(w,z)]);if(j===undefined)j=L.find(z=>X.v[at(w,z)]!==w.L[z]);if(j===undefined)j=0}i=j;draw();see()};
+ const step=d=>{const q=(k+d+W.length)%W.length;note1('');pickW(q)};
+ const solve=q=>{const w=W[q];w.ok=1;if(!w.bad){const p=w.h?5:10;score+=p;right++;total++;if(lv&&!w.h&&!wrong.includes(w.w))lvOk(lv,w.w);good(lv||w.h?'':w.w,p)}};
+ /* Từ đang điền mà đủ chữ nhưng sai thì tính là sai một lần, sửa tiếp được; từ cắt ngang chỉ được xét là đã đúng hay chưa */
+ const miss=w=>{if(!w.bad){w.bad=1;rcBad(lv,w.w)}};
+ const check=p=>{let got=null;for(const[q]of cells.get(p).w)if(!W[q].ok&&same(W[q])){solve(q);if(got===null||q===k)got=q}
+  if(got!==null){const w=W[got];note1('✓ '+w.w+': '+w.vi,'g');if(W.every(z=>z.ok)){draw();return fin()}say(w.w,.85);if(W[k].ok){let q=k;do q=(q+1)%W.length;while(W[q].ok);pickW(q)}else pickW(k);return true}
+  if(full(W[k])&&!W[k].ok){miss(W[k]);note1('Chưa đúng, sửa chữ màu đỏ.','bad');pickW(k);return true}return false};
+ const type=c=>{if(!live()||over)return;const w=W[k];if(w.ok)return;let j=i;while(j<w.L.length&&lock(at(w,j)))j++;if(j>=w.L.length){j=0;while(j<w.L.length&&lock(at(w,j)))j++}if(j>=w.L.length)return;const p=at(w,j);X.v[p]=c;note1('');if(!check(p)){let n=j+1;while(n<w.L.length&&lock(at(w,n)))n++;if(n>=w.L.length)n=[...w.L].findIndex((_,z)=>!X.v[at(w,z)]);i=n<0?j:n;draw();see()}keep()};
+ const back=()=>{if(!live()||over)return;const w=W[k];if(w.ok)return;let j=i;if(lock(at(w,j))||!X.v[at(w,j)]){j--;while(j>=0&&lock(at(w,j)))j--}if(j<0)return;X.v[at(w,j)]='';i=j;note1('');draw();keep()};
+ const fin=()=>{over=true;cwKeep(null);const res=rcRes({s:X.s},lv,{words:W.length,first:!!X.f,hints:X.hints}),bad1=W.filter(w=>w.bad);say(W[k].w,.85);setTimeout(()=>live()?rcEnd(right>=total*.8?'Xong ô chữ, giỏi lắm!':'Xong ô chữ!',res,'<p class="hint">Đúng ngay '+right+'/'+total+' từ. +'+score+' điểm ván này.</p>'+rcMiss(bad1.map(w=>({t:w.w,vi:w.vi})))):sync(res),1300)};
+ B.forEach((b,p)=>b.onclick=()=>{if(over)return;const c=cells.get(p).w,mine=c.find(z=>z[0]===k),oth=c.find(z=>z[0]!==k),z=mine&&(mine[1]!==i||!oth)?mine:oth||mine;note1('');pickW(z[0],z[1])});
+ LB.forEach(b=>b.onclick=()=>{if(over)return;note1('');pickW(+b.dataset.w);rcTop()});$('lf').onclick=()=>over||step(-1);$('rt').onclick=()=>over||step(1);
+ $('sp').onclick=()=>{if(over)return;const w=W[k];if(!w.ok&&!w.h){w.h=1;X.hints++;keep()}say(w.w,.8)};
+ $('ht').onclick=()=>{if(over)return;const w=W[k];if(w.ok)return;let j=X.v[at(w,i)]!==w.L[i]?i:[...w.L].findIndex((c,z)=>X.v[at(w,z)]!==c);if(j<0)return;w.h=1;X.hints++;const p=at(w,j);X.v[p]=w.L[j];X.giv[p]=1;note1('');/* mở hết cả từ thì không tính là đúng */if([...w.L].every((_,z)=>X.giv[at(w,z)]))miss(w);if(!check(p))pickW(k);keep()};
+ /* Bấm phím tính ngay lúc ngón tay chạm xuống nên gõ nhanh không mất chữ; click chỉ dùng cho bàn phím máy */
+ $('ck').querySelectorAll('[data-c]').forEach(b=>{const f=()=>b.dataset.c==='<'?back():type(b.dataset.c);b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button===0)f()});b.onclick=e=>{if(!e.detail)f()}});
+ rcKey=e=>{if(!live()){rcKey=null;return}if(over||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[a-z]$/i.test(e.key)){e.preventDefault();type(e.key.toLowerCase())}else if(e.key==='Backspace'){e.preventDefault();back()}
+  else{const d={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,1],ArrowUp:[1,-1]}[e.key];if(!d)return;e.preventDefault();const w=W[k],p=at(w,i);if(w.d===d[0]){const j=i+d[1];if(j>=0&&j<w.L.length)pickW(k,j)}else{const z=cells.get(p).w.find(([q])=>W[q].d===d[0]);if(z)pickW(z[0],Math.max(0,Math.min(W[z[0]].L.length-1,z[1]+d[1])))}}};
+ keep();rcTop();pickW(Math.max(0,W.findIndex(w=>!w.ok)))}
+Object.assign(RACE,{fix:{set:fixSet,play:fixPlay,opt:'Đổi loại lỗi, số câu'},reply:{set:replySet,play:replyPlay,opt:'Đổi chủ đề, thời gian, số câu'},cross:{set:crossSet,play:()=>cross(),opt:'Đổi bộ từ, số từ'}});
+/*TRIO-END*/
 /* Trang được cập nhật giữa ván: chơi tiếp đúng câu đang làm */
 const HOT=window.claude&&window.claude.hot,NEWM=['dictation','survive','route'],QM=['listen','fill','order','gap','dialog'].concat(NEWM);
 const resume=d=>{try{if(!d||!QM.includes(d.mode)||!Array.isArray(d.q))return;const src=d.mode==='dialog'?DIALOGS:WORDS,q=NEWM.includes(d.mode)?d.q:d.q.map(k=>src.find(x=>(x.id||x.w)===k));if(!q.length||q.includes(undefined)||!(d.idx<q.length))return;mode=d.mode;queue=q;idx=d.idx;({score,right,total,wrong}=d.base);$('home').classList.add('hide');$('play').classList.remove('hide');next();if(d.v&&$('in'))$('in').value=d.v}catch(e){home()}};
