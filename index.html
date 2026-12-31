@@ -161,6 +161,8 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <header><div class="w"><h1>Game từ vựng</h1><div class="stats"><div><b id="pts">0</b>điểm</div><div><b id="streak">0</b>ngày liên tiếp</div><div><b id="nw">0</b>từ đã học</div></div></div></header>
 <main class="w">
 <section id="home">
+<div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 13:59</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Học</h2>
 <div class="modes">
@@ -18918,5 +18920,11 @@ const resume=d=>{try{if(!d||!QM.includes(d.mode)||!Array.isArray(d.q))return;con
 try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')||!QM.includes(mode)||!queue||idx>=queue.length?null:{mode,q:NEWM.includes(mode)||mode==='fill'&&queue[0].s?queue:queue.map(x=>x.id||x.w),idx,base,v:$('in')&&!$('in').disabled?$('in').value:''});HOT.ready?HOT.ready(resume):resume(HOT.data)}}catch(e){}
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+(()=>{const GV='game-5350b80e4cdf',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
+const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
+sw.addEventListener('controllerchange',look);document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
+sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;ask()}).catch(()=>{});look()})();
+</script>
 </body></html>
