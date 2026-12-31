@@ -179,7 +179,7 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 15:09</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 15:15</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Học</h2>
 <div class="modes">
@@ -19072,14 +19072,14 @@ const rcDuel=()=>rcOpt('duel',{t:[[10,20,30,0],20],g:[[5,10,15,20,30,50],10],l:[
 function duelSet(){rcSet('duel','Đua hai người',rcDuel(),[['t','Thời gian mỗi câu',[['10 giây',10],['20 giây',20],['30 giây',30],['Không giới hạn',0]]],['g','Về đích sau',[5,10,15,20,30,50].map(n=>[n+' câu đúng',n])],['l','Chỗ ngồi',[['Đối diện nhau','face'],['Cạnh nhau','side']]]],{extra:'<h3 class="ol" id="lm">Tên người chơi</h3><div class="nms" role="group" aria-labelledby="lm">'+[0,1].map(i=>'<input id="nm'+i+'" style="--pc:'+RCOL[i]+'" maxlength="16" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="'+pn(i)+'" aria-label="Tên '+(i?'người chơi 2':'của bạn')+'" value="'+esc(typed(st.names)[i])+'">').join('')+'</div>',
   hint:c=>(c.l==='face'?'Đặt máy nằm giữa hai người, nửa màn hình trên quay ngược lại cho bạn ngồi đối diện. ':'Hai người ngồi cạnh nhau, mỗi người một nửa màn hình. ')+'Ai chọn đúng nghĩa trước thì xe chạy lên. Chọn sai thì phải chờ câu sau.'+(c.t?' Hết '+c.t+' giây mà chưa ai đúng thì hiện đáp án rồi sang câu khác.':'')});
  [0,1].forEach(i=>{$('nm'+i).oninput=()=>{const a=typed(st.names);a[i]=$('nm'+i).value;st.names=a;save()}})}
-function duel(){const o=rcDuel(),me=turn,lv=o.s?lvState(o.s):null,W=setWords(o.s),tn=typed(st.names).slice(0,2),nm=names(tn,2),won=[0,0],missed=[],cap0=lv?o.g*4:WORDS.length,used=new Map();let bag=lv?shuf(lvPick(o.s,cap0)):pick(cap0),x=null,out=[0,0],open=false,n=0,tm=0,left=0,idle=0;
+function duel(){const o=rcDuel(),me=turn,lv=o.s?lvState(o.s):null,W=setWords(o.s),tn=typed(st.names).slice(0,2),nm=names(tn,2),won=[0,0],missed=[],cap0=lv?o.g*4:WORDS.length,used=new Map();const own=()=>{const r=new Map((Array.isArray(st.dlSeen)?st.dlSeen:[]).map((w,i)=>[w,i])),A=shuf(pick(cap0)),O=A.filter(y=>r.has(y.w)).sort((p,q)=>r.get(p.w)-r.get(q.w)),h=Math.ceil(O.length/2);return A.filter(y=>!r.has(y.w)).concat(shuf(O.slice(0,h)),shuf(O.slice(h)))};/* từ đang học: từ chưa hỏi ra trước, kể cả ở ván sau */let bag=lv?shuf(lvPick(o.s,cap0)):own(),x=null,out=[0,0],open=false,n=0,tm=0,left=0,idle=0;
  /* Hết túi từ thì lấy túi mới: từ chưa ra hoặc ra lâu nhất trong ván này đứng trước, để từ lặp lại càng muộn càng tốt */
  const refill=()=>{const a=(lv?lvPick(o.s,cap0):pick(cap0)).filter(y=>y!==x&&!bag.includes(y)).sort((p,q)=>(used.get(p.w)||0)-(used.get(q.w)||0)),h=Math.ceil(a.length/2);bag=bag.concat(shuf(a.slice(0,h)),shuf(a.slice(h)))};
  const half=i=>'<div class="half '+'ab'[i]+'" id="h'+i+'" style="--pc:'+RCOL[i]+'"><i class="tb" id="tb'+i+'"></i><p class="st" id="s'+i+'"></p><b class="tn" id="tn'+i+'"></b><h3 lang="en" id="w'+i+'"></h3><div class="op" id="o'+i+'">'+[0,1,2,3].map(j=>'<button data-j="'+j+'"></button>').join('')+'</div></div>',rs='<button class="p hide" id="rs">Chơi tiếp</button>',trk=track([1,0].map(i=>({n:nm[i],c:RCOL[i]})),34);
  $('stage').innerHTML='<div class="duel '+o.l+(o.t?' timed':'')+'">'+(o.l==='face'?half(1)+trk+rs+half(0):trk+rs+'<div class="pair">'+half(0)+half(1)+'</div>')+'<p class="hint" id="ts"></p></div>';
  const root=$('stage').firstChild,live=()=>me===turn&&root.isConnected,car=i=>1-i,bt=i=>[...$('o'+i).children],each=f=>[0,1].forEach(f),st1=(i,t,c)=>{$('s'+i).textContent=t;$('s'+i).style.color=c||''};
  const lock=(i,v)=>{$('h'+i).classList.toggle('lock',v);bt(i).forEach(b=>b.disabled=v)};
- let ops=[];const ask=()=>{if(!live())return;if(!bag.length)refill();x=bag.shift();n++;used.set(x.w,n);out=[0,0];$('info').textContent='Câu '+n+(lv?', bậc '+o.s:'');prog(Math.max(...won),o.g);if(lv)lvSeen(lv,[x.w]);
+ let ops=[];const ask=()=>{if(!live())return;if(!bag.length)refill();x=bag.shift();n++;used.set(x.w,n);out=[0,0];$('info').textContent='Câu '+n+(lv?', bậc '+o.s:'');prog(Math.max(...won),o.g);if(lv)lvSeen(lv,[x.w]);else{st.dlSeen=(Array.isArray(st.dlSeen)?st.dlSeen:[]).filter(w=>w!==x.w).concat(x.w);save()}
   ops=shuf(apart([x,...shuf(W.filter(y=>y.w!==x.w&&y.vi!==x.vi))],4));each(i=>{$('w'+i).textContent=x.w;st1(i,nm[i]+': '+won[i]+'/'+o.g);bt(i).forEach((b,j)=>{b.className='';b.textContent=ops[j].vi;b.style.fontSize=ops[j].vi.length>24?'13px':''});lock(i,false)});open=true;say(x.w,.85);clock()};
  /* Đồng hồ chạy từ đầu câu, chung cho cả hai người. Tắt màn hình hay sang ứng dụng khác thì đồng hồ đứng lại */
  const tick=()=>each(i=>{$('tn'+i).textContent=Math.ceil(left);$('tb'+i).style.transform='scaleX('+left/o.t+')';$('h'+i).classList.toggle('low',left<=5)});
@@ -19596,7 +19596,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-53af81fbc72b',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-427155d306b8',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
