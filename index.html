@@ -179,7 +179,7 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 14:48</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 15:09</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Học</h2>
 <div class="modes">
@@ -19084,7 +19084,7 @@ function duel(){const o=rcDuel(),me=turn,lv=o.s?lvState(o.s):null,W=setWords(o.s
  /* Đồng hồ chạy từ đầu câu, chung cho cả hai người. Tắt màn hình hay sang ứng dụng khác thì đồng hồ đứng lại */
  const tick=()=>each(i=>{$('tn'+i).textContent=Math.ceil(left);$('tb'+i).style.transform='scaleX('+left/o.t+')';$('h'+i).classList.toggle('low',left<=5)});
  const clock=()=>{clearInterval(tm);if(!o.t)return;left=o.t;tick();let last=Date.now();tm=setInterval(()=>{if(!live())return clearInterval(tm);const t=Date.now();if(!document.hidden)left=Math.max(0,left-Math.min(.5,(t-last)/1000));last=t;tick();if(!left&&open)close(-1,3200,1)},100)};
- const close=(w,ms,late)=>{open=false;clearInterval(tm);idle=late&&!out[0]&&!out[1]?idle+1:0;each(i=>{lock(i,true);bt(i).forEach((b,j)=>ops[j]===x&&b.classList.add('ok'))});if(w<0||out[0]||out[1]){if(bag.length<3)refill();bag.splice(3,0,x)}if(w<0){each(i=>st1(i,late?'Hết giờ, xem ô xanh':'Đáp án là ô màu xanh'));say(x.w,.75)}setTimeout(next,ms)};
+ const close=(w,ms,late)=>{open=false;clearInterval(tm);idle=late&&!out[0]&&!out[1]?idle+1:0;each(i=>{lock(i,true);bt(i).forEach((b,j)=>ops[j]===x&&b.classList.add('ok'))});if(w<0){each(i=>st1(i,late?'Hết giờ, xem ô xanh':'Đáp án là ô màu xanh'));say(x.w,.75)}setTimeout(next,ms)};
  const next=()=>{if(!live())return;const w=won.findIndex(v=>v>=o.g);if(w<0){if(idle<3)return ask();/* ba câu liền không ai bấm: dừng lại, khỏi đọc mãi */idle=0;each(i=>st1(i,'Tạm dừng'));$('rs').classList.remove('hide');$('rs').onclick=()=>{$('rs').classList.add('hide');ask()};return}const res=rcRes(o,lv,{players:2,goal:o.g,limit:o.t,won:won.slice()});
   rcEnd(nm[w]+(w||tn[0]?' thắng!':' thắng rồi!'),res,'<div class="rk">'+[w,1-w].map(i=>'<div style="--pc:'+RCOL[i]+'"><span><i class="dot"></i>'+esc(nm[i])+'</span><span></span><b>'+won[i]+' câu</b></div>').join('')+'</div><p class="hint">Tổng điểm của bạn'+(tn[0]?' ('+esc(nm[0])+')':'')+' được cộng '+score+'.</p>'+rcMiss(missed.filter((z,k)=>missed.findIndex(y=>y.t===z.t)===k)))};
  const tap=(i,j)=>{if(!open||out[i]||!live())return;const b=bt(i)[j];
@@ -19169,7 +19169,7 @@ RACE.netduel=(()=>{const {num,txt}=ROOM,T0=[[10,20,30,0],20],G0=[[5,10,15,20,30,
  const grab=()=>{const c={};$('stage').querySelectorAll('.opts [aria-pressed=true]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v;c[k]=k==='s'?v:+v});st.netduel=c;save();return opt()};
  /* Giữ màn hình sáng khi đang trong phòng, máy tắt màn hình là đứt mạng */
  const awake=async()=>{const a=A;if(!a||document.hidden||!navigator.wakeLock||a.wl&&!a.wl.released)return;try{const w=await navigator.wakeLock.request('screen');if(A===a)a.wl=w;else w.release()}catch(e){}};document.addEventListener('visibilitychange',awake);
- const begin=host=>{quit();voice();A={me:turn,host,name:nmMe(),o:null,p:null,room:null,t0:Date.now(),ph:'wait'};const a=A;a.iv=setInterval(()=>{if(A!==a)return clearInterval(a.iv);if(!live()){quit();return}beat()},300);awake();return a};
+ const begin=host=>{quit();voice();used=new Map();un=0;A={me:turn,host,name:nmMe(),o:null,p:null,room:null,t0:Date.now(),ph:'wait'};const a=A;a.iv=setInterval(()=>{if(A!==a)return clearInterval(a.iv);if(!live()){quit();return}beat()},300);awake();return a};
  async function create(){const o=grab(),a=begin(true);a.o=o;lobby();const r=await ROOM.open(a.name,{state:beat,may:()=>A!==a||a.p||a.ph==='gone'?'full':'',join:p=>{if(A!==a)return;a.p=p;a.ag=0;p.name=p.name||'Bạn kia';if(p.name.toLowerCase()===mine().toLowerCase())p.name+=' 2';r.send(p,{t:'room',s:o2(a.o),nm:p.name});lobby()},leave:p=>{if(A===a)gone()},up:beat,msg:(p,m)=>{if(A===a)hear1(m)}});if(A!==a)return r.close();a.room=r;lobby()}
  const o2=o=>({s:o.s,t:o.t,g:o.g});
  async function enter(c){const a=begin(false);a.code=c;keep({c,at:Date.now()});lobby();const r=await ROOM.join(c,a.name,{state:beat,no:w=>{if(A!==a)return;a.no=w;beat()},old:()=>{if(A===a){a.no='old';beat()}},join:p=>{if(A!==a)return;a.p=p;p.name=p.name||'Bạn kia';a.no='';lobby()},leave:()=>{if(A===a)gone()},up:beat,msg:(p,m)=>{if(A===a)hear1(m)}});if(A!==a)return r.close();a.room=r}
@@ -19192,19 +19192,20 @@ RACE.netduel=(()=>{const {num,txt}=ROOM,T0=[[10,20,30,0],20],G0=[[5,10,15,20,30,
   const done=a.ph==='end';a.ph='gone';if(a.room)a.room.close();if(done){el('nst',n+' đã rời phòng.','var(--bad)');if($('again')){$('again').textContent='Tạo phòng mới';$('again').disabled=false;$('again').onclick=()=>set()}if($('opt'))$('opt').classList.add('hide');return}
   $('stage').innerHTML='<p class="q">'+esc(n)+' đã rời phòng.</p>'+(a.won?'<p class="hint">Tỉ số lúc đó: '+esc(mine())+' '+a.won[a.host?0:1]+', '+esc(n)+' '+a.won[a.host?1:0]+'. Ván chưa xong nên không lưu.</p>':'')+'<div class="row"><button class="p" id="nr">Tạo hoặc vào phòng khác</button><button id="home2">Chọn chế độ khác</button></div>';$('nr').onclick=set;$('home2').onclick=home}
  /* ---------- Ván đua ---------- */
- let x=null,sh=0,my=null,op=null,tm=0,lt=0,bag=[],W=[],used=new Map(),nq=0,idle=0,missed=[],lv=null;
+ let x=null,sh=0,my=null,op=null,tm=0,lt=0,bag=[],W=[],used=new Map(),un=0,nq=0,idle=0,missed=[],lv=null;
  const stopClock=()=>{clearInterval(tm);clearTimeout(lt);tm=lt=0},K=w=>lv?ALL.has(w)&&ALL.get(w).l===A.o.s?w:'':WORDS.some(z=>z.w===w)?w:'',cap=()=>A.o.s?A.o.g*4:WORDS.length;
- const refill=()=>{const a=(lv?lvPick(A.o.s,cap()):pick(cap())).filter(y=>!(x&&y.w===x.w)&&!bag.some(b=>b.w===y.w)).sort((p,q)=>(used.get(p.w)||0)-(used.get(q.w)||0)),h=Math.ceil(a.length/2);bag=bag.concat(shuf(a.slice(0,h)),shuf(a.slice(h)))};
+ /* Mỗi từ chỉ ra một lần trong cả phòng, kể cả khi đấu lại, tới khi hết từ của bộ; lúc đó từ ra lâu nhất quay lại trước */
+ const refill=()=>{const all=(lv?lvPick(A.o.s,cap()):pick(cap())).filter(y=>!(x&&y.w===x.w)&&!bag.some(b=>b.w===y.w)),fresh=all.filter(y=>!used.has(y.w)),a=fresh.length?fresh:all.sort((p,q)=>used.get(p.w)-used.get(q.w)),h=Math.ceil(a.length/2);bag=bag.concat(shuf(a.slice(0,h)),shuf(a.slice(h)))};
  function board(){const a=A;a.ph='play';a.won=[0,0];score=0;right=0;total=0;wrong=[];missed=[];x=null;my=op=null;idle=0;lv=a.o.s?lvState(a.o.s):null;a.w2=0;
   $('stage').innerHTML='<div class="duel net'+(a.o.t?' timed':'')+'">'+track([{n:who(),c:RCOL[1]},{n:mine(),c:RCOL[0]}],38)+'<div class="half" id="h0" style="--pc:'+RCOL[0]+'"><i class="tb" id="tb0"></i><p class="st" id="s0" role="status"></p><b class="tn" id="tn0"></b><h3 lang="en" id="w0"></h3><div class="op" id="o0">'+[0,1,2,3].map(j=>'<button data-j="'+j+'"></button>').join('')+'</div></div><p class="fb" id="nst" role="status" style="margin:0;text-align:center"></p><button class="hide" id="nq">Bỏ ván này</button><button class="p hide" id="rs">Chơi tiếp</button><p class="hint" id="ts"></p></div>';
   bts().forEach((b,j)=>{b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button===0)tap(j)});b.onclick=e=>{if(!e.detail)tap(j)}});$('nq').onclick=()=>{quit();set()};$('rs').onclick=()=>{$('rs').classList.add('hide');if(a.host)resume();else a.room.send(a.p,{t:'go'})};
   lock(true);el('w0','3');el('s0',mine()+', sẵn sàng nhé');ride(0,0);ride(1,0);prog(0,1);$('info').textContent='Đua với '+who();say('Ready? Three, two, one, go!',1);rcTop();[2,1].forEach((v,k)=>setTimeout(()=>{if(A===a&&live()&&!x&&a.ph==='play')el('w0',v)},(k+1)*800));beat()}
  const bts=()=>[...$('o0').children],lock=v=>{$('h0').classList.toggle('lock',v);bts().forEach(b=>b.disabled=v)},S0=(t,c)=>el('s0',t,c||''),wi=()=>A.host?0:1,sc=()=>mine()+' '+A.won[wi()]+' · '+who()+' '+A.won[1-wi()];
  /* Chủ phòng */
- function newGame(){const a=A;if(!live()||!a.host||!a.p||a.ph==='play')return;a.ag=0;W=setWords(a.o.s);bag=[];used=new Map();nq=0;a.room.send(a.p,{t:'new',s:o2(a.o)});board();a.nx=setTimeout(next,2400)}
- function next(){const a=A;if(!live()||a.ph!=='play')return;if(!a.p.up||!a.room.net){a.nx=setTimeout(next,400);return}if(idle>=3){idle=0;a.room.send(a.p,{t:'rest'});rest();return}if(!bag.length)refill();const q=bag.shift();used.set(q.w,++nq);const o=shuf(apart([q,...shuf(W.filter(y=>y.w!==q.w&&y.vi!==q.vi))],4)),m={t:'q',k:nq,w:q.w,o:o.map(y=>y.vi),r:o.indexOf(q),at:Date.now()+Math.min(2500,Math.max(500,(a.p.lat||300)*2+300))};a.src=q;a.room.send(a.p,m);show(m,m.at)}
+ function newGame(){const a=A;if(!live()||!a.host||!a.p||a.ph==='play')return;a.ag=0;W=setWords(a.o.s);bag=[];nq=0;a.room.send(a.p,{t:'new',s:o2(a.o)});board();a.nx=setTimeout(next,2400)}
+ function next(){const a=A;if(!live()||a.ph!=='play')return;if(!a.p.up||!a.room.net){a.nx=setTimeout(next,400);return}if(idle>=3){idle=0;a.room.send(a.p,{t:'rest'});rest();return}if(!bag.length)refill();const q=bag.shift();used.set(q.w,++un);nq++;const o=shuf(apart([q,...shuf(W.filter(y=>y.w!==q.w&&y.vi!==q.vi))],4)),m={t:'q',k:nq,w:q.w,o:o.map(y=>y.vi),r:o.indexOf(q),at:Date.now()+Math.min(2500,Math.max(500,(a.p.lat||300)*2+300))};a.src=q;a.room.send(a.p,m);show(m,m.at)}
  const rest=()=>{S0('Tạm dừng, ba câu rồi chưa ai bấm');$('rs').classList.remove('hide')},resume=()=>{A.room.send(A.p,{t:'on'});next()};
- function judge(){const a=A;if(!a.host||!my||!op||!x||x.done)return;const R=[my,op].map(z=>z.j===x.r?z.ms:1/0);x.done=true;let w=R[0]===R[1]?R[0]===1/0?-1:Math.random()*2|0:R[0]<R[1]?0:1;if(w>=0)a.won[w]++;idle=my.j===-1&&op.j===-1?idle+1:0;if(w<0||my.j>=0&&my.j!==x.r||op.j>=0&&op.j!==x.r){if(bag.length<3)refill();bag.splice(3,0,a.src)}
+ function judge(){const a=A;if(!a.host||!my||!op||!x||x.done)return;const R=[my,op].map(z=>z.j===x.r?z.ms:1/0);x.done=true;let w=R[0]===R[1]?R[0]===1/0?-1:Math.random()*2|0:R[0]<R[1]?0:1;if(w>=0)a.won[w]++;idle=my.j===-1&&op.j===-1?idle+1:0;
   const end=a.won.some(v=>v>=a.o.g)?1:0,late=my.j===-1||op.j===-1?1:0;a.room.send(a.p,{t:'r',k:x.k,w,s:a.won.slice(),e:end,l:late});res(w,end,late);if(!end)a.nx=setTimeout(next,w<0?3200:my.j>=0&&my.j!==x.r||op.j>=0&&op.j!==x.r?2300:1700)}
  /* Cả hai máy */
  function show(m,at){const a=A,go=()=>{if(A!==a||!live()||a.ph!=='play')return;x={k:m.k,w:m.w,o:m.o,r:m.r};my=op=null;sh=Date.now();$('rs').classList.add('hide');$('info').textContent='Câu '+x.k+(lv?', bậc '+a.o.s:'');el('w0',x.w);S0(sc());bts().forEach((b,j)=>{b.className='';b.textContent=x.o[j];b.style.fontSize=x.o[j].length>24?'15px':''});lock(false);if(lv&&K(x.w))lvSeen(lv,[x.w]);say(x.w,.85);clock();if(a.early&&a.early.k===x.k)peer(a.early);a.early=null};
@@ -19595,7 +19596,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-63cd5b045152',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-53af81fbc72b',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
