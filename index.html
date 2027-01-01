@@ -211,7 +211,7 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 31/12/2026, 22:32</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 09:46</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Chơi qua mạng</h2>
 <div class="modes" id="gnet">
@@ -367,6 +367,12 @@ const WORDS=[
 {"w":"stay up","ipa":"/ˌsteɪ ˈʌp/","vi":"thức khuya","ex":"I often stay up late on Saturdays.","d":"2026-12-31"},
 {"w":"hope","ipa":"/həʊp/","vi":"hy vọng, mong","ex":"I hope the rain stops soon.","d":"2026-12-31"},
 {"w":"goal","ipa":"/ɡəʊl/","vi":"mục tiêu","ex":"My goal is to read one book a month.","d":"2026-12-31"}
+,
+{"w":"day off","ipa":"/ˌdeɪ ˈɒf/","vi":"ngày nghỉ (không đi làm)","ex":"I stayed at home on my day off.","d":"2027-01-01"},
+{"w":"housework","ipa":"/ˈhaʊswɜːk/","vi":"việc nhà","ex":"I do the housework every Sunday.","d":"2027-01-01"},
+{"w":"borrow","ipa":"/ˈbɒrəʊ/","vi":"mượn","ex":"Can I borrow your ladder, please?","d":"2027-01-01"},
+{"w":"neighbor","ipa":"/ˈneɪbə/","vi":"hàng xóm","ex":"My neighbor is a friendly old man.","d":"2027-01-01"},
+{"w":"take a nap","ipa":"/ˌteɪk ə ˈnæp/","vi":"chợp mắt, ngủ một giấc ngắn","ex":"I take a nap when I am tired.","d":"2027-01-01"}
 ];
 /*WORDS-END*/
 /*DIALOGS-START*/
@@ -424,6 +430,11 @@ const DIALOGS=[
 {"id":"tired-morning","d":"2026-12-31","lines":[["Dean","You look tired this morning."],["Tara","I stayed up until two last night."],["Dean","Were you working on your report?"],["Tara","No, I watched a movie with my sister. After that, I couldn't sleep."]],"qs":[{"q":"Why did Tara stay up?","o":["She watched a movie","She worked on a report","She talked to Dean"],"w":"stay up"},{"q":"Who was with Tara last night?","o":["Her sister","Dean","Her manager"],"w":"stay up"}]},
 {"id":"running-goal","d":"2026-12-31","lines":[["Coach","What is your goal this year, Kim?"],["Kim","I want to run ten kilometers."],["Coach","How often do you run now?"],["Kim","Twice a week, before I go to work."],["Coach","Good. Let's run together on Sunday at six."]],"qs":[{"q":"What is Kim's goal?","o":["To run ten kilometers","To run every day","To find a new job"],"w":"goal"},{"q":"When are they running together?","o":["On Sunday at six","On Sunday at ten","On Monday at six"],"w":"early"}]},
 {"id":"driving-test","d":"2026-12-31","lines":[["Nora","My driving test is tomorrow morning at nine."],["Felix","Are you worried?"],["Nora","A little. I was very nervous last time."],["Felix","I hope you pass. Call me after the test!"],["Nora","I will. Then we can celebrate at the new café."]],"qs":[{"q":"When is Nora's test?","o":["Tomorrow at nine","Today at nine","Tomorrow afternoon"],"w":"worried"},{"q":"Where does Nora want to celebrate?","o":["At the new café","At Felix's house","At the driving school"],"w":"celebrate"}]}
+,
+{"id":"borrow-ladder","d":"2027-01-01","lines":[["Iris","Hi! Can I borrow your ladder?"],["Glen","Sure. It's in the garden, behind the car."],["Iris","Thanks. I couldn't reach the kitchen light."],["Glen","Please bring it back on Sunday."],["Iris","No problem. You're a great neighbor!"]],"qs":[{"q":"Where is the ladder?","o":["Behind the car","In the kitchen","Under the light"],"w":"borrow"},{"q":"When will Iris bring it back?","o":["On Sunday","Tonight","On Saturday"],"w":"neighbor"}]},
+{"id":"noisy-drums","d":"2027-01-01","lines":[["Beth","Did you work yesterday?"],["Carl","No, it was my day off."],["Beth","Nice! What did you do?"],["Carl","I did the housework. After that, I was tired."],["Carl","I couldn't take a nap. My son was playing the drums!"]],"qs":[{"q":"Why couldn't Carl take a nap?","o":["His son was playing the drums","He had to go to work","Beth called him"],"w":"take a nap"},{"q":"When was Carl's day off?","o":["Yesterday","Today","Last week"],"w":"day off"}]},
+{"id":"water-the-plants","d":"2027-01-01","lines":[["Hugo","I called my neighbor this morning."],["Faye","Why? Is there a problem?"],["Hugo","No. She always waters my plants when I travel."],["Faye","That's kind. When are you leaving?"],["Hugo","Tomorrow at seven. I'm going by train."]],"qs":[{"q":"What does the neighbor do for Hugo?","o":["She waters his plants","She drives him to the train","She calls him every morning"],"w":"neighbor"},{"q":"When is Hugo leaving?","o":["Tomorrow at seven","This morning","Tonight at seven"],"w":"trip"}]},
+{"id":"sick-dog","d":"2027-01-01","lines":[["Wade","You look tired, Joan. What happened?"],["Joan","My dog was sick last night. I was very worried."],["Wade","Oh no! Where is he now?"],["Joan","At the animal hospital. My brother drove us there."],["Wade","I hope he comes home soon."]],"qs":[{"q":"Where is the dog now?","o":["At the animal hospital","At Joan's home","At her brother's house"],"w":"worried"},{"q":"Who drove Joan to the hospital?","o":["Her brother","Wade","A taxi driver"],"w":"hope"}]}
 ];
 /*DIALOGS-END*/
 /*CALLS-START*/
@@ -1107,7 +1118,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
    st.sx: các câu đã gặp trên máy này, mỗi câu 6 ký tự, mới nhất đứng cuối, dùng chung cho mọi trò. Trò nào cũng lấy câu chưa gặp trước, hết mới đến câu gặp lâu nhất.
    Câu tính là đã gặp khi được đọc lên (say) hoặc hiện ra (met) */
 let MYS={},mySt=0,known=null,sx=null,sxN=0;const MYW=new Set(WORDS),SXMAX=4000;
-async function loadMy(){if(mySt===1||mySt===3)return;mySt=3;try{const r=await Promise.race([fetch('sentences-my.json?v=3cd09d675e'),tmo(30000)]);if(!r||!r.ok)throw 0;const a=await Promise.race([r.json(),tmo(30000)]);if(!Object.keys(obj(a)).length)throw 0;MYS=a;known=null;mySt=1}catch(e){mySt=2}}
+async function loadMy(){if(mySt===1||mySt===3)return;mySt=3;try{const r=await Promise.race([fetch('sentences-my.json?v=5a660b85c1'),tmo(30000)]);if(!r||!r.ok)throw 0;const a=await Promise.race([r.json(),tmo(30000)]);if(!Object.keys(obj(a)).length)throw 0;MYS=a;known=null;mySt=1}catch(e){mySt=2}}
 addEventListener('online',()=>{if(mySt===2)loadMy()});
 const exAll=x=>MYW.has(x)?[...new Set([x.ex,...(Array.isArray(MYS[x.w])?MYS[x.w]:[])])].filter(s=>typeof s==='string'&&s.trim()):x.ex?[x.ex]:[];
 /* Mọi câu của từ đang học và của hội thoại */
@@ -3100,7 +3111,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-c5ab2cd023de',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-4096cda8e5ce',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
