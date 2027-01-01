@@ -157,6 +157,21 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 .cwk .kr{display:flex;gap:4px;justify-content:center;margin-top:5px}.cwk .kr button{flex:0 1 52px;padding:0;min-height:45px;border:0;border-radius:7px;background:light-dark(#dfe9e4,#24382e);font-size:19px}.cwk .kr button:active{background:var(--g);color:#fff}.cwk .kr button.w{flex-basis:78px}
 .cwk .hr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:center}.cwk .hr button{padding:0 12px;min-height:44px;font-size:14px;border-color:var(--line)}.cwk .hr p{margin:0;font-size:13px;line-height:1.25;font-weight:600;max-height:34px;overflow:hidden}
 .cwl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px;margin-top:6px}.cwl h3{font:700 17px "Space Grotesk",sans-serif;margin:14px 0 6px}.cwl button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 10px;margin:0 0 5px;border-color:var(--line);font-weight:400;font-size:15px;line-height:1.3}.cwl button.in{border-color:var(--g);background:var(--mist)}.cwl button.done{color:var(--mute)}.cwl button b{color:light-dark(#007a48,#3ddc97)}
+/* ---------- Thiên thạch rơi ---------- */
+#play:has(.mt) .bar{display:none}#play:has(.mt) .top{margin-bottom:8px}
+.mt{position:relative;height:var(--h,320px);border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:radial-gradient(circle at 12% 18%,#fff 1px,transparent 1.6px) 0 0/90px 110px,radial-gradient(circle at 62% 44%,#ffe9a8 1px,transparent 1.6px) 0 0/130px 90px,linear-gradient(#101233,#2b2158 60%,#6b2f5e)}
+.mt .lives{position:absolute;left:10px;top:6px;z-index:3;color:#ff7d8e;font-size:18px;line-height:1;text-shadow:0 1px 3px #000}.mt .sc{position:absolute;right:10px;top:6px;z-index:3;font:700 18px/1 "Space Grotesk",sans-serif;text-shadow:0 1px 3px #000}
+.mt .city{position:absolute;left:0;right:0;bottom:34px;height:44px;width:100%}.mt .gd{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:4;margin:0;padding:0 10px;display:flex;align-items:center;justify-content:center;background:#170d2c;font-weight:600;font-size:15px;line-height:1.1;text-align:center;overflow:hidden}
+.mt .gd.ok{background:#00794a}.mt .gd.no{background:#b3263b}
+.mt .gun{position:absolute;left:50%;bottom:32px;width:40px;height:34px;margin-left:-20px;z-index:2;overflow:visible}.mt .gun g{transform-origin:20px 26px;transition:transform .1s}
+.mtr{position:absolute;left:0;top:0;max-width:min(46%,200px);z-index:1;will-change:transform;pointer-events:auto;cursor:pointer}
+.mtr::before{content:"";position:absolute;left:18%;right:18%;bottom:55%;height:min(64px,150%);z-index:-1;border-radius:50% 50% 0 0/90% 90% 0 0;background:linear-gradient(transparent,#ff8a2b99 55%,#ffd23f)}
+.mtr div{padding:10px 15px 11px;min-width:64px;min-height:48px;display:grid;place-content:center;text-align:center;font-weight:700;font-size:16px;line-height:1.18;overflow-wrap:break-word;border-radius:46% 54% 48% 52%/58% 46% 54% 42%;background:radial-gradient(circle at 14% 62%,#4a2f22 7px,transparent 8px),radial-gradient(circle at 88% 34%,#4a2f22 5px,transparent 6px),linear-gradient(150deg,#94644a,#5d3b2b 70%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.28),0 0 0 2px #ffb04a}
+.mtr:nth-child(even) div{border-radius:54% 46% 52% 48%/46% 58% 42% 54%}.mtr small{display:block;font:600 14px/1.3 Inter,sans-serif;color:#ffe48a;letter-spacing:1.5px}
+.mtr.low div{box-shadow:inset 0 -5px 0 rgba(0,0,0,.28),0 0 0 3px #ff5a4a}.mtr.pop{pointer-events:none;transition:opacity .28s}.mtr.pop div{transform:scale(1.35);transition:transform .28s;background:#ffd23f;color:#14181b}.mtr.pop::before{opacity:0}.mtr.pop{opacity:0}.mtr.land div{background:#b3263b;color:#fff}
+.mt .beam{position:absolute;height:4px;margin-top:-2px;border-radius:4px;background:#7dffce;box-shadow:0 0 10px #7dffce;transform-origin:0 50%;z-index:1;pointer-events:none}
+.mt .mtm{position:absolute;left:10px;right:10px;bottom:44px;z-index:5;padding:10px 14px;border-radius:14px;background:var(--bg);color:var(--ink);text-align:center;font-weight:600;line-height:1.3;box-shadow:0 6px 22px rgba(0,0,0,.45)}.mt .mtm b{font:700 21px/1.2 "Space Grotesk",sans-serif;display:block;overflow-wrap:anywhere}.mt .mtm p{margin:0 0 10px}
+.mtc{display:grid;grid-template-columns:auto minmax(0,1fr) 48px;gap:8px;margin-top:8px}.mtc input{margin:0;min-height:50px;padding:0 12px}.mtc button{padding:0 12px;min-height:50px}.mtc button.p2{padding:0;border-color:var(--line)}.mtc input.bad{border-color:var(--bad)}
 /* ---------- Đoán từ, Nối từ ---------- */
 .pps{margin:10px 0 18px;padding:26px 18px;border-radius:18px;background:var(--mist);border:3px solid var(--pc);text-align:center}.pps .q{margin:0 0 10px;overflow-wrap:anywhere}.pps p{margin:0 0 8px}.pps p:last-child{margin:0}
 .gtm{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;margin:0 0 10px}.gtm .tbar{margin:0}.gtm b{font:700 24px/1 "Space Grotesk",sans-serif;text-align:right;font-variant-numeric:tabular-nums}.gtm.low b{color:var(--bad)}.gtm.low .tbar i{background:var(--bad)}
@@ -211,7 +226,7 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 09:46</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 20:06</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <h2 class="grp">Chơi qua mạng</h2>
 <div class="modes" id="gnet">
@@ -266,12 +281,13 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <button class="mode" data-m="match"><b>Ghép cặp</b><span>Nối 6 từ với nghĩa, tính giờ</span></button>
 <button class="mode" data-m="cards"><b>Lật thẻ</b><span>Tìm cặp từ và nghĩa, chọn từ đang học hoặc bậc A1 đến C2, 1 đến 6 người chơi</span></button>
 <button class="mode" data-m="shoot"><b>Bắn bóng</b><span>Bắn quả có từ đúng nghĩa, tự chọn bộ từ, tốc độ và số bóng</span></button>
+<button class="mode" data-m="meteor"><b>Thiên thạch rơi</b><span>Gõ đúng nghĩa để bắn vỡ trước khi chạm đất, thiên thạch ghi tiếng Việt hoặc tiếng Anh</span></button>
 <button class="mode" data-m="fill"><b>Điền vào câu</b><span>Chọn từ đúng cho câu, từ đang học hoặc câu theo bậc A1 đến C2</span></button>
 <button class="mode" data-m="cross"><b>Ô chữ</b><span>Điền từ theo nghĩa tiếng Việt, chọn từ đang học hoặc bậc A1 đến C2</span></button>
 </div>
 <p class="hint">Mỗi ván khoảng 5 phút. Từ bạn hay sai sẽ quay lại nhiều hơn. Đây là bản chơi không cần mạng, kết quả giữ trên máy này.</p>
 <div class="list"><h2>Kho từ của bạn</h2><div class="wl" id="wl"></div></div>
-<p class="hint cr">Nguồn từ theo bậc (Học từ mới, các trò nghe, Lật thẻ, Bắn bóng, Đua xe, Điền vào câu, Ô chữ, Nối từ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm hơn 33.000 từ và cụm từ do Claude chọn và xếp bậc; nghĩa tiếng Việt, câu ví dụ và hội thoại theo bậc do Claude viết. Danh sách kiểm tra từ của Nối từ (chỉ có mặt chữ) lấy từ <a href="http://wordlist.sourceforge.net/" target="_blank" rel="noopener">SCOWL</a> của Kevin Atkinson, bản quyền và giấy phép ghi trong tệp danh sách.</p>
+<p class="hint cr">Nguồn từ theo bậc (Học từ mới, các trò nghe, Lật thẻ, Bắn bóng, Thiên thạch rơi, Đua xe, Điền vào câu, Ô chữ, Nối từ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm hơn 33.000 từ và cụm từ do Claude chọn và xếp bậc; nghĩa tiếng Việt, câu ví dụ và hội thoại theo bậc do Claude viết. Danh sách kiểm tra từ của Nối từ (chỉ có mặt chữ) lấy từ <a href="http://wordlist.sourceforge.net/" target="_blank" rel="noopener">SCOWL</a> của Kevin Atkinson, bản quyền và giấy phép ghi trong tệp danh sách.</p>
 </section>
 <section id="play" class="hide">
 <div class="top"><span class="nav"><button id="back">← Về</button><button id="hm">Home</button></span><span class="hint" id="info"></span></div>
@@ -2473,6 +2489,92 @@ function lsSet(m){const[t,k,h]=LSN[m],dl=k==='dl';rcSet(m,t,lsOpt(m),[],Object.a
 function lsPlay(m){const s=lsOpt(m).s;if(!lsReady(m,s))return lsSet(m);queue=s?lsQ[m](s):baseQ(m);idx=0;if(queue.length)next();else{$('info').textContent='';$('stage').innerHTML='<p class="hint">Chưa có câu nào cho trò này.</p>'}}
 for(const m in LSN)RACE[m]={set:()=>lsSet(m),play:()=>lsPlay(m),opt:LSN[m][1]==='dl'?'Đổi bộ hội thoại':'Đổi bộ từ'};
 /*LISTEN-END*/
+/*METEOR-START*/
+/* ---------- Thiên thạch rơi (meteor) ----------
+   Mỗi thiên thạch mang một từ rơi xuống, gõ nghĩa của từ đó ở tiếng kia để bắn vỡ. st.meteor: s bộ từ, d tiếng ghi trên thiên thạch ('vi' thì gõ tiếng Anh, 'en' thì gõ tiếng Việt), v tốc độ, c số rơi cùng lúc, n số thiên thạch.
+   Mọi thiên thạch trong ván rơi cùng tốc độ, từ dài thì quả sau ra chậm hơn để kịp gõ; chọn trên 3 quả cùng lúc thì ra dày hơn. Ván theo bậc lưu set, setWrong, còn wrong rỗng, như Bắn bóng; thêm dir, pace, most, targets, hints.
+   Cách so đáp án (mtRank, số nhỏ là khớp hơn): 0 đúng nguyên văn một nghĩa; 1 thiếu hoặc thừa chữ mở đầu (to, a, the, cái, con, sự...); 2 gõ tiếng Việt không dấu; 3 từ tiếng Anh khác trong kho có chung nghĩa.
+   Khớp 0 thì bắn ngay, trừ khi còn đáp án dài hơn bắt đầu giống vậy. Các kiểu khác đợi dừng tay MTWAIT mili giây hoặc bấm Enter. Gõ sai không mất mạng, chỉ quả chạm đất mới mất */
+const MTPACE=[18,12,8],MTGAP=[[3.5,.26],[2,.2],[1.2,.14]],MTWAIT=800,MTTONE=/[\u0300\u0301\u0303\u0309\u0323]/g;
+/* Tiếng Việt: dấu thanh đặt ở chữ nào cũng như nhau (hoà, hòa), kỹ và kĩ như nhau. mtBare bỏ hết dấu */
+const mtVi=s=>String(s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').map(y=>{const d=y.normalize('NFD'),t=(d.match(MTTONE)||[]).join('');return d.replace(MTTONE,'').normalize('NFC').replace(/^(h|k|l|m|s|t|qu)y$/,'$1i')+t}).join(' '),
+ mtBare=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'),
+ /* Tiếng Anh: bỏ hoa thường, dấu nháy, dấu chấm; gạch nối như dấu cách; cách viết Anh và Mỹ như nhau (neighbour, neighbor; realise, realize; centre, center) */
+ mtEn=s=>mtBare(String(s).toLowerCase()).replace(/['‘’.]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/([a-z]{3})our(?=s?\b|ed|ing|ite|ful|hood|able)/g,'$1or').replace(/([a-z]{3})is(e[sdr]?|ing|ation)\b/g,'$1iz$2').replace(/([a-z]{3})tre\b/g,'$1ter'),
+ mtLead=(s,vi)=>s.replace(vi?/^(?:một cách|sự|cuộc|cái|con|chiếc|quả|trái) (?=\S)/:/^(?:to|a|an|the) (?=\S)/,''),MTL={vi:s=>mtLead(s.normalize('NFC'),1),en:s=>mtLead(s)};
+/* Khóa của chữ mở đầu cũng qua mtVi nên so trên chữ gốc trước khi đổi */
+const mtParts=vi=>{const o=[],add=t=>{t=t.trim();if(/[\p{L}\p{N}]/u.test(t)&&!o.includes(t))o.push(t)};for(const t of[vi.replace(/\([^)]*\)/g,' '),vi.replace(/[()]/g,' ')])t.split(',').forEach(add);add(vi.replace(/\([^)]*\)/g,' ').replace(/,/g,' '));return o.map(t=>t.toLowerCase().replace(/\s+/g,' '))};
+/* Mọi từ tiếng Anh đang có trên máy, theo cách viết: để nhận từ khác có chung nghĩa, và nghĩa của cùng từ đó ở bộ từ khác */
+let mtAt=null,mtIdx=null;function mtDic(){if(mtAt!==ALL||!mtIdx){mtAt=ALL;mtIdx=new Map();for(const x of[...WORDS,...ALL.values()]){const k=mtEn(x.w),a=mtIdx.get(k);a?a.push(x):mtIdx.set(k,[x])}}return mtIdx}
+/* Các đáp án nhận cho từ x: full đúng nguyên văn, lead đã bỏ chữ mở đầu, mean để so từ cùng nghĩa */
+function mtAcc(x,k){const same=mtDic().get(mtEn(x.w))||[],P=[...new Set([x,...same].flatMap(y=>mtParts(y.vi)))];
+ if(k==='vi')return{full:[mtEn(x.w)],lead:[mtLead(mtEn(x.w)),.../-/.test(x.w)?[mtEn(x.w.replace(/-/g,''))]:[]],mean:P.map(mtVi)};
+ return{full:P.map(mtVi),lead:P.map(t=>mtVi(MTL.vi(t))).concat(P.filter(t=>/-/.test(t)).map(t=>mtVi(t.replace(/-/g,'')))),mean:[]}}
+function mtRank(a,t,k){if(k==='vi'){const e=mtEn(t),l=mtLead(e);if(!e)return-1;if(a.full.includes(e))return 0;if([e,l].some(z=>a.full.includes(z)||a.lead.includes(z)))return 1;
+  return[e,l].some(z=>(mtDic().get(z)||[]).some(y=>mtParts(y.vi).some(p=>a.mean.includes(mtVi(p)))))?3:-1}
+ const v=mtVi(t),l=mtVi(MTL.vi(String(t).trim().toLowerCase().replace(/\s+/g,' ')));if(!v)return-1;if(a.full.includes(v))return 0;const all=a.full.concat(a.lead);if(all.includes(v)||all.includes(l))return 1;
+ return mtBare(v)===v&&all.some(z=>mtBare(z)===v||mtBare(z)===l)?2:-1}
+/* Còn đáp án nào dài hơn mà mở đầu đúng như đang gõ không */
+const mtMore=(L,t,k)=>{const b=k==='vi'?mtEn(t):mtBare(mtVi(t)),w=k==='vi'?mtEn(t):mtVi(t);return L.some(a=>a.full.some(z=>z!==w&&mtBare(z).startsWith(b)))};
+/* Từ gõ được: không có dấu ba chấm, không quá dài */
+const mtOk=x=>!/\.\./.test(x.w+x.vi)&&rcWord(x)&&x.w.length<27&&mtParts(x.vi).some(p=>p.length<23),mtLen=(x,k)=>k==='vi'?x.w.length:Math.min(...mtParts(x.vi).map(p=>p.length));
+const mtOpt=()=>rcOpt('meteor',{d:[['vi','en'],'vi'],v:[[0,1,2],0],c:[[1,2,3,4,5,6],3],n:[[10,20,30],10]}),mtPool=(s,n)=>s?shuf(lvEven(lvPick(s,n*2+6).filter(mtOk)).slice(0,n)):apart(pick(WORDS.length).filter(mtOk),n);
+function mtSet(){rcSet('meteor','Thiên thạch rơi',mtOpt(),[['d','Thiên thạch ghi',[['Tiếng Việt','vi'],['Tiếng Anh','en']]],['v','Tốc độ rơi',[['Chậm',0],['Vừa',1],['Nhanh',2]]],['c','Rơi cùng lúc nhiều nhất',[1,2,3,4,5,6].map(n=>[n+' quả',n])],['n','Số thiên thạch',[10,20,30].map(n=>[n,n])]],
+ {hint:c=>(c.d==='vi'?'Đọc nghĩa tiếng Việt, gõ từ tiếng Anh. Từ khác trong kho có chung nghĩa cũng được tính.':'Đọc từ tiếng Anh, gõ một nghĩa tiếng Việt. Gõ không dấu cũng được, đã gõ dấu thì phải đúng dấu.')+' Gõ đúng là bắn, không cần bấm gì. Quả chạm đất thì mất 1 mạng, mỗi ván có 3 mạng.'})}
+function meteor(){const o=mtOpt(),me=turn,lv=o.s?lvState(o.s):null,vi=o.d==='vi',Q=mtPool(o.s,o.n),N=Q.length,missed=[],GR=34;
+ if(!N){$('stage').innerHTML='<p class="hint">Chưa có từ nào cho trò này.</p>';return}
+ let out=0,M=[],lives=3,hints=0,last=0,hold=0,wait=.5,stop=false,over=false,tm=0,eat=false;
+ $('stage').innerHTML='<div class="mt" id="ar"><span class="lives" id="lv"></span><span class="sc" id="mp">0</span><svg class="city" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#170d2c" d="M0 44V22h22v-9h18v31h10V8h24v18h16v-9h20v27h14V14h12V4h8v10h12v30h40V20h20v-9h22v22h14V16h24v28h10V9h18v14h16v-8h22v29h12V19h26V7h20v37z"/></svg><div id="mts"></div><svg class="gun" viewBox="0 0 40 34" aria-hidden="true"><g id="gn"><rect x="16" y="0" width="8" height="22" rx="3" fill="#7dffce"/></g><path d="M4 34a16 15 0 0 1 32 0z" fill="#dfe6ee"/><circle cx="20" cy="27" r="4" fill="#2b2158"/></svg><p class="gd" id="gd" aria-live="polite"></p><div id="pop"></div></div><div class="mtc"><button id="ht">Gợi ý</button><input id="in" lang="'+(vi?'en':'vi')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="'+(vi?'Gõ tiếng Anh':'Gõ tiếng Việt')+'" aria-label="'+(vi?'Gõ từ tiếng Anh':'Gõ nghĩa tiếng Việt')+'"><button class="p2" id="pz" aria-label="Tạm dừng">❚❚</button></div>';
+ const ar=$('ar'),box=$('in'),live=()=>me===turn&&ar.isConnected,W=()=>ar.clientWidth||340,G=()=>(ar.clientHeight||320)-GR,tell=(t,c)=>{$('gd').textContent=t;$('gd').className='gd'+(c?' '+c:'')},show=x=>vi?x.vi:x.w,line=x=>x.w+': '+x.vi;
+ const info=()=>{$('info').textContent='Thiên thạch '+Math.min(N,total+(M.length?1:0)||1)+'/'+N+(lv?', '+setName(o.s):'');$('lv').textContent='♥'.repeat(lives);$('lv').setAttribute('aria-label','Còn '+lives+' mạng');$('mp').textContent=score};
+ /* Khung chơi vừa phần màn hình còn lại phía trên bàn phím. Trang trong khung của claude.ai không biết chiều cao bàn phím trên iPhone nên phải ước lượng */
+ const tall=innerHeight;let fitH=0;
+ const fit=()=>{if(!live())return;const vv=window.visualViewport,seen=vv?vv.height*(vv.scale||1):innerHeight,touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;let h=seen;if(touch&&document.activeElement===box&&tall-seen<120)h=Math.min(seen,tall-Math.max(0,(screen.height||tall)*.42-Math.max(0,(screen.height||tall)-tall-120)));
+  const top=ar.getBoundingClientRect().top-$('play').getBoundingClientRect().top,w=Math.round(Math.max(190,Math.min(480,h-top-50-8-12)));if(w!==fitH){fitH=w;ar.style.setProperty('--h',w+'px');M.forEach(put)}};
+ const put=m=>{m.el.style.transform='translate('+m.X*Math.max(0,W()-m.w)+'px,'+((G()+m.h)*m.p-m.h)+'px)'};
+ const acts=()=>M.map(m=>m.acc);
+ const spawn=()=>{const x=Q[out],el=document.createElement('div');el.className='mtr';el.innerHTML='<div'+(vi?'':' lang="en"')+'><span>'+esc(show(x))+'</span></div>';$('mts').append(el);const m={x,el,p:0,X:0,w:el.offsetWidth||120,h:el.offsetHeight||50,acc:mtAcc(x,o.d),open:0};
+  /* chỗ trống ngang: không đè lên quả vừa ra; hết chỗ thì đợi thêm chút */
+  const near=M.filter(z=>(G()+z.h)*z.p-z.h<14).map(z=>[z.X*Math.max(0,W()-z.w)-8,z.X*Math.max(0,W()-z.w)+z.w+8]),free=W()-m.w;let ok=false;for(let i=0;i<24&&!ok;i++){m.X=Math.random();const a=m.X*free;ok=near.every(([l,r])=>a+m.w<l||a>r)}
+  if(!ok){el.remove();return false}out++;M.push(m);if(lv)lvSeen(lv,[x.w]);put(m);info();const[g0,g1]=MTGAP[o.v];wait=(g0+g1*mtLen(x,o.d))*Math.min(1,3/o.c);if(/^\S/.test(box.value))later();
+  el.addEventListener('pointerdown',e=>e.preventDefault());el.onclick=()=>hint(m);return true};
+ const drop=(m,c)=>{M=M.filter(z=>z!==m);if(!M.length)wait=Math.min(wait,.5);m.el.classList.add(...c);setTimeout(()=>m.el.remove(),c[0]==='land'?1500:300)};
+ const beam=m=>{const a=W()/2,b=G()-16,x=m.X*Math.max(0,W()-m.w)+m.w/2,y=(G()+m.h)*m.p-m.h/2,d=Math.hypot(x-a,y-b),r=Math.atan2(y-b,x-a),e=document.createElement('div');e.className='beam';e.style.cssText='left:'+a+'px;top:'+b+'px;width:'+d+'px;transform:rotate('+r+'rad)';ar.append(e);$('gn').style.transform='rotate('+(r+Math.PI/2)+'rad)';setTimeout(()=>e.remove(),170)};
+ /* Quả khớp nhất với chữ đang gõ, cùng mức thì quả thấp nhất */
+ const find=t=>{let b=null,br=9;for(const m of M){const r=mtRank(m.acc,t,o.d);if(r>=0&&(r<br||r===br&&m.p>b.p)){b=m;br=r}}return b?{m:b,r:br}:null};
+ const fire=({m,r},t)=>{clearTimeout(tm);box.value='';box.classList.remove('bad');eat=true;setTimeout(()=>eat=false,1200);beam(m);const w=m.x.w;if(m.open){total++;right++;score+=5;good('',5)}else rcOk(lv,w);
+  tell('✓ '+line(m.x)+(r===3?' ('+t.trim().slice(0,24)+' cũng đúng)':''),'ok');say(w);drop(m,['pop']);info();prog(total,N);done()};
+ const later=r=>{clearTimeout(tm);tm=setTimeout(()=>{if(!live()||over||stop)return;const f=find(box.value);if(f)fire(f,box.value)},r===2?MTWAIT*1.5:MTWAIT)};/* gõ không dấu thì đợi lâu hơn, vì có thể người chơi sắp bỏ dấu */
+ const look=()=>{box.classList.remove('bad');clearTimeout(tm);if(over||stop)return;const t=box.value;
+  /* phần gõ thừa ngay sau khi bắn (như " chờ" của "mong chờ") thì bỏ khi dừng tay */
+  if(/^\s/.test(t)&&eat){tm=setTimeout(()=>{if(live()&&/^\s/.test(box.value))box.value=''},600);eat=true;return}
+  const f=find(t);if(!f)return;f.r===0&&!mtMore(acts(),t,o.d)?fire(f,t):later(f.r)};
+ const enter=()=>{if(over||stop)return;const t=box.value;if(!/[\p{L}\p{N}]/u.test(t)){box.value='';return}const f=find(t);if(f)return fire(f,t);
+  /* gần đúng thì để nguyên chữ cho sửa, còn lại xóa ô */
+  const n=vi?mtEn(t):mtVi(t),b=mtBare(n);let msg='';for(const a of acts())for(const z of a.full){if(!vi&&mtBare(z)===b)msg='Gần đúng, bạn xem lại dấu.';else if(!msg&&z.length>3&&edits(vi?z:mtBare(z),b)===1)msg='Gần đúng, sai một chữ thôi.';else if(!msg&&!vi&&(' '+z+' ').includes(' '+n+' ')&&n.split(' ').length*2>=z.split(' ').length)msg='Gần đúng, còn thiếu chữ.'}
+  const near=!msg&&vi&&(mtDic().get(n)||[]).some(y=>mtParts(y.vi).map(mtVi).some(q=>acts().some(a=>a.mean.some(z=>(' '+z+' ').includes(' '+q+' ')||(' '+q+' ').includes(' '+z+' ')))));
+  box.classList.add('bad');if(!msg)box.value='';tell(near?'“'+t.trim().slice(0,16)+'” nghĩa gần giống, nhưng quả này là từ khác.':msg||'“'+t.trim().slice(0,22)+'” chưa khớp quả nào.')};
+ const hint=m=>{if(over||stop)return;m=m||M.reduce((a,z)=>!a||z.p>a.p?z:a,null);if(m){const w=Array.from(vi?m.x.w:mtParts(m.x.vi).reduce((a,z)=>z.length<a.length?z:a)),n=w.length;if(!m.open){hints++;m.sm=document.createElement('small');m.el.firstChild.append(m.sm)}m.open=Math.min(Math.max(1,n-1),m.open+1);m.sm.textContent=w.map((c,i)=>c===' '?'\u00a0':i<m.open||!/[\p{L}\p{N}]/u.test(c)?c:'_').join('');m.sm.lang=vi?'en':'vi';m.w=m.el.offsetWidth||m.w;m.h=m.el.offsetHeight||m.h;put(m)}box.focus({preventScroll:true})};
+ const land=m=>{const x=m.x;lives--;rcBad(lv,x.w);if(!missed.some(z=>z.t===x.w))missed.push({t:x.w,vi:x.vi});
+  /* từ để rơi quay lại một lần sau vài quả, số thiên thạch giữ nguyên */
+  if(lives>0&&!x.re&&N-out>2){Q.splice(out+2,0,Object.assign({},x,{re:1}));Q.pop()}
+  drop(m,['land']);info();prog(total,N);tell('Rơi mất một quả','no');$('pop').innerHTML='<div class="mtm"><b lang="en">'+esc(x.w)+'</b>'+esc(x.vi)+'</div>';say(x.w,.8);hold=2.2;done()};
+ const done=()=>{if(over||lives>0&&(out<N||M.length))return;over=true;clearTimeout(tm);box.disabled=true;box.blur();const win=lives>0,res=rcRes(o,lv,{dir:o.d,pace:o.v,most:o.c,targets:N,hints});
+  setTimeout(()=>live()?rcEnd(!win?'Hết mạng rồi.':missed.length?'Qua trận mưa thiên thạch!':'Bắn vỡ hết, giỏi lắm!',res,'<p class="hint">Bắn vỡ '+right+'/'+N+' thiên thạch'+(hints?', '+hints+' quả có gợi ý':'')+'. +'+score+' điểm ván này.</p>'+rcMiss(missed)):sync(res),win&&!hold?700:2200)};
+ const pause=b=>{if(over||stop===b)return;stop=b;clearTimeout(tm);$('pz').textContent=b?'▶':'❚❚';$('pz').setAttribute('aria-label',b?'Chơi tiếp':'Tạm dừng');$('pop').innerHTML=b?'<div class="mtm"><p>Đang tạm dừng</p><button class="p" id="go2">Chơi tiếp</button></div>':'';$('mts').style.visibility=b?'hidden':'';if(b){box.blur();$('go2').onclick=()=>pause(false)}else{hold=Math.min(hold,.3);box.focus({preventScroll:true});look()}};
+ box.oninput=look;box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();enter()}};
+ for(const b of[$('ht'),$('pz')])b.addEventListener('pointerdown',e=>e.preventDefault());$('ht').onclick=()=>hint();$('pz').onclick=()=>pause(!stop);ar.addEventListener('click',()=>{if(!stop&&!over)box.focus({preventScroll:true})});
+ box.onfocus=box.onblur=()=>setTimeout(fit,60);
+ const hid=()=>{if(!live())return document.removeEventListener('visibilitychange',hid);if(document.hidden)pause(true)};document.addEventListener('visibilitychange',hid);
+ const vv=window.visualViewport||window,rs=()=>{if(!live())return vv.removeEventListener('resize',rs);fit();rcTop()};vv.addEventListener('resize',rs);
+ const loop=t=>{if(!live())return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  if(!stop&&!over){if(hold>0){hold-=dt;if(hold<=0){hold=0;$('pop').innerHTML='';tell('')}}
+   else{wait-=dt;if(out<N&&M.length<o.c&&wait<=0)if(!spawn())wait=.3;
+    for(const m of M.slice()){m.p+=dt/MTPACE[o.v];if(m.p>=1){m.p=1;put(m);land(m);break}put(m);m.el.classList.toggle('low',m.p>.72)}}}
+  requestAnimationFrame(loop)};
+ tell(vi?'Gõ từ tiếng Anh của thiên thạch':'Gõ nghĩa tiếng Việt của thiên thạch');info();prog(0,1);rcTop();box.focus({preventScroll:true});fit();requestAnimationFrame(loop)}
+RACE.meteor={set:mtSet,play:meteor,opt:'Đổi bộ từ, tiếng, tốc độ'};
+/*METEOR-END*/
 /*PARTY-START*/
 /* ---------- Đoán từ (guess) và Nối từ (chain): nhiều người chuyền tay một máy, không cần mạng. Người 1 (hay Đội 1) là chủ trang, chỉ điểm của người 1 được cộng.
    Hai trò này không hỏi từ đã dạy nên wrong luôn rỗng và không tính là buổi ôn. Tên dùng chung st.names với Lật thẻ. Màn chọn dùng trSet ---------- */
@@ -3111,7 +3213,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-4096cda8e5ce',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-35c17a473db5',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);

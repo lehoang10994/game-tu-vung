@@ -1,5 +1,5 @@
 // Giữ cả game trên máy để mở được khi không có mạng. Mã V đổi theo nội dung game nên có bản mới thì máy tự tải lúc có mạng, lần mở sau sẽ thấy.
-const V='game-4096cda8e5ce',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png'];
+const V='game-35c17a473db5',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png'];
 // Kho từ và câu là các tệp riêng, tên kèm mã nội dung (?v=). Cất riêng ở KHO, không đi theo từng bản game: bản mới chỉ tải tệp nào đổi, đứt mạng giữa chừng thì lần sau tải tiếp.
 const KHO='kho-tu-game-tu-vung',DATA=["levels.json?v=b2d4458250","sentences-A1.json?v=f30fbeb461","sentences-A2.json?v=6f56a478a2","sentences-B1.json?v=10f35e009e","sentences-B2.json?v=cfd13d0162","sentences-C1.json?v=23364f5bf6","sentences-C2.json?v=d84fcdb5bf","wordcheck.json?v=d831d26bb4","sentences-my.json?v=5a660b85c1","dialogs.json?v=22301cfc6d"];
 const ma=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,10);
