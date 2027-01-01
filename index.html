@@ -204,14 +204,14 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 /* Màn chọn game: hàng hay chơi, ô từng mục, màn trò của một mục. Nằm gọn trong một màn hình iPhone */
 .hmh{font:700 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}.hmf,.hmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
 .hmf button{padding:4px 10px;line-height:1.2;overflow-wrap:anywhere}
-.hmt button{display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:72px;padding:8px 12px;border-radius:16px;border-color:var(--line);background:var(--mist);font-weight:400}.hmt b{font:700 17px/1.2 "Space Grotesk",sans-serif}
-.hmt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:2px;font-size:13px;line-height:1.3;color:var(--mute)}.hmt .due{color:light-dark(#007a48,#3ddc97);font-weight:600}
+.hmt button{display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:84px;padding:8px 12px;border-radius:16px;border-color:var(--line);background:var(--mist);font-weight:400}.hmt b{font:700 17px/1.2 "Space Grotesk",sans-serif}
+.hmt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:2px;font-size:13px;line-height:1.3;color:var(--mute)}.hmt .due{color:light-dark(#007a48,#3ddc97);font-weight:600}
 .hmt button:hover,.hmt button:focus-visible{border-color:var(--g)}.hmt button:last-child:nth-child(odd){grid-column:1/-1}
 .hmo{float:right;min-height:32px;margin:-6px -6px -6px 8px;padding:0 6px;border:0;background:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}#hmT+#ob{margin:0 0 16px!important}#home.in{position:relative}#hmB{position:absolute;left:0;top:0}#hmG.js>.gp:not(.on),#home:not(.in)>#hmB,#home.in>:not(#hmB):not(#hmG){display:none}#hmG .grp{display:flex;align-items:center;min-height:48px;margin:0 0 14px 110px;font-size:clamp(20px,6.2vw,26px);line-height:1.15}#hmG .grp:focus{outline:none}body:has(#home.in)>header{display:none}
 #hmG .modes{grid-template-columns:repeat(auto-fit,minmax(min(150px,calc(50% - 5px)),1fr));gap:10px}#hmG .mode{padding:12px;min-height:76px;display:flex;flex-direction:column;justify-content:center}#hmG .mode b{font-size:18px;line-height:1.2}#hmG .mode span{line-height:1.35;margin-top:3px}
 @media(min-width:600px){.hmf{grid-template-columns:repeat(4,minmax(0,1fr))}.hmt{grid-template-columns:repeat(3,minmax(0,1fr))}.hmt button:last-child:nth-child(odd){grid-column:auto}}
 @media(max-width:600px){header{padding:14px 16px 12px}h1{font-size:26px;margin:0 0 8px}.stats{gap:6px 18px}.stats div{display:flex;align-items:baseline;gap:5px}.stats b{font-size:20px}main{padding-top:12px}}
-@media(max-width:600px) and (max-height:620px){.hmf,.hmt{gap:7px;margin-bottom:12px}.hmf button{min-height:44px}.hmt button{min-height:56px;padding:5px 12px}.hmt span{-webkit-line-clamp:1}.hmh{font-size:16px;margin-bottom:6px}header{padding-block:10px}}
+@media(max-width:600px) and (max-height:620px){.hmf,.hmt{gap:7px;margin-bottom:12px}.hmf button{min-height:44px}.hmt button{min-height:64px;padding:5px 12px}.hmt span{-webkit-line-clamp:2}.hmh{font-size:16px;margin-bottom:6px}header{padding-block:10px}#hmG .modes{gap:7px}#hmG .mode{padding:8px 12px;min-height:64px}#hmG .grp{margin-bottom:8px}}
 /* ---------- Đua qua mạng ---------- */
 .code{font:700 44px/1.1 "Space Grotesk",sans-serif;letter-spacing:2px;margin:0 0 16px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}.cdr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:440px}.cdr input{margin:0;min-height:52px}
 .rk.nd div{grid-template-columns:minmax(0,1fr) auto;align-items:center}.rk.nd small{color:var(--mute);font-size:14px;white-space:nowrap}.duel.net .ln{transition:opacity .3s}.duel.net .ln.lost{opacity:.4}
@@ -255,7 +255,7 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 22:28</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 22:53</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <p class="hint wq hide" aria-live="polite" style="margin:0 0 14px"></p>
 <div id="hmF" class="hide"><h2 class="hmh">Hay chơi</h2><div class="hmf" id="hmf"></div></div>
@@ -275,54 +275,45 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <button class="mode" data-m="netbingo"><b>Bingo nghe</b><span>Nghe từ, đủ hàng trước thì thắng</span></button>
 </div>
 <p class="hint" style="margin:8px 0 0">Mỗi người một máy, 2 đến 10 người, máy nào cũng cần có mạng. Một người tạo phòng, người khác nhập mã.</p>
-<h2 class="grp">Học</h2>
-<div class="modes">
-<button class="mode" data-m="learn"><b>Học từ mới</b><span>5 từ mới mỗi lượt, bậc A1 đến C2</span><span id="lnd" class="due hide"></span></button>
-</div>
-<h2 class="grp">Đua xe</h2>
-<div class="modes">
-<button class="mode" data-m="race"><b>Nghe và rẽ làn</b><span>Nghe rồi lái vào làn có đáp án đúng</span></button>
-<button class="mode" data-m="typerace"><b>Gõ tăng tốc</b><span>Gõ đúng để vượt 3 xe do máy lái</span></button>
-<button class="mode" data-m="duel"><b>Đua hai người</b><span>Hai người một máy, ai đúng trước thì xe chạy lên</span></button>
-</div>
-<h2 class="grp">Nhiều người chơi</h2>
-<div class="modes">
-<button class="mode" data-m="guess"><b>Đoán từ</b><span>Tả bằng tiếng Anh cho cả nhóm đoán, từ 3 người</span></button>
-<button class="mode" data-m="chain"><b>Nối từ</b><span>Từ sau bắt đầu bằng chữ cuối của từ trước, 2 đến 6 người</span></button>
-</div>
-<p class="hint" style="margin:8px 0 0">Chơi chung một máy, chuyền tay nhau. Đua hai người (mục Đua xe) và Lật thẻ (mục Luyện từ) cũng chơi được nhiều người.</p>
-<h2 class="grp">Câu và giao tiếp</h2>
-<div class="modes">
-<button class="mode" data-m="fix"><b>Bắt lỗi</b><span>Chạm vào chỗ sai rồi chọn cách sửa</span></button>
-<button class="mode" data-m="reply"><b>Trả lời nhanh</b><span>Nghe một câu, chọn câu đáp hợp nhất</span></button>
-</div>
-<h2 class="grp">Thử thách</h2>
-<div class="modes">
-<button class="mode" data-m="dictation"><b>Chép hội thoại</b><span>Nghe từng câu, gõ lại cả câu</span></button>
-<button class="mode" data-m="survive"><b>Sinh tồn</b><span>3 mạng, câu đọc nhanh dần</span></button>
-<button class="mode" data-m="route"><b>Tìm đường</b><span>Nghe chỉ đường, đi trên bản đồ</span></button>
-</div>
-<h2 class="grp">Luyện nghe</h2>
-<div class="modes">
-<button class="mode" data-m="order"><b>Xếp câu</b><span>Nghe cả câu, xếp các từ đúng thứ tự</span></button>
-<button class="mode" data-m="dialog"><b>Hội thoại</b><span>Nghe hai người nói chuyện, chọn đáp án</span></button>
-<button class="mode" data-m="gap"><b>Nghe và điền từ</b><span>Nghe cả câu, điền từ còn thiếu</span></button>
-<button class="mode" data-m="listen"><b>Nghe và gõ</b><span>Nghe máy đọc, gõ lại từ</span></button>
-</div>
-<p class="hint" style="margin:8px 0 0">Trò nào cũng chọn được từ đang học hoặc bậc A1 đến C2.</p>
 <h2 class="grp">Luyện từ</h2>
 <div class="modes">
+<button class="mode" data-m="learn"><b>Học từ mới</b><span>5 từ mới mỗi lượt, bậc A1 đến C2</span><span id="lnd" class="due hide"></span></button>
 <button class="mode" data-m="match"><b>Ghép cặp</b><span>Nối từ với nghĩa, qua từng màn</span></button>
 <button class="mode" data-m="cards"><b>Lật thẻ</b><span>Tìm cặp từ và nghĩa, 1 đến 6 người</span></button>
 <button class="mode" data-m="shoot"><b>Bắn bóng</b><span>Bắn quả có từ đúng nghĩa</span></button>
 <button class="mode" data-m="meteor"><b>Thiên thạch rơi</b><span>Gõ đúng nghĩa trước khi chạm đất</span></button>
-<button class="mode" data-m="fill"><b>Điền vào câu</b><span>Chọn từ đúng cho câu</span></button>
 <button class="mode" data-m="cross"><b>Ô chữ</b><span>Điền từ theo nghĩa tiếng Việt</span></button>
 </div>
+<h2 class="grp">Luyện nghe</h2>
+<div class="modes">
+<button class="mode" data-m="listen"><b>Nghe và gõ</b><span>Nghe máy đọc, gõ lại từ</span></button>
+<button class="mode" data-m="gap"><b>Nghe và điền từ</b><span>Nghe cả câu, điền từ còn thiếu</span></button>
+<button class="mode" data-m="order"><b>Xếp câu</b><span>Nghe cả câu, xếp các từ đúng thứ tự</span></button>
+<button class="mode" data-m="dialog"><b>Hội thoại</b><span>Nghe hai người nói chuyện, chọn đáp án</span></button>
+<button class="mode" data-m="dictation"><b>Chép hội thoại</b><span>Nghe từng câu, gõ lại cả câu</span></button>
+<button class="mode" data-m="survive"><b>Sinh tồn</b><span>3 mạng, câu đọc nhanh dần</span></button>
+<button class="mode" data-m="route"><b>Tìm đường</b><span>Nghe chỉ đường, đi trên bản đồ</span></button>
+<button class="mode" data-m="race"><b>Nghe và rẽ làn</b><span>Nghe rồi lái vào làn có đáp án đúng</span></button>
+<button class="mode" data-m="typerace"><b>Gõ tăng tốc</b><span>Gõ đúng để vượt 3 xe do máy lái</span></button>
+</div>
+<p class="hint" style="margin:8px 0 0">Trừ Tìm đường, trò nào cũng chọn được từ đang học hoặc bậc A1 đến C2.</p>
+<h2 class="grp">Luyện câu</h2>
+<div class="modes">
+<button class="mode" data-m="fill"><b>Điền vào câu</b><span>Chọn từ đúng cho câu</span></button>
+<button class="mode" data-m="fix"><b>Bắt lỗi</b><span>Chạm vào chỗ sai rồi chọn cách sửa</span></button>
+<button class="mode" data-m="reply"><b>Trả lời nhanh</b><span>Nghe một câu, chọn câu đáp hợp nhất</span></button>
+</div>
+<h2 class="grp">Chung một máy</h2>
+<div class="modes">
+<button class="mode" data-m="guess"><b>Đoán từ</b><span>Tả bằng tiếng Anh cho cả nhóm đoán, từ 3 người</span></button>
+<button class="mode" data-m="chain"><b>Nối từ</b><span>Từ sau bắt đầu bằng chữ cuối của từ trước, 2 đến 6 người</span></button>
+<button class="mode" data-m="duel"><b>Đua hai người</b><span>Hai người một máy, ai đúng trước thì xe chạy lên</span></button>
+</div>
+<p class="hint" style="margin:8px 0 0">Chơi chung một máy, chuyền tay nhau. Đua hai người thì cả hai cùng chơi một lúc. Lật thẻ ở mục Luyện từ cũng chơi được nhiều người.</p>
 </div>
 <p class="hint">Mỗi ván khoảng 5 phút. Từ bạn hay sai sẽ quay lại nhiều hơn. Đây là bản chơi không cần mạng, kết quả giữ trên máy này.</p>
 <div class="list"><h2>Kho từ của bạn</h2><div class="wl" id="wl"></div></div>
-<p class="hint cr">Nguồn từ theo bậc (Học từ mới, các trò nghe, Ghép cặp, Lật thẻ, Bắn bóng, Thiên thạch rơi, Đua xe, Điền vào câu, Ô chữ, Nối từ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm hơn 33.000 từ và cụm từ do Claude chọn và xếp bậc; nghĩa tiếng Việt, câu ví dụ và hội thoại theo bậc do Claude viết. Danh sách kiểm tra từ của Nối từ (chỉ có mặt chữ) lấy từ <a href="http://wordlist.sourceforge.net/" target="_blank" rel="noopener">SCOWL</a> của Kevin Atkinson, bản quyền và giấy phép ghi trong tệp danh sách.</p>
+<p class="hint cr">Nguồn từ theo bậc (Học từ mới, các trò nghe, Ghép cặp, Lật thẻ, Bắn bóng, Thiên thạch rơi, Đua hai người, Điền vào câu, Ô chữ, Nối từ): A1 đến B2 theo <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">The CEFR-J Wordlist Version 1.5</a>, compiled by Yukio Tono, Tokyo University of Foreign Studies. C1 và C2 theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2 1.0</a> của Octanove Labs, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; phần C1 và C2 ở đây cũng theo giấy phép này. Đã sửa: bỏ một số từ, thêm hơn 33.000 từ và cụm từ do Claude chọn và xếp bậc; nghĩa tiếng Việt, câu ví dụ và hội thoại theo bậc do Claude viết. Danh sách kiểm tra từ của Nối từ (chỉ có mặt chữ) lấy từ <a href="http://wordlist.sourceforge.net/" target="_blank" rel="noopener">SCOWL</a> của Kevin Atkinson, bản quyền và giấy phép ghi trong tệp danh sách.</p>
 </section>
 <section id="play" class="hide">
 <div class="top"><span class="nav"><button id="back">← Về</button><button id="hm">Home</button></span><span class="hint" id="info"></span></div>
@@ -1234,7 +1225,7 @@ function hmTop(){const H=hmHist(),V={};H.forEach((m,i)=>{V[m]=(V[m]||0)+Math.pow
 const hmPut=(k,h)=>{const e=$(k);if(e.hmH!==h)e.innerHTML=e.hmH=h};
 let hmO=null;if($('ob')){$('hmT').after($('ob'));hmO=document.createElement('button');hmO.className='hmo hide';$('bd').before(hmO);hmO.onclick=()=>$('ob').scrollIntoView({block:'center'});$('od').addEventListener('click',()=>hmDraw())}
 function hmDraw(){if(hmO){const n=waitQ().length;hmO.textContent=n+' ván chưa gửi';hmO.classList.toggle('hide',!n)}const T=hmTop();$('hmF').classList.toggle('hide',!T.length);hmPut('hmf',T.map(m=>'<button data-hf="'+m+'">'+esc(hmT(m))+'</button>').join(''));
- hmPut('hmT',HMG.map((g,i)=>{const one=g.L.length===1&&hmB(g.L[0]),due=one&&one.querySelector('.due:not(.hide)');return'<button data-hg="'+i+'"><b>'+esc(one?hmT(g.L[0]):g.t)+'</b><span'+(due?' class="due"':'')+'>'+esc(one?(due||one.querySelector('span')).textContent:g.L.map(m=>hmT(m).replace(/ qua mạng$/,'')).join(', '))+'</span></button>'}).join(''))}
+ hmPut('hmT',HMG.map((g,i)=>{const one=g.L.length===1&&hmB(g.L[0]),due=g.d.querySelector('.due:not(.hide)');return'<button data-hg="'+i+'"><b>'+esc(one?hmT(g.L[0]):g.t)+'</b><span>'+esc(one?one.querySelector('span').textContent:g.L.map(m=>hmT(m).replace(/ qua mạng$/,'')).join(', '))+'</span>'+(due?'<span class="due">'+esc(due.textContent)+'</span>':'')+'</button>'}).join(''))}
 /* i: mục thứ mấy, -1 là màn đầu */
 function hmShow(i){hmFrom=i;$('home').classList.toggle('in',i>=0);HMG.forEach((g,k)=>g.d.classList.toggle('on',k===i));if(i<0)hmDraw();scrollTo(0,0);if(i>=0)HMG[i].h.focus({preventScroll:true})}
 const hmGo=m=>{hmAdd(m);start(m);scrollTo(0,0)};
@@ -3352,7 +3343,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-9a207a0e2075',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-31f5ae403a23',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
