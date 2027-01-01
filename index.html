@@ -28,6 +28,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* Ghép cặp: đồng hồ qua màn, ba ô số */
 #play:has(.mtt) .bar{display:none}.mtt{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);padding:4px 0 8px;margin:0 0 4px}.mtt b{font:700 30px/1 "Space Grotesk",sans-serif;min-width:54px;font-variant-numeric:tabular-nums}.mtt.low b{color:var(--bad)}.mtt .tbar{margin:0}
 .mtx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px;margin:18px 0 0;align-items:end}.mtx label{font-weight:600;font-size:15px}.mtx input{margin:8px 0 0;min-height:48px;padding:0 12px;font-size:18px}.mtx input[aria-invalid=true]{border-color:var(--bad)}.mtx.hide{display:none}
+.grid.mg{gap:6px}.mg .tile{min-height:clamp(40px,calc((100dvh - 112px)/var(--r,10) - 6px),56px);padding:3px 6px;line-height:1.15;font-size:clamp(11px,calc((50vw - 40px)/(var(--l,1)*.6)),15px)}
+#play:has(.grid) .top{flex-wrap:nowrap;margin-bottom:8px}#play:has(.grid) #info{text-align:right;line-height:1.3}
+@media(max-height:600px){.mg .tile{min-height:clamp(38px,calc((100dvh - 112px)/var(--r,10) - 6px),56px);padding:1px 6px;font-size:clamp(11px,calc((50vw - 40px)/(var(--l,1)*.6)),14px)}}
 .tile.sel{border-color:var(--g);background:var(--mist)}.tile.ok{opacity:.25;pointer-events:none}.tile.no{border-color:var(--bad);animation:sh .3s}
 @keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .q{font:700 26px/1.25 "Space Grotesk",sans-serif;margin:6px 0 16px}
@@ -252,7 +255,7 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 21:45</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 22:28</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <p class="hint wq hide" aria-live="polite" style="margin:0 0 14px"></p>
 <div id="hmF" class="hide"><h2 class="hmh">Hay chơi</h2><div class="hmf" id="hmf"></div></div>
@@ -2628,49 +2631,47 @@ RACE.meteor={set:mtSet,play:meteor,opt:'Đổi bộ từ, tiếng, tốc độ'}
 /*MATCH-START*/
 /* ---------- Ghép cặp (match) ----------
    st.match: s bộ từ, n số từ mỗi màn, m 1 là chơi qua màn, 0 là một ván, t số giây màn đầu, d số giây bớt đi ở mỗi màn sau, x số màn tối đa (qua hết là thắng). Chưa nhập t, d thì theo gợi ý mtchT, mtchD.
-   Mỗi lần hiện tối đa MPB cặp để điện thoại không phải cuộn, ghép hết thì hiện nhóm sau; hai từ trùng nghĩa không hiện cùng lúc. Màn sau lấy từ chưa ra trong lượt chơi, hết từ mới lặp lại.
-   Thời gian không xuống dưới MPF giây mỗi từ. Đồng hồ đứng khi ẩn trang và khi đổi nhóm. Điểm thưởng mỗi màn là số giây còn lại của 10 giây mỗi từ.
+   Mọi từ của màn hiện cùng lúc nên trong một màn không có hai từ trùng nghĩa. Trên 6 từ thì ô thấp hơn (.mg) để 10 cặp vừa màn hình điện thoại. Màn sau lấy từ chưa ra trong lượt chơi, hết từ mới lặp lại.
+   Thời gian không xuống dưới MPF giây mỗi từ. Đồng hồ đứng khi ẩn trang. Điểm thưởng mỗi màn là số giây còn lại của 10 giây mỗi từ.
    Cả lượt qua màn lưu thành một ván, thêm stages (số màn đã qua), secs, drop, words, max; bỏ ngang mà đã qua ít nhất một màn thì vẫn lưu. Ván theo bậc lưu set, setWrong, còn wrong rỗng, như Lật thẻ.
    st.mtBest: số màn cao nhất trên máy này theo từng cách chọn */
-const MPB=6,MPF=2,MPT=999,MPD=300,MPX=99,mtchN=[6,10,15,20,30,50],mtchT=n=>n*10,mtchD=n=>Math.max(5,Math.floor(n/5)*5),mtchOk=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
-function mtchOpt(){const o=rcOpt('match',{n:[mtchN,6],m:[[0,1],1]}),z=obj(st.match);o.t=mtchOk(z.t,MPF*o.n,MPT)?z.t:mtchT(o.n);o.d=mtchOk(z.d,1,MPD)?z.d:mtchD(o.n);o.x=mtchOk(z.x,1,MPX)?z.x:10;return o}
+const MPF=2,MPT=999,MPD=300,MPX=99,mtchN=[5,6,7,8,9,10],mtchT=n=>n*10,mtchD=n=>Math.max(5,Math.floor(n/5)*5),mtchOk=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+/* lựa chọn cũ trên 10 từ thì về 10; số giây đang để theo gợi ý của số từ cũ thì theo gợi ý mới, số tự nhập giữ nguyên */
+function mtchOpt(){const y=obj(st.match);if(y.n>10)st.match=Object.assign({},y,{n:10,t:y.t===mtchT(y.n)?0:y.t,d:y.d===mtchD(y.n)?0:y.d});const o=rcOpt('match',{n:[mtchN,6],m:[[0,1],1]}),z=obj(st.match);o.t=mtchOk(z.t,MPF*o.n,MPT)?z.t:mtchT(o.n);o.d=mtchOk(z.d,1,MPD)?z.d:mtchD(o.n);o.x=mtchOk(z.x,1,MPX)?z.x:10;return o}
 const mtchTime=(o,i)=>Math.max(MPF*o.n,o.t-i*o.d),mtchKey=o=>[o.s,o.n,o.t,o.d].join('|');
 function mtchSet(){const c=mtchOpt(),box=(i,t)=>'<label for="'+i+'">'+t+'<input id="'+i+'" inputmode="numeric" autocomplete="off" enterkeyhint="go" maxlength="4" aria-describedby="rh"></label>';let n0=c.n;
  const tOk=()=>mtchOk(c.t,MPF*c.n,MPT),dOk=()=>mtchOk(c.d,1,MPD),xOk=()=>mtchOk(c.x,1,MPX),num=e=>/^\d+$/.test(e.value.trim())?+e.value.trim():NaN;
  /* đổi số từ thì ô đang để theo gợi ý hoặc không còn hợp sẽ đổi theo, ô tự nhập thì giữ nguyên */
  const line=(s,a,b)=>{if(c.n!==n0){if(c.t===mtchT(n0)||!tOk())c.t=mtchT(c.n);if(c.d===mtchD(n0)||!dOk())c.d=mtchD(c.n);n0=c.n}
-  for(const[i,v,k]of[['mt1',c.t,tOk()],['mt2',c.d,dOk()],['mt3',c.x,xOk()]]){const e=$(i);if(document.activeElement!==e&&Number.isInteger(v))e.value=v;e.setAttribute('aria-invalid',!k)}$('mtx').classList.toggle('hide',!c.m);return setLine(s,a,b)&&(!c.m||tOk()&&dOk()&&xOk())};
+  for(const[i,v,k]of[['mt1',c.t,tOk()],['mt2',c.d,dOk()],['mt3',c.x,xOk()]]){const e=$(i);if(document.activeElement!==e&&Number.isInteger(v))e.value=v;e.setAttribute('aria-invalid',!k)}$('mtx').classList.toggle('hide',!c.m);$('ln').textContent=c.m?'Số từ mỗi màn':'Số từ cả ván';return setLine(s,a,b)&&(!c.m||tOk()&&dOk()&&xOk())};
  rcSet('match','Ghép cặp',c,[['n','Số từ',mtchN.map(n=>[n+' từ',n])],['m','Cách chơi',[['Qua màn',1],['Một ván',0]]]],{line,extra:'<div class="mtx" id="mtx">'+box('mt1','Giây màn đầu')+box('mt2','Bớt mỗi màn')+box('mt3','Số màn tối đa')+'</div>',
   hint:()=>!c.m?'Chạm một từ rồi chạm nghĩa của từ đó. Xong càng nhanh càng được thêm điểm.':!tOk()?'Số giây màn đầu cần là số nguyên từ '+MPF*c.n+' đến '+MPT+' khi ghép '+c.n+' từ.':!dOk()?'Số giây bớt mỗi màn cần là số nguyên từ 1 đến '+MPD+'.':!xOk()?'Số màn tối đa cần là số nguyên từ 1 đến '+MPX+'.':
    'Màn 1 có '+c.t+' giây, mỗi màn sau bớt '+c.d+' giây, thấp nhất '+MPF*c.n+' giây. Qua hết '+c.x+' màn là thắng, hết giờ thì dừng.'});
  $('rh').style.minHeight='64px';
  for(const[i,k]of[['mt1','t'],['mt2','d'],['mt3','x']]){const e=$(i);e.oninput=()=>{c[k]=num(e);lvCb()};e.onfocus=()=>e.select();e.onkeydown=z=>{if(z.key==='Enter'&&!z.isComposing){z.preventDefault();$('go').click()}}}}
-/* n từ chia đều vào các nhóm, used là các từ đã ra trong lượt chơi (cũ nhất trước). Từ nào trùng nghĩa với mọi nhóm còn chỗ thì bỏ qua, lấy từ kế tiếp */
-function mtchBoards(s,n,used=new Set()){const A=s?lvEven(lvPick(s,n+used.size).filter(x=>!used.has(x.w))).slice(0,n):pick(WORDS.length).filter(x=>!used.has(x.w)),L=(s?shuf(A):A).concat([...used].map(w=>s?ALL.get(w):WORDS.find(x=>x.w===w)).filter(Boolean));
- const N=Math.min(n,L.length),k=Math.ceil(N/MPB),B=Array.from({length:k},(_,i)=>({max:Math.floor(N/k)+(i<N%k?1:0),add:apartAdd(),ws:[]}));let c=0;
- for(const x of L){if(c>=N)break;for(let j=0;j<k;j++){const b=B[(c+j)%k];if(b.ws.length<b.max&&b.add(x)){b.ws.push(x);c++;break}}}
- return B.map(b=>b.ws).filter(a=>a.length)}
-function match(){const o=mtchOpt(),me=turn,lv=o.s?lvState(o.s):null,used=new Set(),live=()=>me===turn;let B,N,done,t0,k=0,won=0,left=0,hold=true,over=false,low=null,snap=null,iv=0,open=[];
+/* n từ cho một màn, không có hai từ trùng nghĩa. used là các từ đã ra trong lượt chơi (cũ nhất trước), chỉ lấy lại khi hết từ mới */
+function mtchWords(s,n,used=new Set()){const A=s?lvEven(lvPick(s,n+used.size).filter(x=>!used.has(x.w))).slice(0,n):pick(WORDS.length).filter(x=>!used.has(x.w));return apart(A.concat([...used].map(w=>s?ALL.get(w):WORDS.find(x=>x.w===w)).filter(Boolean)),n)}
+function match(){const o=mtchOpt(),me=turn,lv=o.s?lvState(o.s):null,used=new Set(),live=()=>me===turn;let ws,N,done,t0,k=0,won=0,left=0,hold=true,over=false,low=null,snap=null,iv=0,open=[];
  const keep=()=>{snap=rcRes(o,lv,o.m?{stages:won,secs:o.t,drop:o.d,words:o.n,max:o.x}:{})},best=()=>{const b=obj(st.mtBest)[mtchKey(o)];return b>0?b:0};
- const info=()=>{$('info').textContent=(o.m?'Màn '+(k+1)+'/'+o.x+', '+done+'/'+N+' cặp':'Ghép '+(B.length>1?done+'/':'')+N+' cặp')+(lv?', '+setName(o.s):'');prog(done,N)};
+ const info=()=>{$('info').textContent=(o.m?'Màn '+(k+1)+'/'+o.x+', '+done+'/'+N+' cặp':'Ghép '+(N>6?done+'/':'')+N+' cặp')+(lv?', '+setName(o.s):'');prog(done,N)};
  const clock=()=>{const a=mtchTime(o,k),s=Math.max(0,Math.ceil(left)),e=$('mtn');if(!e)return;e.textContent=s;$('mtb').style.transform='scaleX('+Math.max(0,left/a)+')';const w=s<=Math.max(5,a*.2);if(w!==low){low=w;e.parentNode.classList.toggle('low',w);e.nextSibling.classList.toggle('low',w)}};
  /* số giây đã dùng: qua màn thì theo đồng hồ, một ván thì theo giờ thật như trước */
  const spent=()=>o.m?Math.round(mtchTime(o,k)-left):Math.round((Date.now()-t0)/1000);
- const stage=()=>{B=mtchBoards(o.s,o.n,used);N=B.reduce((a,b)=>a+b.length,0);done=0;t0=Date.now();
+ const stage=()=>{ws=mtchWords(o.s,o.n,used);N=ws.length;done=0;t0=Date.now();
   if(!N){$('stage').innerHTML='<p class="hint">Chưa có từ nào cho trò này.</p>';return}
-  for(const x of B.flat()){used.delete(x.w);used.add(x.w)}left=mtchTime(o,k);low=null;
-  $('stage').innerHTML=(o.m?'<div class="mtt" role="timer" aria-label="Số giây còn lại"><b id="mtn"></b><div class="tbar"><i id="mtb"></i></div></div>':'')+'<div id="gb"></div>';if(o.m)clock();board(0)};
- const board=b=>{const ws=B[b],tiles=shuf(ws.map(x=>({k:x.w,t:x.w,en:1})).concat(ws.map(x=>({k:x.w,t:x.vi}))));let sel=null;open=ws.slice();if(lv)lvSeen(lv,ws.map(x=>x.w));
-  const len=t=>Math.max(...t.replace(/-/g,'- ').split(/\s+/).map(z=>z.length));
-  $('gb').innerHTML='<div class="grid">'+tiles.map((t,i)=>'<button class="tile" data-i="'+i+'" style="--l:'+len(t.t)+'"'+(t.en?' lang="en"':'')+'>'+esc(t.t)+'</button>').join('')+'</div>';info();rcTop();hold=false;
-  const gr=$('gb').firstChild;
+  for(const x of ws){used.delete(x.w);used.add(x.w)}left=mtchTime(o,k);low=null;open=ws.slice();if(lv)lvSeen(lv,ws.map(x=>x.w));
+  const tiles=shuf(ws.map(x=>({k:x.w,t:x.w,en:1})).concat(ws.map(x=>({k:x.w,t:x.vi}))));let sel=null;
+  /* --l: số chữ cần vừa một dòng, để từ dài và cụm dài tự thu chữ lại cho vừa hai dòng */
+  const len=t=>Math.max(...t.replace(/-/g,'- ').split(/\s+/).map(z=>z.length),N>6?Math.ceil(t.length/2.2):0);
+  $('stage').innerHTML=(o.m?'<div class="mtt"><b id="mtn" role="timer" aria-label="Số giây còn lại"></b><div class="tbar"><i id="mtb"></i></div></div>':'')+'<div class="grid'+(N>6?' mg':'')+'" style="--r:'+N+'">'+tiles.map((t,i)=>'<button class="tile" data-i="'+i+'" style="--l:'+len(t.t)+'"'+(t.en?' lang="en"':'')+'>'+esc(t.t)+'</button>').join('')+'</div>';if(o.m)clock();info();rcTop();hold=false;
+  const gr=$('stage').lastChild;
   gr.querySelectorAll('.tile').forEach(e=>e.onclick=()=>{const t=tiles[e.dataset.i];if(over||e.classList.contains('ok'))return;if(t.en)say(t.t);
    if(!sel){sel=e;e.classList.add('sel');return}if(sel===e){e.classList.remove('sel');sel=null;return}
    const a=sel,s=tiles[a.dataset.i];sel=null;a.classList.remove('sel');
    if(s.k===t.k&&!!s.en!==!!t.en){a.classList.add('ok');e.classList.add('ok');done++;open=open.filter(x=>x.w!==t.k);rcOk(lv,t.k);info();
     if(done===N){hold=true;const sec=spent(),bonus=Math.max(0,N*10-sec);score+=bonus;good('',bonus);if(o.m)won=k+1;keep();if(!o.m)return end('Xong trong '+(sec<120?sec+' giây':Math.floor(sec/60)+' phút'+(sec%60?' '+sec%60+' giây':''))+'!',snap);
      const top=won>best();if(top){const m=obj(st.mtBest),q=mtchKey(o);delete m[q];m[q]=won;st.mtBest=Object.fromEntries(Object.entries(m).slice(-60));save()}setTimeout(()=>{if(live())won>=o.x?fin('Thắng rồi, bạn đã qua '+(o.x>1?'cả ':'')+o.x+' màn!',[]):passed(top)},450)}
-    else{keep();if(!open.length){hold=true;setTimeout(()=>{if(live()&&gr.isConnected)board(b+1)},450)}}return}
+    else keep();return}
    const w=s.en?s.k:t.k,z=s.en?t.k:s.k;rcBad(lv,w);lv?lvBad(lv,z):bad(z);keep();e.classList.add('no');a.classList.add('no');setTimeout(()=>{a.classList.remove('no');e.classList.remove('no')},400)})};
  const passed=top=>{$('stage').innerHTML='<p class="q">Qua màn '+won+'!</p><p>Còn dư '+Math.floor(left)+' giây.'+(top&&won>1?' Đây là kỷ lục mới của bạn.':'')+'</p><p class="hint">Màn '+(won+1)+' có '+o.n+' từ trong '+mtchTime(o,won)+' giây.</p><div class="row"><button class="p" id="nx">Vào màn '+(won+1)+'</button><button id="stp">Dừng ở đây</button></div>';
   $('nx').onclick=()=>{k=won;stage()};$('stp').onclick=()=>fin('Bạn đã qua '+won+' màn!',[]);$('nx').focus({preventScroll:true});rcTop()};
@@ -3351,7 +3352,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-a7bce5ab80b8',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-9a207a0e2075',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
