@@ -198,6 +198,17 @@ textarea:focus{outline:none;border-color:var(--g)}textarea:disabled{opacity:.7}
 .chi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.chi input{margin:0;min-height:52px;padding:5px 12px;font:700 26px/1.3 "Space Grotesk",sans-serif;text-transform:lowercase;border-color:var(--g);scroll-margin:120px 0 40px}.chi input.bad{border-color:var(--bad)}.chi input::placeholder{font:600 16px Inter,sans-serif;text-transform:none;color:var(--mute)}.chi button{padding:0 16px}.ch.gk .chi,.ch:not(.gk) .chb,.ch:not(.gk) .cwk{display:none}
 .cht{min-height:44px;margin:10px 0 0;padding:0 14px;font-size:14px;border-color:var(--line)}@media(pointer:coarse){#play:has(.ch:not(.gk)){min-height:calc(100vh + 120px)}}
 .ch .fb{min-height:21px;line-height:21px;margin:5px 0 0;font-size:15px}.ch .cwk{margin-top:2px;padding-top:4px}.ch #who{margin-top:4px}.ch .sb1 .sbs div{padding:3px 7px}.ch .cwk #ok{width:100%;margin-top:6px}.chl{font-size:14px;margin:12px 0 0;overflow-wrap:anywhere}.ch .tr{margin:8px 0}.ch .tr .s{font:700 20px/1.3 "Space Grotesk",sans-serif}.ch .tr .row{margin-top:10px}
+/* Màn chọn game: hàng hay chơi, ô từng mục, màn trò của một mục. Nằm gọn trong một màn hình iPhone */
+.hmh{font:700 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}.hmf,.hmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.hmf button{padding:4px 10px;line-height:1.2;overflow-wrap:anywhere}
+.hmt button{display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:72px;padding:8px 12px;border-radius:16px;border-color:var(--line);background:var(--mist);font-weight:400}.hmt b{font:700 17px/1.2 "Space Grotesk",sans-serif}
+.hmt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:2px;font-size:13px;line-height:1.3;color:var(--mute)}.hmt .due{color:light-dark(#007a48,#3ddc97);font-weight:600}
+.hmt button:hover,.hmt button:focus-visible{border-color:var(--g)}.hmt button:last-child:nth-child(odd){grid-column:1/-1}
+.hmo{float:right;min-height:32px;margin:-6px -6px -6px 8px;padding:0 6px;border:0;background:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}#hmT+#ob{margin:0 0 16px!important}#home.in{position:relative}#hmB{position:absolute;left:0;top:0}#hmG.js>.gp:not(.on),#home:not(.in)>#hmB,#home.in>:not(#hmB):not(#hmG){display:none}#hmG .grp{display:flex;align-items:center;min-height:48px;margin:0 0 14px 110px;font-size:clamp(20px,6.2vw,26px);line-height:1.15}#hmG .grp:focus{outline:none}body:has(#home.in)>header{display:none}
+#hmG .modes{grid-template-columns:repeat(auto-fit,minmax(min(150px,calc(50% - 5px)),1fr));gap:10px}#hmG .mode{padding:12px;min-height:76px;display:flex;flex-direction:column;justify-content:center}#hmG .mode b{font-size:18px;line-height:1.2}#hmG .mode span{line-height:1.35;margin-top:3px}
+@media(min-width:600px){.hmf{grid-template-columns:repeat(4,minmax(0,1fr))}.hmt{grid-template-columns:repeat(3,minmax(0,1fr))}.hmt button:last-child:nth-child(odd){grid-column:auto}}
+@media(max-width:600px){header{padding:14px 16px 12px}h1{font-size:26px;margin:0 0 8px}.stats{gap:6px 18px}.stats div{display:flex;align-items:baseline;gap:5px}.stats b{font-size:20px}main{padding-top:12px}}
+@media(max-width:600px) and (max-height:620px){.hmf,.hmt{gap:7px;margin-bottom:12px}.hmf button{min-height:44px}.hmt button{min-height:56px;padding:5px 12px}.hmt span{-webkit-line-clamp:1}.hmh{font-size:16px;margin-bottom:6px}header{padding-block:10px}}
 /* ---------- Đua qua mạng ---------- */
 .code{font:700 44px/1.1 "Space Grotesk",sans-serif;letter-spacing:2px;margin:0 0 16px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}.cdr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:440px}.cdr input{margin:0;min-height:52px}
 .rk.nd div{grid-template-columns:minmax(0,1fr) auto;align-items:center}.rk.nd small{color:var(--mute);font-size:14px;white-space:nowrap}.duel.net .ln{transition:opacity .3s}.duel.net .ln.lost{opacity:.4}
@@ -241,64 +252,70 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 21:28</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 01/01/2027, 21:45</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
+<p class="hint wq hide" aria-live="polite" style="margin:0 0 14px"></p>
+<div id="hmF" class="hide"><h2 class="hmh">Hay chơi</h2><div class="hmf" id="hmf"></div></div>
+<h2 class="hmh">Chọn mục</h2>
+<div class="hmt" id="hmT"></div>
+<div id="hmB"><button id="hmb">← Về</button></div>
+<div id="hmG">
 <h2 class="grp">Chơi qua mạng</h2>
 <div class="modes" id="gnet">
-<button class="mode" data-m="netduel"><b>Đua qua mạng</b><span>Một người tạo phòng, người khác nhập mã</span></button>
-<button class="mode" data-m="netquiz"><b>Đố nhanh</b><span>Cả nhóm cùng trả lời một câu, đúng và nhanh thì nhiều điểm</span></button>
-<button class="mode" data-m="netcards"><b>Lật thẻ qua mạng</b><span>Cả nhóm nhìn chung một bàn, lần lượt lật tìm cặp</span></button>
-<button class="mode" data-m="netguess"><b>Đoán từ qua mạng</b><span>Một người tả bằng lời qua điện thoại hoặc bằng câu gõ, cả nhóm gõ đáp án</span></button>
-<button class="mode" data-m="netchain"><b>Nối từ qua mạng</b><span>Lần lượt gõ từ bắt đầu bằng chữ cuối của từ trước</span></button>
-<button class="mode" data-m="netspy"><b>Ai là gián điệp</b><span>Cả nhóm giữ chung một từ, một người giữ từ gần giống. Mỗi người tả một câu tiếng Anh rồi bỏ phiếu tìm gián điệp. 3 đến 10 người</span></button>
-<button class="mode" data-m="netdraw"><b>Vẽ đoán từ</b><span>Một người vẽ, những người khác gõ từ tiếng Anh thật nhanh</span></button>
-<button class="mode" data-m="netbingo"><b>Bingo nghe</b><span>Máy đọc từ, ai nghe ra và đủ một hàng trước thì thắng</span></button>
+<button class="mode" data-m="netduel"><b>Đua qua mạng</b><span>Ai đúng trước thì xe chạy lên</span></button>
+<button class="mode" data-m="netquiz"><b>Đố nhanh</b><span>Đúng và nhanh thì nhiều điểm</span></button>
+<button class="mode" data-m="netcards"><b>Lật thẻ qua mạng</b><span>Chung một bàn, lần lượt lật tìm cặp</span></button>
+<button class="mode" data-m="netguess"><b>Đoán từ qua mạng</b><span>Một người tả, cả nhóm gõ đáp án</span></button>
+<button class="mode" data-m="netchain"><b>Nối từ qua mạng</b><span>Gõ từ nối bằng chữ cuối</span></button>
+<button class="mode" data-m="netspy"><b>Ai là gián điệp</b><span>Tả một câu rồi tìm gián điệp, 3 đến 10 người</span></button>
+<button class="mode" data-m="netdraw"><b>Vẽ đoán từ</b><span>Một người vẽ, cả nhóm gõ từ</span></button>
+<button class="mode" data-m="netbingo"><b>Bingo nghe</b><span>Nghe từ, đủ hàng trước thì thắng</span></button>
 </div>
 <p class="hint" style="margin:8px 0 0">Mỗi người một máy, 2 đến 10 người, máy nào cũng cần có mạng. Một người tạo phòng, người khác nhập mã.</p>
 <h2 class="grp">Học</h2>
 <div class="modes">
-<button class="mode" data-m="learn"><b>Học từ mới</b><span>Mỗi lượt 5 từ theo bậc A1 đến C2: xem và nghe trước, rồi mới luyện</span><span id="lnd" class="due hide"></span></button>
+<button class="mode" data-m="learn"><b>Học từ mới</b><span>5 từ mới mỗi lượt, bậc A1 đến C2</span><span id="lnd" class="due hide"></span></button>
 </div>
 <h2 class="grp">Đua xe</h2>
 <div class="modes">
-<button class="mode" data-m="race"><b>Nghe và rẽ làn</b><span>Nghe tiếng Anh, lái vào làn có đáp án đúng</span></button>
-<button class="mode" data-m="typerace"><b>Gõ tăng tốc</b><span>Gõ đúng từ hoặc câu để vượt 3 xe do máy lái</span></button>
-<button class="mode" data-m="duel"><b>Đua hai người</b><span>Chung một máy, ai chọn đúng nghĩa trước thì xe chạy lên</span></button>
+<button class="mode" data-m="race"><b>Nghe và rẽ làn</b><span>Nghe rồi lái vào làn có đáp án đúng</span></button>
+<button class="mode" data-m="typerace"><b>Gõ tăng tốc</b><span>Gõ đúng để vượt 3 xe do máy lái</span></button>
+<button class="mode" data-m="duel"><b>Đua hai người</b><span>Hai người một máy, ai đúng trước thì xe chạy lên</span></button>
 </div>
-<p class="hint wq hide" aria-live="polite" style="margin:0 0 14px"></p>
 <h2 class="grp">Nhiều người chơi</h2>
 <div class="modes">
-<button class="mode" data-m="guess"><b>Đoán từ</b><span>Một người tả bằng tiếng Anh, không được nói từ cấm, cả nhóm đoán. Từ 3 người</span></button>
-<button class="mode" data-m="chain"><b>Nối từ</b><span>Từ sau bắt đầu bằng chữ cuối của từ trước, hết giờ là bị loại. 2 đến 6 người</span></button>
+<button class="mode" data-m="guess"><b>Đoán từ</b><span>Tả bằng tiếng Anh cho cả nhóm đoán, từ 3 người</span></button>
+<button class="mode" data-m="chain"><b>Nối từ</b><span>Từ sau bắt đầu bằng chữ cuối của từ trước, 2 đến 6 người</span></button>
 </div>
 <p class="hint" style="margin:8px 0 0">Chơi chung một máy, chuyền tay nhau. Đua hai người (mục Đua xe) và Lật thẻ (mục Luyện từ) cũng chơi được nhiều người.</p>
 <h2 class="grp">Câu và giao tiếp</h2>
 <div class="modes">
-<button class="mode" data-m="fix"><b>Bắt lỗi</b><span>Chạm vào chỗ sai trong câu rồi chọn cách sửa</span></button>
-<button class="mode" data-m="reply"><b>Trả lời nhanh</b><span>Nghe một câu, chọn câu đáp hợp nhất trước khi hết giờ</span></button>
+<button class="mode" data-m="fix"><b>Bắt lỗi</b><span>Chạm vào chỗ sai rồi chọn cách sửa</span></button>
+<button class="mode" data-m="reply"><b>Trả lời nhanh</b><span>Nghe một câu, chọn câu đáp hợp nhất</span></button>
 </div>
 <h2 class="grp">Thử thách</h2>
 <div class="modes">
-<button class="mode" data-m="dictation"><b>Chép hội thoại</b><span>Nghe từng câu, gõ lại cả câu, từ đang học hoặc bậc A1 đến C2</span></button>
-<button class="mode" data-m="survive"><b>Sinh tồn</b><span>3 mạng, câu đọc nhanh dần, từ đang học hoặc bậc A1 đến C2</span></button>
+<button class="mode" data-m="dictation"><b>Chép hội thoại</b><span>Nghe từng câu, gõ lại cả câu</span></button>
+<button class="mode" data-m="survive"><b>Sinh tồn</b><span>3 mạng, câu đọc nhanh dần</span></button>
 <button class="mode" data-m="route"><b>Tìm đường</b><span>Nghe chỉ đường, đi trên bản đồ</span></button>
 </div>
 <h2 class="grp">Luyện nghe</h2>
-<p class="hint" style="margin:0 0 8px">Trò nào cũng chọn được từ đang học hoặc bậc A1 đến C2.</p>
 <div class="modes">
 <button class="mode" data-m="order"><b>Xếp câu</b><span>Nghe cả câu, xếp các từ đúng thứ tự</span></button>
 <button class="mode" data-m="dialog"><b>Hội thoại</b><span>Nghe hai người nói chuyện, chọn đáp án</span></button>
 <button class="mode" data-m="gap"><b>Nghe và điền từ</b><span>Nghe cả câu, điền từ còn thiếu</span></button>
 <button class="mode" data-m="listen"><b>Nghe và gõ</b><span>Nghe máy đọc, gõ lại từ</span></button>
 </div>
+<p class="hint" style="margin:8px 0 0">Trò nào cũng chọn được từ đang học hoặc bậc A1 đến C2.</p>
 <h2 class="grp">Luyện từ</h2>
 <div class="modes">
-<button class="mode" data-m="match"><b>Ghép cặp</b><span>Nối từ với nghĩa, qua từng màn với thời gian giảm dần, từ đang học hoặc bậc A1 đến C2</span></button>
-<button class="mode" data-m="cards"><b>Lật thẻ</b><span>Tìm cặp từ và nghĩa, chọn từ đang học hoặc bậc A1 đến C2, 1 đến 6 người chơi</span></button>
-<button class="mode" data-m="shoot"><b>Bắn bóng</b><span>Bắn quả có từ đúng nghĩa, tự chọn bộ từ, tốc độ và số bóng</span></button>
-<button class="mode" data-m="meteor"><b>Thiên thạch rơi</b><span>Gõ đúng nghĩa để bắn vỡ trước khi chạm đất, thiên thạch ghi tiếng Việt hoặc tiếng Anh</span></button>
-<button class="mode" data-m="fill"><b>Điền vào câu</b><span>Chọn từ đúng cho câu, từ đang học hoặc câu theo bậc A1 đến C2</span></button>
-<button class="mode" data-m="cross"><b>Ô chữ</b><span>Điền từ theo nghĩa tiếng Việt, chọn từ đang học hoặc bậc A1 đến C2</span></button>
+<button class="mode" data-m="match"><b>Ghép cặp</b><span>Nối từ với nghĩa, qua từng màn</span></button>
+<button class="mode" data-m="cards"><b>Lật thẻ</b><span>Tìm cặp từ và nghĩa, 1 đến 6 người</span></button>
+<button class="mode" data-m="shoot"><b>Bắn bóng</b><span>Bắn quả có từ đúng nghĩa</span></button>
+<button class="mode" data-m="meteor"><b>Thiên thạch rơi</b><span>Gõ đúng nghĩa trước khi chạm đất</span></button>
+<button class="mode" data-m="fill"><b>Điền vào câu</b><span>Chọn từ đúng cho câu</span></button>
+<button class="mode" data-m="cross"><b>Ô chữ</b><span>Điền từ theo nghĩa tiếng Việt</span></button>
+</div>
 </div>
 <p class="hint">Mỗi ván khoảng 5 phút. Từ bạn hay sai sẽ quay lại nhiều hơn. Đây là bản chơi không cần mạng, kết quả giữ trên máy này.</p>
 <div class="list"><h2>Kho từ của bạn</h2><div class="wl" id="wl"></div></div>
@@ -1184,17 +1201,46 @@ async function say(t,r){const me=++sayN;met(t);r=r||.9;S&&S.cancel();note('Đang
 function webSay(t,r){if(!S)return false;S.cancel();const all=S.getVoices().filter(v=>/^en/i.test(v.lang)),own=off()?all.filter(v=>v.localService):[],en=own.length?own:all,v0=en.find(v=>/^en[-_]US/i.test(v.lang))||en[0],v1=en.find(v=>v!==v0&&/^en[-_](US|GB)/i.test(v.lang));
  (Array.isArray(t)?t:[{text:t,n:0}]).forEach(l=>{const u=new SpeechSynthesisUtterance(l.text),v=l.n%2&&v1||v0;u.lang='en-US';u.rate=r;if(l.n%2)u.pitch=v1?1:1.35;if(v)u.voice=v;S.speak(u)});return true}
 let mode,queue,idx,score,right,total,wrong,base,turn=0;
-function start(m,again){told=waitQ().length>0;showQ();mode=m;turn++;walk=null;right=0;total=0;wrong=[];$('home').classList.add('hide');$('play').classList.remove('hide');score=0;
+let hmWas=-1;/* mục đã vào trước khi chơi, cho nút Về */
+function start(m,again){if(again)hmAdd(m);told=waitQ().length>0;showQ();mode=m;turn++;walk=null;right=0;total=0;wrong=[];$('home').classList.add('hide');$('play').classList.remove('hide');score=0;
 if(RACE[m])again?RACE[m].play():RACE[m].set();else if(m==='cards')again?cards():cardSet();else if(m==='shoot')again?shoot():shootSet();else{queue=baseQ(m);idx=0;if(queue.length)next();else{$('info').textContent='';$('stage').innerHTML='<p class="hint">Chưa có câu nào cho trò này.</p>'}}}
 /* Các câu của một ván từ đang học */
 const baseQ=m=>m==='dictation'?dictQ(pickD(1)[0]):m==='survive'?surviveQ(30):m==='route'?routeQ(6):m==='dialog'?pickD(4):m==='order'?pickS(8,canOrder):m==='gap'?pickS(8,hit1):pick(8);
 function prog(a,b){$('prog').style.width=(a/b*100)+'%'}
 function end(msg,res,more){sync(res||{mode,score,right,total,wrong:[...new Set(wrong)]});$('stage').innerHTML='<p class="q">'+esc(msg)+'</p>'+(more||'<p class="hint">+'+score+' điểm ván này</p>')+'<p class="hint wq hide" aria-live="polite"></p>'+'<div class="row"><button class="p" id="again">Chơi lại</button>'+(mode==='cards'?'<button id="opt">Đổi bộ từ, số cặp, số người</button>':mode==='shoot'?'<button id="opt">Đổi bộ từ, tốc độ, số bóng</button>':RACE[mode]?'<button id="opt">'+RACE[mode].opt+'</button>':'')+'<button id="home2">Chọn chế độ khác</button></div>';$('again').onclick=()=>start(mode,1);if($('opt'))$('opt').onclick=()=>start(mode);$('home2').onclick=home;prog(1,1);showQ()}
-function home(){sayN++;turn++;walk=null;S&&S.cancel();TTS&&TTS.stop().catch(()=>{});stopShoot();$('play').classList.add('hide');$('home').classList.remove('hide');stats();lnHome()}
+function home(){sayN++;turn++;walk=null;S&&S.cancel();TTS&&TTS.stop().catch(()=>{});stopShoot();$('play').classList.add('hide');$('home').classList.remove('hide');stats();lnHome();hmWas=hmFrom;hmShow(-1)}
 /* Về: đang chơi hoặc xong ván thì về màn cấu hình của trò đó, ở màn cấu hình (có .opts) hoặc trò không có cấu hình thì về màn chọn game */
-$('back').onclick=()=>{const m=mode,s=(RACE[m]||m==='cards'||m==='shoot')&&!$('stage').querySelector('.opts');home();if(s){start(m);scrollTo(0,0)}};
+$('back').onclick=()=>{const m=mode,s=(RACE[m]||m==='cards'||m==='shoot')&&!$('stage').querySelector('.opts');home();const f=hmWas;if(s){hmFrom=f;start(m);scrollTo(0,0)}else if(f>=0)hmShow(f)};
 $('hm').onclick=home;
-document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
+/*HOME-START*/
+/* ---------- Màn chọn game ----------
+   Trong HTML mỗi mục vẫn là một h2.grp rồi div.modes có các button.mode trong #hmG: thêm trò hay thêm mục chỉ cần thêm ở đó, phần này tự dựng ô và màn của từng mục.
+   Màn đầu: hàng Hay chơi (4 trò) và ô các mục. Bấm ô thì sang màn chỉ có trò của mục đó; mục chỉ có một trò thì vào thẳng trò.
+   Home luôn về màn đầu. Về lùi một bước: ván chơi, màn cấu hình, màn của mục (nếu đã vào từ đó), màn đầu.
+   Bản không cần mạng: khung Chép kết quả (#ob) đứng dưới các ô, cạnh dòng ngày có nút nhỏ báo số ván chưa gửi, bấm thì tới khung đó.
+   st.hp: 40 lần mở trò gần nhất trên máy này, mới nhất đứng cuối ---------- */
+const hmB=m=>document.querySelector('.mode[data-m="'+m+'"]'),hmT=m=>hmB(m).querySelector('b').textContent,HMN=4;
+const HMG=[...document.querySelectorAll('#hmG>.grp')].map(h=>{const d=document.createElement('div');let n=h.nextElementSibling;d.className='gp';h.before(d);d.append(h);h.tabIndex=-1;while(n&&!n.matches('.grp')){const z=n.nextElementSibling;d.append(n);n=z}return{d,h,t:h.textContent,L:[...d.querySelectorAll('.mode')].map(b=>b.dataset.m)}}).filter(g=>g.L.length);
+let hmFrom=-1;
+/* Lần đầu có màn này: lấy từ các ván còn giữ trên máy (bản không cần mạng giữ cả), không có thì từ những trò đã từng chọn cấu hình */
+const hmNet=d=>{const n='net'+d.mode;return d.net&&hmB(n)||!hmB(d.mode)?n:d.mode};
+function hmHist(){if(!Array.isArray(st.hp)){const q=waitQ().map(x=>hmNet(x.d));st.hp=(q.length?q:Object.keys(st).filter(k=>st[k]&&typeof st[k]==='object')).filter(m=>typeof m==='string'&&/^[a-z]+$/.test(m)&&hmB(m)).slice(-40)}return st.hp.filter(m=>typeof m==='string'&&/^[a-z]+$/.test(m)&&hmB(m))}
+function hmAdd(m){st.hp=[...hmHist(),m].slice(-40);save()}
+/* Chơi nhiều và mới chơi thì đứng trước, trò vừa chơi luôn có mặt. Bốn trò giữ thứ tự của các mục để nút không nhảy chỗ */
+function hmTop(){const H=hmHist(),V={};H.forEach((m,i)=>{V[m]=(V[m]||0)+Math.pow(.92,H.length-1-i)});const last=H.at(-1),all=HMG.flatMap(g=>g.L);return Object.keys(V).sort((a,b)=>(b===last)-(a===last)||V[b]-V[a]).slice(0,HMN).sort((a,b)=>all.indexOf(a)-all.indexOf(b))}
+const hmPut=(k,h)=>{const e=$(k);if(e.hmH!==h)e.innerHTML=e.hmH=h};
+let hmO=null;if($('ob')){$('hmT').after($('ob'));hmO=document.createElement('button');hmO.className='hmo hide';$('bd').before(hmO);hmO.onclick=()=>$('ob').scrollIntoView({block:'center'});$('od').addEventListener('click',()=>hmDraw())}
+function hmDraw(){if(hmO){const n=waitQ().length;hmO.textContent=n+' ván chưa gửi';hmO.classList.toggle('hide',!n)}const T=hmTop();$('hmF').classList.toggle('hide',!T.length);hmPut('hmf',T.map(m=>'<button data-hf="'+m+'">'+esc(hmT(m))+'</button>').join(''));
+ hmPut('hmT',HMG.map((g,i)=>{const one=g.L.length===1&&hmB(g.L[0]),due=one&&one.querySelector('.due:not(.hide)');return'<button data-hg="'+i+'"><b>'+esc(one?hmT(g.L[0]):g.t)+'</b><span'+(due?' class="due"':'')+'>'+esc(one?(due||one.querySelector('span')).textContent:g.L.map(m=>hmT(m).replace(/ qua mạng$/,'')).join(', '))+'</span></button>'}).join(''))}
+/* i: mục thứ mấy, -1 là màn đầu */
+function hmShow(i){hmFrom=i;$('home').classList.toggle('in',i>=0);HMG.forEach((g,k)=>g.d.classList.toggle('on',k===i));if(i<0)hmDraw();scrollTo(0,0);if(i>=0)HMG[i].h.focus({preventScroll:true})}
+const hmGo=m=>{hmAdd(m);start(m);scrollTo(0,0)};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>hmGo(b.dataset.m));
+$('hmf').onclick=e=>{const b=e.target.closest('button');if(b){hmFrom=-1;hmGo(b.dataset.hf)}};
+$('hmT').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.hg;if(HMG[i].L.length===1)hmGo(HMG[i].L[0]);else hmShow(i)};
+$('hmb').onclick=()=>hmShow(-1);
+$('hmG').classList.add('js');hmDraw();
+/*HOME-END*/
 /* ---------- Lật thẻ: chọn số cặp, số người; người 1 là chủ trang, chỉ lượt của người 1 được lưu.
    Trên TINY cặp: thẻ nhỏ đánh số, lật nhầm không tính là từ sai (chủ yếu do quên vị trí), ván dở được giữ trên máy. ---------- */
 const NPAIR=[4,6,8,10,12,15,32,64,128],NMIN=2,NMAX=200,TINY=15,NPL=[1,2,3,4,5,6],PCOL=['#00a862','#2f7de1','#e07b00','#b0339b','#0b8f8f','#d6334a','#8a5a2b','#5b4bd6','#8c8f00','#546e7a'],pn=i=>i?'Người '+(i+1):'Bạn',RK=K+'Cards';
@@ -2233,7 +2279,7 @@ const lnHomo=(a,b)=>a.w.toLowerCase()===b.w.toLowerCase()||HOMO.has([a.w,b.w].so
 function lnNew(s){const L=lnGet(),my=new Set(WORDS.map(x=>x.w.toLowerCase())),free=x=>(!L.w[x.w]||L.w[x.w][0]<0)&&!my.has(x.w.toLowerCase()),cur=(Array.isArray(L.cur[s])?L.cur[s]:[]).map(w=>ALL.get(w)).filter(x=>x&&lvKeys(s).includes(x.l)&&free(x)).slice(0,LNEW);return{cur,rest:lvEven(shuf(setOf(s).filter(x=>free(x)&&!cur.includes(x))))}}
 function lnFill(keep,rest,n){const o=keep.slice();for(const x of rest){if(o.length>=n)break;if(!o.some(y=>y.w===x.w||lnHomo(x,y))&&apart([...o,x],o.length+1).length===o.length+1)o.push(x)}return o}
 const lnKeep=(s,ws)=>{const L=lnGet();L.cur[s]=ws.map(x=>x.w);dev('Learn',L)};
-function lnHome(){const n=lnDue().length;$('lnd').textContent=n?'Hôm nay có '+n+' từ cần hỏi lại':'';$('lnd').classList.toggle('hide',!n)}
+function lnHome(){const n=lnDue().length;$('lnd').textContent=n?'Hôm nay có '+n+' từ cần hỏi lại':'';$('lnd').classList.toggle('hide',!n);hmDraw()}
 /* Gộp tiến độ với bản trên mạng. Chỉ máy đã từng ghi được mới làm, để người xem khác không nhận tiến độ của chủ trang */
 async function lnSync(hold){if(!st.own||!lnDirty)return;lnDirty=0;try{const ref=DB.doc('state/learn'),sn=await fresh(ref),r=sn.exists?obj(sn.data()):{},R={},L=lnGet();
   for(const z of Array.isArray(r.w)?r.w:[]){const p=String(z).split('|'),e=[+p[1],p[2]||'',+p[3]];if(p.length===4&&p[0]&&lnOk(e))R[p[0]]=e}
@@ -3305,7 +3351,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-2608c8d3e041',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-a7bce5ab80b8',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
