@@ -254,7 +254,7 @@ html.inroom,html.inroom body{overscroll-behavior-y:none}.nav .ask{background:var
 <main class="w">
 <section id="home">
 <div id="nv" class="tr hide" style="margin-top:0" role="status"><p>Có bản mới của game. Tiến độ của bạn vẫn giữ nguyên.</p><div class="row"><button class="p" id="nb">Tải lại để dùng bản mới</button></div></div>
-<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 02/01/2027, 00:47</p>
+<p class="hint" id="bd" style="margin:0 0 4px;font-size:13px">Bản 02/01/2027, 09:46</p>
 <div id="ob" class="tr hide" style="margin-top:0"><p id="on"></p><div class="row"><button id="oc">Chép kết quả</button><button id="od" class="hide">Đã gửi</button></div><textarea id="ot" class="hide" rows="4" readonly aria-label="Kết quả để gửi cho Claude"></textarea></div>
 <p class="hint wq hide" aria-live="polite" style="margin:0 0 14px"></p>
 <div id="hmF" class="hide"><h2 class="hmh">Hay chơi</h2><div class="hmf" id="hmf"></div></div>
@@ -415,6 +415,12 @@ const WORDS=[
 {"w":"borrow","ipa":"/ˈbɒrəʊ/","vi":"mượn","ex":"Can I borrow your ladder, please?","d":"2027-01-01"},
 {"w":"neighbor","ipa":"/ˈneɪbə/","vi":"hàng xóm","ex":"My neighbor is a friendly old man.","d":"2027-01-01"},
 {"w":"take a nap","ipa":"/ˌteɪk ə ˈnæp/","vi":"chợp mắt, ngủ một giấc ngắn","ex":"I take a nap when I am tired.","d":"2027-01-01"}
+,
+{"w":"alarm","ipa":"/əˈlɑːm/","vi":"chuông báo thức","ex":"My alarm rings at six every morning.","d":"2027-01-02"},
+{"w":"miss","ipa":"/mɪs/","vi":"lỡ (xe, tàu, chuyến bay)","ex":"I don't want to miss the last bus.","d":"2027-01-02"},
+{"w":"traffic jam","ipa":"/ˈtræfɪk dʒæm/","vi":"vụ kẹt xe, tắc đường","ex":"There is a traffic jam near the bridge.","d":"2027-01-02"},
+{"w":"on the way","ipa":"/ˌɒn ðə ˈweɪ/","vi":"đang trên đường (đi, đến)","ex":"I bought some bread on the way home.","d":"2027-01-02"},
+{"w":"apologize","ipa":"/əˈpɒlədʒaɪz/","vi":"xin lỗi (vì làm sai điều gì)","ex":"I want to apologize for my mistake.","d":"2027-01-02"}
 ];
 /*WORDS-END*/
 /*DIALOGS-START*/
@@ -477,6 +483,11 @@ const DIALOGS=[
 {"id":"noisy-drums","d":"2027-01-01","lines":[["Beth","Did you work yesterday?"],["Carl","No, it was my day off."],["Beth","Nice! What did you do?"],["Carl","I did the housework. After that, I was tired."],["Carl","I couldn't take a nap. My son was playing the drums!"]],"qs":[{"q":"Why couldn't Carl take a nap?","o":["His son was playing the drums","He had to go to work","Beth called him"],"w":"take a nap"},{"q":"When was Carl's day off?","o":["Yesterday","Today","Last week"],"w":"day off"}]},
 {"id":"water-the-plants","d":"2027-01-01","lines":[["Hugo","I called my neighbor this morning."],["Faye","Why? Is there a problem?"],["Hugo","No. She always waters my plants when I travel."],["Faye","That's kind. When are you leaving?"],["Hugo","Tomorrow at seven. I'm going by train."]],"qs":[{"q":"What does the neighbor do for Hugo?","o":["She waters his plants","She drives him to the train","She calls him every morning"],"w":"neighbor"},{"q":"When is Hugo leaving?","o":["Tomorrow at seven","This morning","Tonight at seven"],"w":"trip"}]},
 {"id":"sick-dog","d":"2027-01-01","lines":[["Wade","You look tired, Joan. What happened?"],["Joan","My dog was sick last night. I was very worried."],["Wade","Oh no! Where is he now?"],["Joan","At the animal hospital. My brother drove us there."],["Wade","I hope he comes home soon."]],"qs":[{"q":"Where is the dog now?","o":["At the animal hospital","At Joan's home","At her brother's house"],"w":"worried"},{"q":"Who drove Joan to the hospital?","o":["Her brother","Wade","A taxi driver"],"w":"hope"}]}
+,
+{"id":"wedding-traffic","d":"2027-01-02","lines":[["Pam","Where are you, Joel? The wedding starts at four."],["Joel","I'm on the way, but there's a traffic jam."],["Pam","Oh no! Where are you now?"],["Joel","I'm near the old bridge. I'll be very late."],["Pam","Don't worry. I'll wait at the front door."]],"qs":[{"q":"Where is Joel now?","o":["Near the old bridge","At the front door","At the wedding"],"w":"traffic jam"},{"q":"What time does the wedding start?","o":["At four","At five","At two"],"w":"on the way"}]},
+{"id":"silent-alarm","d":"2027-01-02","lines":[["Rita","Why were you late for the exam?"],["Alan","My alarm didn't ring this morning."],["Rita","Did you miss the bus too?"],["Alan","Yes, so my father drove me to school."],["Rita","He was very kind. My father never drives me!"]],"qs":[{"q":"How did Alan get to school?","o":["His father drove him","He took the bus","He walked with Rita"],"w":"miss"},{"q":"What was the problem this morning?","o":["Alan's alarm didn't ring","Alan's father was late","The exam was too early"],"w":"alarm"}]},
+{"id":"late-pizza","d":"2027-01-02","lines":[["Gina","Hello. I ordered a pizza an hour ago."],["Shop","I apologize. It was very busy tonight."],["Gina","Where is it now? My children are hungry."],["Shop","The driver is on the way. He'll be there at seven."],["Gina","OK. Please tell him to call me."]],"qs":[{"q":"When will the driver arrive?","o":["At seven","At six","In an hour"],"w":"on the way"},{"q":"Why is the pizza late?","o":["The shop was very busy","The driver got lost","Gina ordered too late"],"w":"apologize"}]},
+{"id":"zoo-morning","d":"2027-01-02","lines":[["Lena","How was your trip to the zoo?"],["Mick","It was fun, but it rained in the morning."],["Lena","Did you go home early?"],["Mick","No, my sister brought two umbrellas."],["Mick","We stayed until five and saw her favorite elephants."]],"qs":[{"q":"When did it rain?","o":["In the morning","In the afternoon","At five"],"w":"trip"},{"q":"What did Mick's sister bring?","o":["Two umbrellas","Some sandwiches","Her camera"],"w":"happen"}]}
 ];
 /*DIALOGS-END*/
 /*CALLS-START*/
@@ -1160,7 +1171,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
    st.sx: các câu đã gặp trên máy này, mỗi câu 6 ký tự, mới nhất đứng cuối, dùng chung cho mọi trò. Trò nào cũng lấy câu chưa gặp trước, hết mới đến câu gặp lâu nhất.
    Câu tính là đã gặp khi được đọc lên (say) hoặc hiện ra (met) */
 let MYS={},mySt=0,known=null,sx=null,sxN=0;const MYW=new Set(WORDS),SXMAX=4000;
-async function loadMy(){if(mySt===1||mySt===3)return;mySt=3;try{const r=await Promise.race([fetch('sentences-my.json?v=5a660b85c1'),tmo(30000)]);if(!r||!r.ok)throw 0;const a=await Promise.race([r.json(),tmo(30000)]);if(!Object.keys(obj(a)).length)throw 0;MYS=a;known=null;mySt=1}catch(e){mySt=2}}
+async function loadMy(){if(mySt===1||mySt===3)return;mySt=3;try{const r=await Promise.race([fetch('sentences-my.json?v=e0ddbc1592'),tmo(30000)]);if(!r||!r.ok)throw 0;const a=await Promise.race([r.json(),tmo(30000)]);if(!Object.keys(obj(a)).length)throw 0;MYS=a;known=null;mySt=1}catch(e){mySt=2}}
 addEventListener('online',()=>{if(mySt===2)loadMy()});
 const exAll=x=>MYW.has(x)?[...new Set([x.ex,...(Array.isArray(MYS[x.w])?MYS[x.w]:[])])].filter(s=>typeof s==='string'&&s.trim()):x.ex?[x.ex]:[];
 /* Mọi câu của từ đang học và của hội thoại */
@@ -3348,7 +3359,7 @@ try{if(HOT){HOT.snapshot&&HOT.snapshot(()=>$('play').classList.contains('hide')|
 }
 </script>
 <script>
-(()=>{const GV='game-5c888cb5ca2f',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
+(()=>{const GV='game-0dca62217092',$=i=>document.getElementById(i),sw=navigator.serviceWorker;$('nb').onclick=()=>location.reload();if(!sw||location.protocol!=='https:'||!window.caches)return;let reg=null,last=0;
 const look=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('game-'));$('nv').classList.toggle('hide',!sw.controller||!k.length||k.includes(GV))}catch(e){}};
 const ask=()=>{look();if(!reg||document.hidden||navigator.onLine===false||Date.now()-last<10000)return;last=Date.now();reg.update().then(look).catch(()=>{last=0})};
 sw.addEventListener('controllerchange',()=>{for(const t of[0,400,1500,5000,15000])setTimeout(look,t)});document.addEventListener('visibilitychange',ask);addEventListener('pageshow',ask);addEventListener('online',ask);
